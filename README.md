@@ -158,6 +158,7 @@ PhysicsReader_v1.0_Installer.exe
 - 默认 `D:\物理复习提纲阅读器`（没有 D 盘时默认“文档”）
 - 可以点「浏览…」换任意文件夹
 - 安装后自动创建桌面快捷方式，以后双击直接启动
+- 如果桌面图标显示成空白文件：双击 `程序\放到桌面.cmd` 重建快捷方式。图标会复制到 `C:\Users\Public\PhysicsReader\app.ico`，绕开中文路径导致的 Windows 图标读取失败
 
 要求：Windows 10/11、系统里有 Microsoft Edge、首次安装约 200 MB 空闲空间。
 exe 没有代码签名，SmartScreen 提示时点「更多信息 → 仍要运行」。
@@ -329,7 +330,7 @@ python -m http.server 8080 --bind 127.0.0.1
 ```
 
 `--user-data-dir` 固定在程序目录，所以进度跟着文件夹走。
-安装版 `Bootstrapper.cs` 额外负责解压、选路径、建快捷方式和记录安装位置。
+安装版 `Bootstrapper.cs` 额外负责解压、选路径、建快捷方式和记录安装位置；快捷方式会调用 Edge 应用模式，并把 `app.ico` 复制到 `C:\Users\Public\PhysicsReader` 后再写入图标路径，避免中文路径下显示空白文件。
 
 ## 目录结构
 

@@ -1,3 +1,5 @@
 @echo off
-copy "%~dp0*.lnk" "%USERPROFILE%\Desktop\" >nul
-if errorlevel 1 (echo Copy failed. & pause) else (echo Shortcut copied to Desktop. & timeout /t 2 >nul)
+echo Repairing desktop shortcut...
+powershell -NoProfile -ExecutionPolicy Bypass -File "%~dp0fix_desktop_icon.ps1"
+echo.
+pause

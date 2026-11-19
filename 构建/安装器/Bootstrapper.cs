@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Diagnostics;
 using System.IO;
 using System.IO.Compression;
@@ -190,16 +190,49 @@ class Program
     {
         try
         {
-            string exe = Path.Combine(target, "程序", "QMLauncher.exe");
+            string appRoot = Path.Combine(target, "程序");
+            string index = Path.Combine(appRoot, "resources", "app", "renderer", "index.html");
+            string profile = Path.Combine(appRoot, "edgeprofile");
+            if (!File.Exists(index)) return;
+
+            string edge = null;
+            foreach (string root in new[] {
+                Environment.GetFolderPath(Environment.SpecialFolder.ProgramFilesX86),
+                Environment.GetFolderPath(Environment.SpecialFolder.ProgramFiles)
+            })
+            {
+                if (string.IsNullOrEmpty(root)) continue;
+                string candidate = Path.Combine(root, "Microsoft", "Edge", "Application", "msedge.exe");
+                if (File.Exists(candidate)) { edge = candidate; break; }
+            }
+            if (edge == null) return;
+
+            // Windows Shell is unreliable when a shortcut icon lives under a
+            // non-ASCII path (the shortcut turns into a blank-page icon).
+            // Keep the icon in an ASCII-only location instead.
+            string publicRoot = Environment.GetEnvironmentVariable("PUBLIC");
+            if (string.IsNullOrEmpty(publicRoot)) publicRoot = Environment.GetFolderPath(Environment.SpecialFolder.CommonApplicationData);
+            string iconDir = Path.Combine(publicRoot, "PhysicsReader");
+            Directory.CreateDirectory(iconDir);
+            string icon = Path.Combine(iconDir, "app.ico");
+            string sourceIcon = Path.Combine(appRoot, "app.ico");
+            if (File.Exists(sourceIcon)) File.Copy(sourceIcon, icon, true);
+
             string desktop = Environment.GetFolderPath(Environment.SpecialFolder.DesktopDirectory);
             Type shellType = Type.GetTypeFromProgID("WScript.Shell");
             if (shellType == null) return;
             dynamic shell = Activator.CreateInstance(shellType);
             dynamic sc = shell.CreateShortcut(Path.Combine(desktop, "物理复习提纲阅读器.lnk"));
-            sc.TargetPath = exe;
-            sc.WorkingDirectory = Path.GetDirectoryName(exe);
-            sc.IconLocation = exe + ",0";
-            sc.Description = "物理复习提纲阅读器";
+            sc.TargetPath = edge;
+            sc.Arguments = "--app=\"" + new Uri(index).AbsoluteUri + "\"" +
+                " --user-data-dir=\"" + profile + "\"" +
+                " --allow-file-access-from-files --no-first-run --no-default-browser-check" +
+                " --disable-component-update --disable-background-networking" +
+                " --disable-sync --window-size=1500,950";
+            sc.WorkingDirectory = appRoot;
+            sc.IconLocation = icon + ",0";
+            sc.Description = "物理复习提纲阅读器（Edge 应用窗口）";
+            sc.WindowStyle = 1;
             sc.Save();
         }
         catch (Exception ex) { Log("shortcut fail: " + ex); }
