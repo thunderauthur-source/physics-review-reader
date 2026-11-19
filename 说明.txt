@@ -18,7 +18,7 @@ HTML\
     renderer\outline_thermo.html  热统提纲（卡片带教材 + 讲义双链接）
     data\manifest_qm.js           两门课文档/卡片/页码
     data\search_index.js          全局搜索索引
-    docs\pages\                   量子力学 977 页 + 热统讲义 219 页 + 教材 340 页
+    docs\pages\                   量子力学 1059 页 + 热统讲义 219 页 + 教材 340 页
 
 发布\
   安装版\   单文件安装包（首次运行自选安装位置）+ 使用说明
