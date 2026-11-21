@@ -1,5 +1,6 @@
 # -*- coding: utf-8 -*-
 """Build the 6-8 chapter statistical physics study guide."""
+import base64
 import html
 import math
 import re
@@ -1414,6 +1415,26 @@ content["SEC_PITFALLS"] = sec(
 </div>
 ''')
 
+
+
+def inline_katex(page: str) -> str:
+    """Embed KaTeX JS/CSS/fonts so the guide works when the HTML is moved alone."""
+    kdir = RENDER / "katex"
+    css = (kdir / "katex.min.css").read_text(encoding="utf-8")
+    for m in list(re.finditer(r"fonts/([^)]+\.woff2)", css)):
+        name = m.group(1)
+        f = kdir / "fonts" / name
+        if not f.exists():
+            continue
+        b64 = base64.b64encode(f.read_bytes()).decode("ascii")
+        css = css.replace("fonts/" + name, "data:font/woff2;base64," + b64)
+    page = page.replace('<link rel="stylesheet" href="katex/katex.min.css">', "<style>" + css + "</style>", 1)
+    js = (kdir / "katex.min.js").read_text(encoding="utf-8")
+    page = page.replace('<script src="katex/katex.min.js"></script>', "<script>" + js + "</script>", 1)
+    auto = (kdir / "contrib" / "auto-render.min.js").read_text(encoding="utf-8")
+    page = page.replace('<script src="katex/contrib/auto-render.min.js"></script>', "<script>" + auto + "</script>", 1)
+    return page
+
 # ---------------------------------------------------------------- fill placeholders
 content["FIG_DOS"] = fig_dos
 content["FIG_FERMI"] = fig_fermi
@@ -1507,6 +1528,7 @@ extra_css = r"""
 prefix = prefix.replace("</style>", extra_css + "</style>", 1)
 
 out = prefix + body + "\n" + suffix
+out = inline_katex(out)
 # Python interpreted \alpha etc. in a few non-raw checkpoint strings; restore them.
 out = out.replace("\x07", "\\a").replace("\x08", "\\b").replace("\x0b", "\\v").replace("\x0c", "\\f")
 with open(OUT, "w", encoding="utf-8", newline="\n") as f:
