@@ -1,0 +1,1338 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="汪志诚《热力学·统计物理》第七章习题选讲：玻尔兹曼统计、麦克斯韦分布、能量均分、熵、顺磁与取向极化。">
+<title>热力学·统计物理 第七章习题 7.1–7.24 选讲</title>
+<link rel="icon" type="image/x-icon" href="favicon.ico">
+<link rel="stylesheet" href="katex/katex.min.css">
+<style>
+  :root {
+    --bg: #f5f8f7;
+    --paper: #ffffff;
+    --paper-soft: #f8fbfa;
+    --ink: #1d302e;
+    --ink-2: #405a56;
+    --muted: #738a85;
+    --line: #dbe8e4;
+    --line-strong: #c6d9d4;
+    --teal: #0e6b5e;
+    --teal-2: #1e8b7a;
+    --teal-soft: #e8f8f4;
+    --indigo: #57489a;
+    --indigo-soft: #f0edfb;
+    --gold: #926511;
+    --gold-soft: #fff7e4;
+    --pink: #a43c70;
+    --pink-soft: #fff0f7;
+    --shadow: 0 14px 40px rgba(24, 57, 50, .08);
+    --shadow-soft: 0 5px 18px rgba(24, 57, 50, .05);
+    --radius: 18px;
+    --maxw: 1060px;
+    --serif: Georgia, 'Noto Serif SC', 'Songti SC', 'SimSun', serif;
+    --sans: 'Microsoft YaHei UI', 'Microsoft YaHei', 'PingFang SC', 'Segoe UI', system-ui, sans-serif;
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 72px; }
+
+  body {
+    margin: 0;
+    color: var(--ink);
+    background-color: var(--bg);
+    background-image:
+      radial-gradient(circle at 8% 12%, rgba(65, 160, 145, .10) 0 1.2px, transparent 1.7px),
+      radial-gradient(circle at 84% 9%, rgba(110, 90, 170, .08) 0 1.2px, transparent 1.7px),
+      radial-gradient(900px 520px at 102% 0%, rgba(177, 226, 215, .22), transparent 62%),
+      radial-gradient(820px 500px at 0% 100%, rgba(197, 208, 245, .16), transparent 60%);
+    background-attachment: fixed;
+    font-family: var(--sans);
+    font-size: 16px;
+    line-height: 1.8;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  ::selection { background: rgba(65, 180, 155, .24); }
+  a { color: var(--teal); }
+
+  /* ---------- HERO ---------- */
+  .hero {
+    color: #fff;
+    padding: 29px 22px 33px;
+    background:
+      radial-gradient(800px 420px at 86% 20%, rgba(85, 220, 192, .20), transparent 64%),
+      radial-gradient(720px 420px at 8% 112%, rgba(105, 94, 200, .22), transparent 62%),
+      linear-gradient(135deg, #071a20 0%, #0d3b40 48%, #17364a 100%);
+  }
+
+  .hero-in { max-width: var(--maxw); margin: 0 auto; }
+
+  .crumb {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
+    color: rgba(255,255,255,.62); font-size: 12.5px;
+  }
+  .crumb a { color: rgba(255,255,255,.86); text-decoration: none; }
+  .crumb a:hover { color: #fff; text-decoration: underline; }
+
+  .kicker {
+    margin: 19px 0 7px;
+    color: #a6efdd; font-size: 11.5px; font-weight: 700;
+    letter-spacing: .18em; text-transform: uppercase;
+  }
+  .hero h1 {
+    margin: 0;
+    font-family: var(--serif);
+    font-size: clamp(2rem, 4.6vw, 3.15rem);
+    font-weight: 600; line-height: 1.2; letter-spacing: .025em;
+  }
+  .hero .sub {
+    max-width: 760px; margin: 11px 0 0;
+    color: rgba(255,255,255,.82); font-size: .96rem; line-height: 1.8;
+  }
+  .hero-actions { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 19px; }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center;
+    min-height: 36px; padding: 7px 14px;
+    border: 1px solid transparent; border-radius: 9px;
+    background: transparent; color: inherit;
+    font-family: inherit; font-size: 13px; line-height: 1.2;
+    text-decoration: none; cursor: pointer;
+    transition: background .18s ease, border-color .18s ease, transform .18s ease;
+  }
+  .btn:hover { transform: translateY(-1px); }
+  .btn-light { background: #fff; color: #12322e; border-color: #fff; font-weight: 600; }
+  .btn-light:hover { background: #effffa; }
+  .btn-ghost { background: rgba(255,255,255,.075); color: #fff; border-color: rgba(255,255,255,.34); }
+  .btn-ghost:hover { background: rgba(255,255,255,.16); }
+
+  .hero-meta { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 15px; }
+  .hero-meta span {
+    padding: 3px 9px; border: 1px solid rgba(255,255,255,.16);
+    border-radius: 999px; color: rgba(255,255,255,.70);
+    font-size: 11.5px;
+  }
+
+  /* ---------- NAV ---------- */
+  .quicknav {
+    position: sticky; top: 0; z-index: 30;
+    background: rgba(255,255,255,.90);
+    border-bottom: 1px solid var(--line);
+    backdrop-filter: blur(14px) saturate(1.2);
+    box-shadow: 0 4px 18px rgba(20, 55, 48, .04);
+  }
+  .quicknav-in {
+    display: flex; align-items: center; gap: 5px;
+    max-width: var(--maxw); margin: 0 auto; padding: 8px 20px;
+    overflow-x: auto; scrollbar-width: none;
+  }
+  .quicknav-in::-webkit-scrollbar { display: none; }
+  .qn-label {
+    flex: 0 0 auto; margin-right: 5px; color: var(--muted);
+    font-size: 11px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase;
+  }
+  .qlink {
+    display: inline-flex; align-items: center; gap: 6px; flex: 0 0 auto;
+    padding: 5px 10px; border: 1px solid transparent; border-radius: 999px;
+    color: var(--muted); font-size: 12.8px; text-decoration: none; white-space: nowrap;
+    transition: color .16s, background .16s, border-color .16s;
+  }
+  .qlink:hover { color: var(--ink); background: var(--paper-soft); border-color: var(--line); }
+  .qlink.active {
+    color: var(--teal); background: var(--teal-soft);
+    border-color: rgba(30,139,122,.25); font-weight: 600;
+  }
+
+  /* ---------- PAGE ---------- */
+  .page { max-width: var(--maxw); margin: 0 auto; padding: 24px 20px 56px; }
+
+  .panel {
+    background: var(--paper); border: 1px solid var(--line);
+    border-radius: var(--radius); box-shadow: var(--shadow-soft);
+  }
+
+  .intro { padding: 22px 25px 23px; }
+  .eyebrow {
+    margin: 0 0 3px; color: var(--teal);
+    font-size: 10.5px; font-weight: 800; letter-spacing: .17em; text-transform: uppercase;
+  }
+  .intro h2, .recap h2 {
+    margin: 0; color: var(--ink); font-family: var(--serif);
+    font-size: clamp(1.35rem, 2.7vw, 1.72rem); font-weight: 600;
+  }
+  .intro p { margin: 0; color: var(--ink-2); font-size: .94rem; }
+  .intro p + p { margin-top: 7px; }
+  .intro-grid {
+    display: grid; grid-template-columns: 1.04fr .96fr;
+    gap: 24px; margin-top: 14px;
+  }
+  .notation {
+    margin-top: 11px; padding: 11px 13px;
+    border: 1px solid var(--line); border-radius: 10px;
+    background: var(--paper-soft);
+    color: var(--ink-2); font-size: .9rem;
+  }
+  .notation b { color: var(--ink); }
+  .checklist { margin: 0; padding: 0; list-style: none; display: grid; gap: 7px; }
+  .checklist li {
+    display: flex; gap: 9px; color: var(--ink-2); font-size: .9rem; line-height: 1.7;
+  }
+  .checklist .dot {
+    flex: 0 0 6px; width: 6px; height: 6px; margin-top: .65em;
+    border-radius: 50%; background: var(--teal); box-shadow: 0 0 0 4px var(--teal-soft);
+  }
+
+  /* ---------- QUESTION CARD ---------- */
+  .qcard {
+    margin-top: 20px; background: var(--paper);
+    border: 1px solid var(--line); border-radius: var(--radius);
+    box-shadow: var(--shadow); overflow: hidden;
+    scroll-margin-top: 68px;
+  }
+  .qhead {
+    display: flex; align-items: center; gap: 14px;
+    padding: 17px 22px;
+    border-bottom: 1px solid var(--line);
+    background: linear-gradient(120deg, var(--teal-soft), transparent 68%);
+  }
+  .qnum {
+    flex: 0 0 auto; display: grid; place-items: center;
+    width: 48px; height: 48px; border-radius: 13px;
+    background: linear-gradient(135deg, var(--teal), var(--teal-2));
+    color: #fff; font-family: var(--serif); font-size: 1.2rem; font-weight: 700;
+    line-height: 1;
+  }
+  .qhead h2 {
+    margin: 0; color: var(--ink); font-family: var(--serif);
+    font-size: clamp(1.25rem, 2.5vw, 1.55rem); font-weight: 600; line-height: 1.4;
+  }
+  .qhead .tag {
+    margin-left: auto; flex: 0 0 auto;
+    padding: 3px 9px; border-radius: 999px;
+    background: var(--gold-soft); color: var(--gold);
+    font-size: 10.5px; font-weight: 700; white-space: nowrap;
+  }
+  .qbody { padding: 20px 24px 24px; }
+
+  .problem {
+    margin: 0 0 17px; padding: 13px 16px;
+    border-left: 4px solid var(--teal);
+    border-radius: 0 10px 10px 0;
+    background: var(--teal-soft);
+  }
+  .problem-label {
+    display: block; margin-bottom: 2px;
+    color: var(--teal); font-size: 10.5px; font-weight: 800;
+    letter-spacing: .14em;
+  }
+  .problem p { margin: 0; color: var(--ink); font-size: .94rem; }
+  .problem p + p { margin-top: 5px; }
+  .problem .katex-display { margin: .55em 0; }
+
+  .lead { margin: 0 0 13px; color: var(--ink-2); font-size: .94rem; }
+  .steps {
+    list-style: none; counter-reset: step;
+    margin: 12px 0 0; padding: 0;
+  }
+  .steps > li {
+    position: relative; counter-increment: step;
+    margin-left: 13px; padding: 0 0 17px 34px;
+    border-left: 1px solid var(--line);
+  }
+  .steps > li:last-child { padding-bottom: 0; border-left-color: transparent; }
+  .steps > li::before {
+    content: counter(step);
+    position: absolute; left: -13px; top: -1px;
+    display: grid; place-items: center;
+    width: 26px; height: 26px; border-radius: 50%;
+    background: var(--indigo); color: #fff;
+    font-size: 11px; font-weight: 700; line-height: 1;
+    box-shadow: 0 0 0 4px var(--paper);
+  }
+  .step-title {
+    margin: 0 0 3px; color: var(--ink);
+    font-size: .95rem; font-weight: 700; line-height: 1.55;
+  }
+  .step-body { color: var(--ink-2); font-size: .93rem; }
+  .step-body p { margin: 0; }
+  .step-body p + p { margin-top: 6px; }
+  .step-body .katex-display { margin: .55em 0; }
+
+  .mathbox {
+    margin: 9px 0; padding: 7px 11px;
+    border: 1px solid var(--line); border-radius: 8px;
+    background: var(--paper-soft); overflow-x: auto;
+  }
+  .mathbox .katex-display { margin: .08em 0; }
+
+  .result {
+    margin-top: 18px; padding: 13px 16px;
+    border: 1px solid rgba(146,101,17,.28);
+    border-radius: 11px;
+    background: linear-gradient(120deg, var(--gold-soft), transparent 85%);
+  }
+  .result-label {
+    display: block; margin-bottom: 2px;
+    color: var(--gold); font-size: 10px; font-weight: 800;
+    letter-spacing: .14em;
+  }
+  .result p { margin: 0; color: var(--ink); font-size: .93rem; }
+  .result .katex-display { margin: .4em 0; }
+
+  .callout {
+    margin: 14px 0 0; padding: 10px 13px;
+    border: 1px solid var(--line); border-radius: 9px;
+    background: var(--paper-soft); color: var(--ink-2);
+    font-size: .88rem; line-height: 1.72;
+  }
+  .callout b { color: var(--ink); }
+  .callout.gold { background: var(--gold-soft); border-color: #ecd9a8; }
+  .callout.indigo { background: var(--indigo-soft); border-color: #d9d1f2; }
+  .callout.pink { background: var(--pink-soft); border-color: #f0cadc; }
+
+  /* ---------- SUMMARY ---------- */
+  .recap { margin-top: 22px; padding: 22px 24px 23px; }
+  .recap p.sub { margin: 4px 0 12px; color: var(--muted); font-size: .88rem; }
+  .table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 11px; }
+  table { width: 100%; min-width: 720px; border-collapse: collapse; font-size: .9rem; }
+  th, td { padding: 10px 12px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+  th {
+    background: var(--paper-soft); color: var(--muted);
+    font-size: 10.5px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase;
+  }
+  tr:last-child td { border-bottom: 0; }
+  td:first-child { color: var(--teal); font-weight: 700; white-space: nowrap; }
+  td .katex-display { margin: .12em 0; }
+
+  .foot {
+    display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+    max-width: var(--maxw); margin: 0 auto; padding: 0 20px 44px;
+    color: var(--muted); font-size: 12px; line-height: 1.7;
+  }
+  .foot a { color: var(--muted); }
+  .foot a:hover { color: var(--ink); }
+
+  .katex-display { overflow-x: auto; overflow-y: hidden; padding: 1px 0; }
+  .katex { font-size: 1.02em; }
+
+  @media (max-width: 780px) {
+    .intro-grid { grid-template-columns: 1fr; gap: 18px; }
+    .qhead { padding: 14px 16px; }
+    .qnum { width: 42px; height: 42px; border-radius: 11px; font-size: 1.05rem; }
+    .qbody { padding: 16px 16px 19px; }
+    .qhead .tag { display: none; }
+    .intro { padding: 18px 16px 19px; }
+    .recap { padding: 17px 16px 18px; }
+  }
+
+  @media (max-width: 560px) {
+    body { font-size: 15px; }
+    .hero { padding: 22px 16px 26px; }
+    .quicknav-in { padding: 7px 13px; }
+    .qn-label { display: none; }
+    .page { padding: 17px 12px 40px; }
+    .problem { padding: 11px 12px; }
+    .steps > li { margin-left: 11px; padding-left: 29px; }
+    .steps > li::before { left: -11px; width: 22px; height: 22px; font-size: 10px; }
+    .foot { padding: 0 13px 32px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+  }
+
+  @media print {
+    :root { --bg: #fff; --paper: #fff; --paper-soft: #fff; --ink: #111; --ink-2: #222; --muted: #555; --line: #bbb; --shadow: none; --shadow-soft: none; }
+    body { background: #fff !important; font-size: 10.5pt; line-height: 1.6; }
+    .hero { color: #111; background: #fff; border-bottom: 2px solid #222; padding: 0 0 9px; }
+    .hero-actions, .hero-meta, .crumb, .quicknav, .foot { display: none !important; }
+    .hero h1 { font-size: 22pt; }
+    .hero .sub, .kicker { color: #444; }
+    .page { max-width: none; padding: 9px 0 0; }
+    .panel, .qcard { border: 1px solid #aaa; box-shadow: none; }
+    .qcard { margin-top: 12px; break-inside: auto; }
+    .qhead { background: #f2f2f2 !important; break-after: avoid; }
+    .qnum { background: #333 !important; }
+    .qbody { padding: 12px 14px 14px; }
+    .problem, .result, .callout, .mathbox, .table-wrap { break-inside: avoid; }
+    .steps > li { break-inside: avoid; }
+    .katex-display { overflow: visible; }
+    .table-wrap { overflow: visible; }
+    table { min-width: 0; font-size: 9pt; }
+    a { color: #111; text-decoration: none; }
+  }
+
+  .figure { margin: 14px 0 16px; padding: 10px 10px 6px; background: #fbfdfc; border: 1px solid var(--line); border-radius: 12px; }
+  .figure svg { display: block; width: 100%; height: auto; }
+  .figure figcaption { margin-top: 6px; padding: 0 4px; color: var(--muted); font-size: .82rem; line-height: 1.65; }
+  .callout.indigo b { color: var(--indigo); }
+  .callout.gold b { color: var(--gold); }
+  .callout.pink b { color: var(--pink); }
+</style>
+</head>
+
+<body>
+
+<header class="hero">
+  <div class="hero-in">
+    <div class="crumb">
+      <a href="index.html">物理 · 提纲阅读器</a>
+      <span>/</span>
+      <a href="outline_thermo.html">热力学·统计物理</a>
+      <span>/</span>
+      <span>第七章习题</span>
+    </div>
+    <p class="kicker">Chapter 7 · Solved Problems</p>
+    <h1>玻尔兹曼统计</h1>
+    <p class="sub">第七章 7.1、7.2、7.5、7.8、7.9、7.16、7.17、7.19、7.21、7.22、7.24 选讲。每题按「题目 → 思路 → 公式来源 → 逐步推导 → 结果 → 讨论」展开，重点训练怎么从配分函数和统计假设走到最后结果。</p>
+    <div class="hero-actions">
+      <a class="btn btn-light" href="outline_thermo.html">← 返回热力学提纲</a>
+      <button class="btn btn-ghost" id="printBtn" type="button">打印 / 存 PDF</button>
+    </div>
+    <div class="hero-meta">
+      <span>教材第六版 · 习题 pp.182–185</span>
+      <span>§7.1–§7.8</span>
+      <span>11 题 · 完整推导</span>
+    </div>
+  </div>
+</header>
+
+<nav class="quicknav" aria-label="题目快速导航">
+  <div class="quicknav-in">
+    <span class="qn-label">习题</span>
+    <a class="qlink" href="#q71">7.1 非相对论压力</a>
+    <a class="qlink" href="#q72">7.2 极端相对论压力</a>
+    <a class="qlink" href="#q75">7.5 混合熵</a>
+    <a class="qlink" href="#q78">7.8 多普勒增宽</a>
+    <a class="qlink" href="#q79">7.9 整体运动气体</a>
+    <a class="qlink" href="#q716">7.16 平均能量</a>
+    <a class="qlink" href="#q717">7.17 气柱热容</a>
+    <a class="qlink" href="#q719">7.19 转动熵</a>
+    <a class="qlink" href="#q721">7.21 二能级系统</a>
+    <a class="qlink" href="#q722">7.22 顺磁晶体</a>
+    <a class="qlink" href="#q724">7.24 电极化</a>
+    <a class="qlink" href="#recap">结果汇总</a>
+  </div>
+</nav>
+
+<main class="page">
+
+  <section class="intro panel" aria-labelledby="introTitle">
+    <p class="eyebrow">Before You Start</p>
+    <h2 id="introTitle">先抓住第七章的主线</h2>
+    <div class="intro-grid">
+      <div>
+        <p>第七章处理的是<b>近独立粒子</b>的玻尔兹曼统计。核心不是背分布，而是三件事：怎样数状态、怎样由配分函数求热力学量、怎样在具体模型里把求和/积分算出来。</p>
+        <div class="mathbox">
+          \[
+            a_l=\omega_l e^{-\alpha-\beta\varepsilon_l},\qquad
+            Z_1=\sum_l\omega_l e^{-\beta\varepsilon_l},\qquad
+            N=e^{-\alpha}Z_1.
+          \]
+        </div>
+        <p>记住 \(\beta=1/(kT)\)，\(k\) 是玻尔兹曼常量。下面很多题只用到 \(U=-\partial_\beta\ln Z_1\) 和 \(p=\frac{N}{\beta}\partial_V\ln Z_1\)，不需要重新做拉格朗日乘子法。</p>
+      </div>
+      <div>
+        <div class="notation"><b>定域 vs 非定域：</b>固体中的原子、顺磁离子是定域的，配分函数用 \(Z_1^N\)；理想气体分子是非定域的，还要除以 \(N!\)。7.19、7.21 的区别就在这里。</div>
+        <div class="notation"><b>经典极限：</b>\(e^{-\alpha}\ll1\)、每个量子态上的平均粒子数远小于 1 时，玻色/费米分布都回到玻尔兹曼分布。</div>
+        <div class="notation"><b>两条常用链：</b>\(Z_1\to F=-NkT\ln Z_1\to S=(U-F)/T\)；以及 \(Z_1\to U=-\partial_\beta\ln Z_1\)。</div>
+        <ul class="checklist">
+          <li><span class="dot"></span><span><b>7.1–7.2：</b>能级随体积的幂次，直接决定 \(p\) 与 \(U/V\) 的比例。</span></li>
+          <li><span class="dot"></span><span><b>7.5、7.21：</b>先数微观状态数，再取对数、用斯特林公式。</span></li>
+          <li><span class="dot"></span><span><b>7.8–7.9：</b>麦克斯韦速度分布 + 坐标/频率变换。</span></li>
+          <li><span class="dot"></span><span><b>7.16–7.24：</b>配分函数积分、求导、取高温/低温极限。</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7.1 -->
+  
+<article class="qcard" id="q71">
+  <div class="qhead">
+    <div class="qnum">7.1</div>
+    <h2>非相对论粒子的压力与内能</h2>
+    <span class="tag">能级随体积变化</span>
+  </div>
+  <div class="qbody">
+    <div class="problem">
+      <span class="problem-label">题目</span>
+      <p>试根据公式 \(p=-\sum_l a_l\frac{\partial\varepsilon_l}{\partial V}\) 证明，对于非相对论粒子
+    \[
+      \varepsilon=\frac{p^2}{2m}
+      =\frac{1}{2m}\left(\frac{2\pi\hbar}{L}\right)^2(n_x^2+n_y^2+n_z^2),
+      \qquad n_x,n_y,n_z=0,\pm1,\pm2,\cdots
+    \]
+    有 \(p=\dfrac{2U}{3V}\)。并说明此结论对玻尔兹曼、玻色、费米三种分布都成立。</p>
+    </div>
+    <div class="callout indigo"><b>公式来源：</b>教材 §7.1「热力学量的统计表达式」，pp.157–160；习题 7.1，p.182。关键式是统计压力公式 \(p=-\sum_l a_l\partial_V\varepsilon_l\)。</div>
+    <div class="callout gold"><b>先想什么：</b>不要急着代入分布。先看能级 \(\varepsilon_l\) 怎样依赖体积：盒子边长 \(L=V^{1/3}\)，所以非相对论能级正比于 \(L^{-2}=V^{-2/3}\)。压力公式里的 \(\partial\varepsilon_l/\partial V\) 就变成一个纯几何因子。</div>
+    <ol class="steps">
+      <li><div class="step-title">写出能级</div><div class="step-body"><p>边长为 \(L\) 的三维盒子，体积 \(V=L^3\)，能级为</p>
+        \[
+          \varepsilon_l=\frac{1}{2m}\left(\frac{2\pi\hbar}{L}\right)^2(n_x^2+n_y^2+n_z^2).
+        \]
+        <p>把 \(L=V^{1/3}\) 代入，可以把 \(\varepsilon_l\) 写成</p>
+        \[
+          \varepsilon_l=C_lV^{-2/3},\qquad C_l=\frac{(2\pi\hbar)^2}{2m}(n_x^2+n_y^2+n_z^2).
+        \]</div></li><li><div class="step-title">对体积求偏导</div><div class="step-body"><p>固定量子数 \(n_x,n_y,n_z\)，对 \(V\) 求导：</p>
+        \[
+          \frac{\partial\varepsilon_l}{\partial V}
+          =-\frac23C_lV^{-5/3}
+          =-\frac23\frac{\varepsilon_l}{V}.
+        \]
+        <p>这一步是整题的核心：非相对论粒子的能级随体积按 \(V^{-2/3}\) 缩放。</p></div></li><li><div class="step-title">代入压力公式</div><div class="step-body"><p>把偏导代入</p>
+        \[
+          p=-\sum_l a_l\left(-\frac23\frac{\varepsilon_l}{V}\right)
+          =\frac{2}{3V}\sum_l a_l\varepsilon_l.
+        \]
+        <p>而 \(\sum_l a_l\varepsilon_l\) 正是系统的内能 \(U\)。</p></div></li><li><div class="step-title">得到结果并说明普适性</div><div class="step-body"><p>因此</p>
+        \[
+          p=\frac{2U}{3V}.
+        \]
+        <p>整个推导只用了能级和压力公式，没有用到 \(a_l\) 的具体形式。所以无论 \(a_l\) 取玻尔兹曼、玻色还是费米分布，只要粒子是非相对论的，这个关系都成立。</p></div></li>
+    </ol>
+    
+    <div class="result">
+      <span class="result-label">结果</span>
+      \[
+      \boxed{p=\frac{2U}{3V}}
+    \]
+    </div>
+    <div class="callout pink"><b>讨论与易错点：</b><p><b>物态方程的角度：</b>对非相对论理想气体 \(U=\frac32NkT\)，代回就得到 \(pV=NkT\)，这正是理想气体物态方程。</p>
+    <p><b>易错：</b>不要把 \(\partial\varepsilon_l/\partial V\) 和 \(\partial U/\partial V\) 混为一谈；压力公式求的是每个能级对体积的偏导，量子数固定。也不要把 \(V\) 和 \(L\) 的指数关系写反：\(\varepsilon\propto L^{-2}\propto V^{-2/3}\)。</p></div>
+  </div>
+</article>
+
+
+  <!-- 7.2 -->
+  
+<article class="qcard" id="q72">
+  <div class="qhead">
+    <div class="qnum">7.2</div>
+    <h2>极端相对论粒子的压力与内能</h2>
+    <span class="tag">相对论色散</span>
+  </div>
+  <div class="qbody">
+    <div class="problem">
+      <span class="problem-label">题目</span>
+      <p>试根据 \(p=-\sum_l a_l\frac{\partial\varepsilon_l}{\partial V}\) 证明，对于极端相对论粒子
+    \[
+      \varepsilon=cp=c\frac{2\pi\hbar}{L}(n_x^2+n_y^2+n_z^2)^{1/2},
+      \qquad n_x,n_y,n_z=0,\pm1,\pm2,\cdots
+    \]
+    有 \(p=\dfrac{1}{3}\dfrac{U}{V}\)，并说明三种分布都成立。</p>
+    </div>
+    <div class="callout indigo"><b>公式来源：</b>教材 §7.1，pp.157–160；习题 7.2，p.182。与非相对论题只差色散关系 \(\varepsilon\propto L^{-1}\)。</div>
+    <div class="callout gold"><b>先想什么：</b>仍然只看能级随体积的幂次。极端相对论 \(\varepsilon=cp\)，而 \(p\propto L^{-1}\)，所以 \(\varepsilon\propto V^{-1/3}\)。指数从 \(-2/3\) 变成 \(-1/3\)，最后压力系数就从 \(2/3\) 变成 \(1/3\)。</div>
+    <ol class="steps">
+      <li><div class="step-title">写出能级</div><div class="step-body"><p>极端相对论粒子</p>
+        \[
+          \varepsilon_l=cp_l=c\frac{2\pi\hbar}{L}(n_x^2+n_y^2+n_z^2)^{1/2}.
+        \]
+        <p>令 \(D_l=c\,2\pi\hbar(n_x^2+n_y^2+n_z^2)^{1/2}\)，则</p>
+        \[
+          \varepsilon_l=D_lL^{-1}=D_lV^{-1/3}.
+        \]</div></li><li><div class="step-title">求体积偏导</div><div class="step-body"><p>固定量子数：</p>
+        \[
+          \frac{\partial\varepsilon_l}{\partial V}
+          =-\frac13D_lV^{-4/3}
+          =-\frac13\frac{\varepsilon_l}{V}.
+        \]</div></li><li><div class="step-title">代入压力公式</div><div class="step-body"><p>于是</p>
+        \[
+          p=-\sum_l a_l\left(-\frac13\frac{\varepsilon_l}{V}\right)
+          =\frac{1}{3V}\sum_l a_l\varepsilon_l
+          =\frac{U}{3V}.
+        \]</div></li><li><div class="step-title">为什么与统计无关</div><div class="step-body"><p>推导中只出现了能级和 \(a_l\) 的线性求和，没有假设 \(a_l\) 的具体分布。因此玻尔兹曼、玻色、费米三种统计都给出同一个关系。</p></div></li>
+    </ol>
+    
+    <div class="result">
+      <span class="result-label">结果</span>
+      \[
+      \boxed{p=\frac{U}{3V}}
+    \]
+    </div>
+    <div class="callout pink"><b>讨论与易错点：</b><p><b>物理意义：</b>光子气体、极端相对论电子气都满足 \(p=U/3V\)；辐射压比非相对论理想气体在同样能量密度下小一半。</p>
+    <p><b>易错：</b>极端相对论时 \(p=\varepsilon/c\)，不是 \(p=\sqrt{2m\varepsilon}\)；指数是 \(V^{-1/3}\)，不要照抄上一题的 \(V^{-2/3}\)。</p></div>
+  </div>
+</article>
+
+
+  <!-- 7.5 -->
+  
+<article class="qcard" id="q75">
+  <div class="qhead">
+    <div class="qnum">7.5</div>
+    <h2>A/B 原子随机分布的混合熵</h2>
+    <span class="tag">排列数 + 斯特林</span>
+  </div>
+  <div class="qbody">
+    <div class="problem">
+      <span class="problem-label">题目</span>
+      <p>固体含有 A、B 两种原子。试证明，由于原子在晶格结点上的随机分布引起的混合熵为</p>
+    \[
+      S=k\ln\frac{N!}{(Nx)![N(1-x)]!}
+      =-Nk[x\ln x+(1-x)\ln(1-x)],
+    \]
+    <p>其中 \(N\) 是总原子数，\(x\) 是 A 原子的百分比，\(1-x\) 是 B 原子的百分比，\(0\lt x\lt1\)。</p>
+    </div>
+    <div class="callout indigo"><b>公式来源：</b>教材 §7.3「熵的统计解释」与 §7.5「理想气体的熵」，pp.159–160、169–173；习题 7.5，p.183。核心是 \(S=k\ln W\)。</div>
+    <div class="callout gold"><b>先想什么：</b>先数“把 \(Nx\) 个 A 和 \(N(1-x)\) 个 B 放到 \(N\) 个格点上”有多少种方式。每个格点最多一个原子，A/B 原子各自不可分辨，所以是组合数，不是 \(2^N\)。</div>
+    <ol class="steps">
+      <li><div class="step-title">确定两类原子数</div><div class="step-body"><p>A 原子数 \(N_A=Nx\)，B 原子数 \(N_B=N(1-x)\)，且 \(N_A+N_B=N\)。</p></div></li><li><div class="step-title">数微观状态数</div><div class="step-body"><p>在 \(N\) 个格点中选出 \(N_A\) 个放 A，其余放 B：</p>
+        \[
+          W=\binom{N}{N_A}
+          =\frac{N!}{N_A!N_B!}
+          =\frac{N!}{(Nx)![N(1-x)]!}.
+        \]</div></li><li><div class="step-title">取对数并用斯特林公式</div><div class="step-body"><p>用 \(S=k\ln W\)，并用 \(\ln M!\approx M\ln M-M\)（\(M\gg1\)）：</p>
+        \[
+          \begin{aligned}
+            \ln W
+            &\approx N\ln N-N
+              -(Nx\ln(Nx)-Nx)\\
+            &\quad -[N(1-x)\ln(N(1-x))-N(1-x)].
+          \end{aligned}
+        \]</div></li><li><div class="step-title">合并同类项</div><div class="step-body"><p>把含 \(N\ln N\) 的项合并：</p>
+        \[
+          \begin{aligned}
+            \ln W
+            &=N\ln N-Nx\ln N-Nx\ln x\\
+            &\quad -N(1-x)\ln N-N(1-x)\ln(1-x)\\
+            &=-N[x\ln x+(1-x)\ln(1-x)].
+          \end{aligned}
+        \]
+        <p>其中 \(-N+Nx+N(1-x)=0\)，线性项相消。</p></div></li><li><div class="step-title">乘 \(k\) 得熵</div><div class="step-body"><p>因此</p>
+        \[
+          S=k\ln W
+          =-Nk[x\ln x+(1-x)\ln(1-x)].
+        \]</div></li>
+    </ol>
+    <figure class="figure">
+<svg viewBox="0 0 760 300" role="img" aria-label="Mixing entropy"><rect x="0" y="0" width="760" height="300" fill="#fff"/><line x1="64" y1="250.0" x2="736" y2="250.0" stroke="#edf3f1" stroke-width="1"/><line x1="64" y1="194.0" x2="736" y2="194.0" stroke="#edf3f1" stroke-width="1"/><line x1="64" y1="138.0" x2="736" y2="138.0" stroke="#edf3f1" stroke-width="1"/><line x1="64" y1="82.0" x2="736" y2="82.0" stroke="#edf3f1" stroke-width="1"/><line x1="64" y1="26.0" x2="736" y2="26.0" stroke="#edf3f1" stroke-width="1"/><line x1="64.0" y1="26" x2="64.0" y2="250" stroke="#edf3f1" stroke-width="1"/><line x1="232.0" y1="26" x2="232.0" y2="250" stroke="#edf3f1" stroke-width="1"/><line x1="400.0" y1="26" x2="400.0" y2="250" stroke="#edf3f1" stroke-width="1"/><line x1="568.0" y1="26" x2="568.0" y2="250" stroke="#edf3f1" stroke-width="1"/><line x1="736.0" y1="26" x2="736.0" y2="250" stroke="#edf3f1" stroke-width="1"/><line x1="64" y1="250" x2="736" y2="250" stroke="#405a56" stroke-width="1.6"/><line x1="64" y1="26" x2="64" y2="250" stroke="#405a56" stroke-width="1.6"/><polyline points="64.00,250.00 67.73,239.73 71.47,231.77 75.20,224.68 78.93,218.17 82.67,212.09 86.40,206.35 90.13,200.90 93.87,195.70 97.60,190.71 101.33,185.92 105.07,181.30 108.80,176.85 112.53,172.54 116.27,168.37 120.00,164.33 123.73,160.41 127.47,156.61 131.20,152.91 134.93,149.31 138.67,145.82 142.40,142.41 146.13,139.10 149.87,135.87 153.60,132.72 157.33,129.65 161.07,126.67 164.80,123.75 168.53,120.91 172.27,118.14 176.00,115.43 179.73,112.79 183.47,110.22 187.20,107.71 190.93,105.26 194.67,102.88 198.40,100.55 202.13,98.27 205.87,96.06 209.60,93.90 213.33,91.79 217.07,89.74 220.80,87.74 224.53,85.79 228.27,83.90 232.00,82.05 235.73,80.25 239.47,78.50 243.20,76.80 246.93,75.14 250.67,73.54 254.40,71.97 258.13,70.46 261.87,68.98 265.60,67.56 269.33,66.17 273.07,64.83 276.80,63.53 280.53,62.28 284.27,61.07 288.00,59.89 291.73,58.77 295.47,57.68 299.20,56.63 302.93,55.62 306.67,54.66 310.40,53.73 314.13,52.84 317.87,51.99 321.60,51.19 325.33,50.42 329.07,49.69 332.80,48.99 336.53,48.34 340.27,47.72 344.00,47.15 347.73,46.61 351.47,46.11 355.20,45.64 358.93,45.22 362.67,44.83 366.40,44.48 370.13,44.16 373.87,43.88 377.60,43.64 381.33,43.44 385.07,43.28 388.80,43.15 392.53,43.05 396.27,43.00 400.00,42.98 403.73,43.00 407.47,43.05 411.20,43.15 414.93,43.28 418.67,43.44 422.40,43.64 426.13,43.88 429.87,44.16 433.60,44.48 437.33,44.83 441.07,45.22 444.80,45.64 448.53,46.11 452.27,46.61 456.00,47.15 459.73,47.72 463.47,48.34 467.20,48.99 470.93,49.69 474.67,50.42 478.40,51.19 482.13,51.99 485.87,52.84 489.60,53.73 493.33,54.66 497.07,55.62 500.80,56.63 504.53,57.68 508.27,58.77 512.00,59.89 515.73,61.07 519.47,62.28 523.20,63.53 526.93,64.83 530.67,66.17 534.40,67.56 538.13,68.98 541.87,70.46 545.60,71.97 549.33,73.54 553.07,75.14 556.80,76.80 560.53,78.50 564.27,80.25 568.00,82.05 571.73,83.90 575.47,85.79 579.20,87.74 582.93,89.74 586.67,91.79 590.40,93.90 594.13,96.06 597.87,98.27 601.60,100.55 605.33,102.88 609.07,105.26 612.80,107.71 616.53,110.22 620.27,112.79 624.00,115.43 627.73,118.14 631.47,120.91 635.20,123.75 638.93,126.67 642.67,129.65 646.40,132.72 650.13,135.87 653.87,139.10 657.60,142.41 661.33,145.82 665.07,149.31 668.80,152.91 672.53,156.61 676.27,160.41 680.00,164.33 683.73,168.37 687.47,172.54 691.20,176.85 694.93,181.30 698.67,185.92 702.40,190.71 706.13,195.70 709.87,200.90 713.60,206.35 717.33,212.09 721.07,218.17 724.80,224.68 728.53,231.77 732.27,239.73 736.00,250.00" fill="none" stroke="#0e6b5e" stroke-width="3" stroke-linecap="round"/><text x="400.0" y="286" text-anchor="middle" font-size="14" fill="#405a56">x</text><text x="16" y="138.0" transform="rotate(-90 16 138.0)" text-anchor="middle" font-size="14" fill="#405a56">S/Nk</text><text x="64.0" y="269" text-anchor="middle" font-size="11" fill="#738a85">0</text><text x="232.0" y="269" text-anchor="middle" font-size="11" fill="#738a85">0.25</text><text x="400.0" y="269" text-anchor="middle" font-size="11" fill="#738a85">0.5</text><text x="568.0" y="269" text-anchor="middle" font-size="11" fill="#738a85">0.75</text><text x="736.0" y="269" text-anchor="middle" font-size="11" fill="#738a85">1</text><text x="56" y="254.0" text-anchor="end" font-size="11" fill="#738a85">0</text><text x="56" y="198.0" text-anchor="end" font-size="11" fill="#738a85">0.1875</text><text x="56" y="142.0" text-anchor="end" font-size="11" fill="#738a85">0.375</text><text x="56" y="86.0" text-anchor="end" font-size="11" fill="#738a85">0.5625</text><text x="56" y="30.0" text-anchor="end" font-size="11" fill="#738a85">0.75</text><line x1="78" y1="38" x2="105" y2="38" stroke="#0e6b5e" stroke-width="3"/><text x="112" y="42" font-size="12" fill="#405a56">S/Nk</text></svg>
+<figcaption>混合熵随 A 原子比例 \(x\) 的变化：\(x=\frac12\) 时最大，\(x\to0,1\) 时趋于零。</figcaption>
+</figure>
+    <div class="result">
+      <span class="result-label">结果</span>
+      \[
+      \boxed{S=-Nk[x\ln x+(1-x)\ln(1-x)]}
+    \]
+    </div>
+    <div class="callout pink"><b>讨论与易错点：</b><p><b>正性检查：</b>\(0\lt x\lt1\) 时 \(\ln x,\ln(1-x)\lt0\)，所以 \(S\gt0\)。当 \(x\to0\) 或 \(x\to1\) 时，\(x\ln x\to0\)，混合熵趋于零。</p>
+    <p><b>易错：</b>不要把 A/B 原子当成可分辨的“编号原子”再乘 \(N!\)；这里数的是格点占据方式。斯特林公式中的 \(-N\) 项必须保留，否则最后会多出常数项。</p></div>
+  </div>
+</article>
+
+
+  <!-- 7.8 -->
+  
+<article class="qcard" id="q78">
+  <div class="qhead">
+    <div class="qnum">7.8</div>
+    <h2>谱线的多普勒增宽</h2>
+    <span class="tag">麦克斯韦分布 + 频移</span>
+  </div>
+  <div class="qbody">
+    <div class="problem">
+      <span class="problem-label">题目</span>
+      <p>稀薄气体由某种原子构成。原子两个能级的能量差为</p>
+    \[
+      \varepsilon_2-\varepsilon_1=\hbar\omega_0.
+    \]
+    <p>当原子从高能级跃迁到低能级时，会发出频率 \(\omega_0\) 的光。由于原子速度分布和多普勒效应，谱仪看到的不是单一频率，而是频率的一个分布。求温度为 \(T\) 时谱线多普勒增宽的表达式。</p>
+    </div>
+    <div class="callout indigo"><b>公式来源：</b>教材 §7.3「麦克斯韦速度分布」，pp.163–165；习题 7.8，p.184。用一维速度分布 \(f(v_z)\) 和 non-relativistic 多普勒公式。</div>
+    <div class="callout gold"><b>先想什么：</b>把“频率分布”换成“速度分布”。对每个原子，观测频率由它沿视线方向的速度 \(v_z\) 决定；温度给的是 \(v_z\) 的高斯分布，所以频率也变成高斯分布。关键是做变量替换时乘上 \(|dv_z/d\omega|\)。</div>
+    <ol class="steps">
+      <li><div class="step-title">写多普勒频移</div><div class="step-body"><p>设原子沿观测方向的速度为 \(v_z\)，非相对论多普勒关系为</p>
+        \[
+          \omega=\omega_0\left(1+\frac{v_z}{c}\right)
+          \quad\Longrightarrow\quad
+          v_z=c\frac{\omega-\omega_0}{\omega_0}.
+        \]</div></li><li><div class="step-title">写一维速度分布</div><div class="step-body"><p>麦克斯韦分布对 \(v_z\) 的边缘分布是</p>
+        \[
+          f(v_z)\,dv_z
+          =\left(\frac{m}{2\pi kT}\right)^{1/2}
+          e^{-mv_z^2/(2kT)}\,dv_z.
+        \]</div></li><li><div class="step-title">换变量</div><div class="step-body"><p>由 \(dv_z=(c/\omega_0)d\omega\)，强度分布为</p>
+        \[
+          I(\omega)\,d\omega
+          =\frac{c}{\omega_0}
+          \left(\frac{m}{2\pi kT}\right)^{1/2}
+          \exp\left[-\frac{mc^2(\omega-\omega_0)^2}{2kT\omega_0^2}\right]d\omega.
+        \]</div></li><li><div class="step-title">认出高斯分布</div><div class="step-body"><p>这是一个中心在 \(\omega_0\) 的高斯线型，其标准差为</p>
+        \[
+          \sigma_\omega
+          =\frac{\omega_0}{c}\sqrt{\frac{kT}{m}}
+          =\omega_0\sqrt{\frac{kT}{mc^2}}.
+        \]
+        <p>如果按频率 \(\nu=\omega/(2\pi)\) 表示，则 \(\sigma_\nu=\nu_0\sqrt{kT/(mc^2)}\)。</p></div></li><li><div class="step-title">写出增宽</div><div class="step-body"><p>高斯线型的半高全宽为 \(2\sqrt{2\ln2}\,\sigma_\omega\)，所以</p>
+        \[
+          \Delta\omega_{\rm FWHM}
+          =2\omega_0\sqrt{\frac{2kT\ln2}{mc^2}}.
+        \]
+        <p>若把“多普勒宽度”定义为 \(1/e\) 半宽，则它就是 \(\sigma_\omega\)；不同教材定义不同，答题时写清楚即可。</p></div></li>
+    </ol>
+    <figure class="figure">
+<svg viewBox="0 0 760 300" role="img" aria-label="Doppler broadened line"><rect x="0" y="0" width="760" height="300" fill="#fff"/><line x1="64" y1="250.0" x2="736" y2="250.0" stroke="#edf3f1" stroke-width="1"/><line x1="64" y1="194.0" x2="736" y2="194.0" stroke="#edf3f1" stroke-width="1"/><line x1="64" y1="138.0" x2="736" y2="138.0" stroke="#edf3f1" stroke-width="1"/><line x1="64" y1="82.0" x2="736" y2="82.0" stroke="#edf3f1" stroke-width="1"/><line x1="64" y1="26.0" x2="736" y2="26.0" stroke="#edf3f1" stroke-width="1"/><line x1="64.0" y1="26" x2="64.0" y2="250" stroke="#edf3f1" stroke-width="1"/><line x1="232.0" y1="26" x2="232.0" y2="250" stroke="#edf3f1" stroke-width="1"/><line x1="400.0" y1="26" x2="400.0" y2="250" stroke="#edf3f1" stroke-width="1"/><line x1="568.0" y1="26" x2="568.0" y2="250" stroke="#edf3f1" stroke-width="1"/><line x1="736.0" y1="26" x2="736.0" y2="250" stroke="#edf3f1" stroke-width="1"/><line x1="64" y1="250" x2="736" y2="250" stroke="#405a56" stroke-width="1.6"/><line x1="64" y1="26" x2="64" y2="250" stroke="#405a56" stroke-width="1.6"/><polyline points="64.00,249.93 67.73,249.91 71.47,249.90 75.20,249.88 78.93,249.86 82.67,249.83 86.40,249.80 90.13,249.76 93.87,249.72 97.60,249.67 101.33,249.62 105.07,249.55 108.80,249.48 112.53,249.39 116.27,249.29 120.00,249.18 123.73,249.04 127.47,248.90 131.20,248.73 134.93,248.53 138.67,248.31 142.40,248.06 146.13,247.78 149.87,247.47 153.60,247.11 157.33,246.71 161.07,246.27 164.80,245.77 168.53,245.21 172.27,244.59 176.00,243.91 179.73,243.15 183.47,242.31 187.20,241.38 190.93,240.36 194.67,239.25 198.40,238.02 202.13,236.69 205.87,235.24 209.60,233.65 213.33,231.94 217.07,230.08 220.80,228.08 224.53,225.93 228.27,223.61 232.00,221.13 235.73,218.48 239.47,215.65 243.20,212.64 246.93,209.45 250.67,206.07 254.40,202.50 258.13,198.75 261.87,194.81 265.60,190.69 269.33,186.38 273.07,181.89 276.80,177.23 280.53,172.41 284.27,167.42 288.00,162.30 291.73,157.03 295.47,151.65 299.20,146.16 302.93,140.58 306.67,134.93 310.40,129.22 314.13,123.48 317.87,117.73 321.60,111.99 325.33,106.29 329.07,100.65 332.80,95.09 336.53,89.64 340.27,84.33 344.00,79.18 347.73,74.21 351.47,69.46 355.20,64.95 358.93,60.70 362.67,56.73 366.40,53.07 370.13,49.73 373.87,46.75 377.60,44.12 381.33,41.87 385.07,40.01 388.80,38.55 392.53,37.51 396.27,36.88 400.00,36.67 403.73,36.88 407.47,37.51 411.20,38.55 414.93,40.01 418.67,41.87 422.40,44.12 426.13,46.75 429.87,49.73 433.60,53.07 437.33,56.73 441.07,60.70 444.80,64.95 448.53,69.46 452.27,74.21 456.00,79.18 459.73,84.33 463.47,89.64 467.20,95.09 470.93,100.65 474.67,106.29 478.40,111.99 482.13,117.73 485.87,123.48 489.60,129.22 493.33,134.93 497.07,140.58 500.80,146.16 504.53,151.65 508.27,157.03 512.00,162.30 515.73,167.42 519.47,172.41 523.20,177.23 526.93,181.89 530.67,186.38 534.40,190.69 538.13,194.81 541.87,198.75 545.60,202.50 549.33,206.07 553.07,209.45 556.80,212.64 560.53,215.65 564.27,218.48 568.00,221.13 571.73,223.61 575.47,225.93 579.20,228.08 582.93,230.08 586.67,231.94 590.40,233.65 594.13,235.24 597.87,236.69 601.60,238.02 605.33,239.25 609.07,240.36 612.80,241.38 616.53,242.31 620.27,243.15 624.00,243.91 627.73,244.59 631.47,245.21 635.20,245.77 638.93,246.27 642.67,246.71 646.40,247.11 650.13,247.47 653.87,247.78 657.60,248.06 661.33,248.31 665.07,248.53 668.80,248.73 672.53,248.90 676.27,249.04 680.00,249.18 683.73,249.29 687.47,249.39 691.20,249.48 694.93,249.55 698.67,249.62 702.40,249.67 706.13,249.72 709.87,249.76 713.60,249.80 717.33,249.83 721.07,249.86 724.80,249.88 728.53,249.90 732.27,249.91 736.00,249.93" fill="none" stroke="#0e6b5e" stroke-width="3" stroke-linecap="round"/><polyline points="64.00,221.13 67.73,219.82 71.47,218.48 75.20,217.08 78.93,215.65 82.67,214.17 86.40,212.64 90.13,211.07 93.87,209.45 97.60,207.78 101.33,206.07 105.07,204.31 108.80,202.50 112.53,200.65 116.27,198.75 120.00,196.80 123.73,194.81 127.47,192.77 131.20,190.69 134.93,188.55 138.67,186.38 142.40,184.16 146.13,181.89 149.87,179.58 153.60,177.23 157.33,174.84 161.07,172.41 164.80,169.93 168.53,167.42 172.27,164.88 176.00,162.30 179.73,159.68 183.47,157.03 187.20,154.36 190.93,151.65 194.67,148.92 198.40,146.16 202.13,143.38 205.87,140.58 209.60,137.76 213.33,134.93 217.07,132.08 220.80,129.22 224.53,126.35 228.27,123.48 232.00,120.61 235.73,117.73 239.47,114.86 243.20,111.99 246.93,109.14 250.67,106.29 254.40,103.46 258.13,100.65 261.87,97.86 265.60,95.09 269.33,92.35 273.07,89.64 276.80,86.96 280.53,84.33 284.27,81.73 288.00,79.18 291.73,76.67 295.47,74.21 299.20,71.81 302.93,69.46 306.67,67.17 310.40,64.95 314.13,62.79 317.87,60.70 321.60,58.68 325.33,56.73 329.07,54.86 332.80,53.07 336.53,51.36 340.27,49.73 344.00,48.20 347.73,46.75 351.47,45.39 355.20,44.12 358.93,42.95 362.67,41.87 366.40,40.89 370.13,40.01 373.87,39.23 377.60,38.55 381.33,37.98 385.07,37.51 388.80,37.14 392.53,36.88 396.27,36.72 400.00,36.67 403.73,36.72 407.47,36.88 411.20,37.14 414.93,37.51 418.67,37.98 422.40,38.55 426.13,39.23 429.87,40.01 433.60,40.89 437.33,41.87 441.07,42.95 444.80,44.12 448.53,45.39 452.27,46.75 456.00,48.20 459.73,49.73 463.47,51.36 467.20,53.07 470.93,54.86 474.67,56.73 478.40,58.68 482.13,60.70 485.87,62.79 489.60,64.95 493.33,67.17 497.07,69.46 500.80,71.81 504.53,74.21 508.27,76.67 512.00,79.18 515.73,81.73 519.47,84.33 523.20,86.96 526.93,89.64 530.67,92.35 534.40,95.09 538.13,97.86 541.87,100.65 545.60,103.46 549.33,106.29 553.07,109.14 556.80,111.99 560.53,114.86 564.27,117.73 568.00,120.61 571.73,123.48 575.47,126.35 579.20,129.22 582.93,132.08 586.67,134.93 590.40,137.76 594.13,140.58 597.87,143.38 601.60,146.16 605.33,148.92 609.07,151.65 612.80,154.36 616.53,157.03 620.27,159.68 624.00,162.30 627.73,164.88 631.47,167.42 635.20,169.93 638.93,172.41 642.67,174.84 646.40,177.23 650.13,179.58 653.87,181.89 657.60,184.16 661.33,186.38 665.07,188.55 668.80,190.69 672.53,192.77 676.27,194.81 680.00,196.80 683.73,198.75 687.47,200.65 691.20,202.50 694.93,204.31 698.67,206.07 702.40,207.78 706.13,209.45 709.87,211.07 713.60,212.64 717.33,214.17 721.07,215.65 724.80,217.08 728.53,218.48 732.27,219.82 736.00,221.13" fill="none" stroke="#a43c70" stroke-width="3" stroke-dasharray="6 5" stroke-linecap="round"/><text x="400.0" y="286" text-anchor="middle" font-size="14" fill="#405a56">(\omega-\omega_0)/\sigma_0</text><text x="16" y="138.0" transform="rotate(-90 16 138.0)" text-anchor="middle" font-size="14" fill="#405a56">relative intensity</text><text x="64.0" y="269" text-anchor="middle" font-size="11" fill="#738a85">-4</text><text x="232.0" y="269" text-anchor="middle" font-size="11" fill="#738a85">-2</text><text x="400.0" y="269" text-anchor="middle" font-size="11" fill="#738a85">0</text><text x="568.0" y="269" text-anchor="middle" font-size="11" fill="#738a85">2</text><text x="736.0" y="269" text-anchor="middle" font-size="11" fill="#738a85">4</text><text x="56" y="254.0" text-anchor="end" font-size="11" fill="#738a85">0</text><text x="56" y="198.0" text-anchor="end" font-size="11" fill="#738a85">0.2625</text><text x="56" y="142.0" text-anchor="end" font-size="11" fill="#738a85">0.525</text><text x="56" y="86.0" text-anchor="end" font-size="11" fill="#738a85">0.7875</text><text x="56" y="30.0" text-anchor="end" font-size="11" fill="#738a85">1.05</text><line x1="78" y1="38" x2="105" y2="38" stroke="#0e6b5e" stroke-width="3"/><text x="112" y="42" font-size="12" fill="#405a56">T</text><line x1="78" y1="58" x2="105" y2="58" stroke="#a43c70" stroke-width="3" stroke-dasharray="6 5"/><text x="112" y="62" font-size="12" fill="#405a56">4T</text></svg>
+<figcaption>同一谱线在温度 \(T\) 与 \(4T\) 下的多普勒线型。温度越高，速度分布越宽，谱线越宽、峰值越低。</figcaption>
+</figure>
+    <div class="result">
+      <span class="result-label">结果</span>
+      \[
+      \boxed{
+        I(\omega)\propto
+        \exp\left[-\frac{mc^2(\omega-\omega_0)^2}{2kT\omega_0^2}\right]
+      }
+    \]
+    \[
+      \boxed{
+        \sigma_\omega=\omega_0\sqrt{\frac{kT}{mc^2}},\qquad
+        \Delta\omega_{\rm FWHM}
+        =2\omega_0\sqrt{\frac{2kT\ln2}{mc^2}}
+      }
+    \]
+    </div>
+    <div class="callout pink"><b>讨论与易错点：</b><p><b>温度/质量依赖：</b>\(\sigma_\omega\propto\sqrt{T/m}\)。温度越高、原子越轻，速度分布越宽，谱线越宽。</p>
+    <p><b>易错：</b>不要漏掉变量替换的 \(c/\omega_0\)；它保证 \(I(\omega)d\omega=f(v_z)dv_z\) 的归一化。还要说明这是非相对论结果，\(v_z\ll c\)。</p>
+    <p><b>与自然线宽的区别：</b>这里只考虑多普勒效应；实际谱线还可能叠加自然线宽、碰撞线宽和仪器线宽。</p></div>
+  </div>
+</article>
+
+
+  <!-- 7.9 -->
+  
+<article class="qcard" id="q79">
+  <div class="qhead">
+    <div class="qnum">7.9</div>
+    <h2>整体运动气体的动量分布</h2>
+    <span class="tag">伽利略变换</span>
+  </div>
+  <div class="qbody">
+    <div class="problem">
+      <span class="problem-label">题目</span>
+      <p>气体以恒定速度 \(v_0\) 沿 \(z\) 方向作整体运动。试证明，在平衡状态下，分子动量的最概然分布为</p>
+    \[
+      e^{-\alpha-\frac{\beta}{2m}[p_x^2+p_y^2+(p_z-p_0)^2]}
+      \frac{V\,dp_xdp_ydp_z}{h^3},
+      \qquad p_0=mv_0.
+    \]
+    </div>
+    <div class="callout indigo"><b>公式来源：</b>教材 §7.3「麦克斯韦速度分布」，pp.163–165；习题 7.9，p.184。核心是：在气体静止系里是各向同性麦克斯韦分布，换到实验室系只是把 \(p_z\) 平移 \(mv_0\)。</div>
+    <div class="callout gold"><b>先想什么：</b>先跳到“跟着气体一起运动”的参考系。在这个静止系里，分布是各向同性的；再用伽利略速度变换 \(v_z=v_z'+v_0\) 回到实验室系。不要重新推导玻尔兹曼分布。</div>
+    <ol class="steps">
+      <li><div class="step-title">静止系里的分布</div><div class="step-body"><p>在气体静止系中，分子动量为 \(\mathbf p'\)，分布为</p>
+        \[
+          dN=e^{-\alpha-\beta p'^2/(2m)}
+          \frac{V\,d^3p'}{h^3}.
+        \]</div></li><li><div class="step-title">伽利略变换</div><div class="step-body"><p>实验室系中分子速度为 \(\mathbf v=\mathbf v'+v_0\hat z\)，所以</p>
+        \[
+          p_x=p_x',\qquad p_y=p_y',\qquad p_z=p_z'+mv_0.
+        \]
+        <p>因此 \(p_z'=p_z-mv_0\)，且 \(dp_xdp_ydp_z=dp_x'dp_y'dp_z'\)。</p></div></li><li><div class="step-title">代回指数</div><div class="step-body"><p>把 \(p'^2\) 用实验室系动量表示：</p>
+        \[
+          p'^2=p_x^2+p_y^2+(p_z-mv_0)^2.
+        \]</div></li><li><div class="step-title">得到分布</div><div class="step-body"><p>代入后</p>
+        \[
+          dN=e^{-\alpha-\frac{\beta}{2m}[p_x^2+p_y^2+(p_z-mv_0)^2]}
+          \frac{V\,dp_xdp_ydp_z}{h^3}.
+        \]
+        <p>令 \(p_0=mv_0\)，就是题目要证的形式。</p></div></li><li><div class="step-title">归一化常数</div><div class="step-body"><p>对全部动量积分应得 \(N\)：</p>
+        \[
+          N=e^{-\alpha}\frac{V}{h^3}(2\pi mkT)^{3/2}
+          \quad\Longrightarrow\quad
+          e^{-\alpha}=\frac{Nh^3}{V(2\pi mkT)^{3/2}}.
+        \]
+        <p>这说明整体运动只改变分布中心，不改变动量分布的宽度。</p></div></li>
+    </ol>
+    
+    <div class="result">
+      <span class="result-label">结果</span>
+      \[
+      \boxed{
+        dN=e^{-\alpha-\frac{\beta}{2m}[p_x^2+p_y^2+(p_z-p_0)^2]}
+        \frac{V\,dp_xdp_ydp_z}{h^3}
+      }
+    \]
+    </div>
+    <div class="callout pink"><b>讨论与易错点：</b><p><b>图像：</b>在动量空间里，分布球心从原点平移到 \((0,0,mv_0)\)；温度只决定球的“胖瘦”，整体速度决定球心位置。</p>
+    <p><b>易错：</b>不要把这个分布写成 \(p_z^2\) 的平移；平移的是 \(p_z\) 本身。也不要忘记 \(p_0=mv_0\)，而不是 \(v_0\)。</p></div>
+  </div>
+</article>
+
+
+  <!-- 7.16 -->
+  
+<article class="qcard" id="q716">
+  <div class="qhead">
+    <div class="qnum">7.16</div>
+    <h2>含线性项的平均能量</h2>
+    <span class="tag">配分函数配方</span>
+  </div>
+  <div class="qbody">
+    <div class="problem">
+      <span class="problem-label">题目</span>
+      <p>已知粒子遵从经典玻尔兹曼分布，其能量表达式为</p>
+    \[
+      \varepsilon=\frac{1}{2m}(p_x^2+p_y^2+p_z^2)+ax^2+bx,
+    \]
+    <p>其中 \(a,b\) 是常量，求粒子的平均能量。</p>
+    </div>
+    <div class="callout indigo"><b>公式来源：</b>教材 §7.4「能量均分定理」，pp.165–169；习题 7.16，p.184。用 \(Z_1\) 或配分函数对 \(\beta\) 求导；也可用“配方 + 均分”。</div>
+    <div class="callout gold"><b>先想什么：</b>看到 \(ax^2+bx\) 先配方：它等于 \(a(x+b/2a)^2-b^2/(4a)\)。线性项不会让平均能量简单等于 \(2kT\)，而是把势能零点平移，最后多出一个与温度无关的常数修正。</div>
+    <ol class="steps">
+      <li><div class="step-title">写配分函数</div><div class="step-body"><p>对 \(x,y,z,p_x,p_y,p_z\) 积分：</p>
+        \[
+          Z_1=\frac{1}{h^3}
+          \int d^3p\,e^{-\beta p^2/(2m)}
+          \int dx\,e^{-\beta(ax^2+bx)}
+          \int dy\,dz.
+        \]</div></li><li><div class="step-title">先做动量积分</div><div class="step-body"><p>三个动量方向都是高斯积分：</p>
+        \[
+          \int d^3p\,e^{-\beta p^2/(2m)}
+          =(2\pi mkT)^{3/2}.
+        \]</div></li><li><div class="step-title">对 x 配方</div><div class="step-body"><p>设 \(a>0\)。配方：</p>
+        \[
+          ax^2+bx=a\left(x+\frac{b}{2a}\right)^2-\frac{b^2}{4a}.
+        \]
+        <p>于是</p>
+        \[
+          \int_{-\infty}^{\infty}e^{-\beta(ax^2+bx)}dx
+          =e^{\beta b^2/(4a)}
+          \sqrt{\frac{\pi}{\beta a}}.
+        \]</div></li><li><div class="step-title">对 \(\beta\) 求导</div><div class="step-body"><p>把与 \(\beta\) 有关的因子集中：</p>
+        \[
+          Z_1\propto \beta^{-3/2}\cdot\beta^{-1/2}
+          e^{\beta b^2/(4a)}.
+        \]
+        <p>因此</p>
+        \[
+          \ln Z_1=\text{常数}
+          -\frac32\ln\beta-\frac12\ln\beta
+          +\frac{b^2}{4a}\beta.
+        \]
+        \[
+          U=-\frac{\partial\ln Z_1}{\partial\beta}
+          =\frac{3}{2\beta}+\frac{1}{2\beta}-\frac{b^2}{4a}
+          =2kT-\frac{b^2}{4a}.
+        \]</div></li>
+    </ol>
+    
+    <div class="result">
+      <span class="result-label">结果</span>
+      \[
+      \boxed{\langle\varepsilon\rangle=2kT-\frac{b^2}{4a}}
+    \]
+    </div>
+    <div class="callout pink"><b>讨论与易错点：</b><p><b>检查：</b>当 \(b=0\) 时回到 \(2kT\)：三个平动自由度各 \(\frac12kT\)，一个谐振子势 \(ax^2\) 给 \(\frac12kT\)。</p>
+    <p><b>为什么不是简单的 \(2kT\)：</b>线性项把势能最小值从 \(x=0\) 移到 \(x=-b/(2a)\)，平均势能少了 \(b^2/(4a)\)。这一项与温度无关，所以不贡献热容。</p>
+    <p><b>易错：</b>配方时符号不要写错；积分要求 \(a>0\)，否则势能无下界，配分函数发散。</p></div>
+  </div>
+</article>
+
+
+  <!-- 7.17 -->
+  
+<article class="qcard" id="q717">
+  <div class="qhead">
+    <div class="qnum">7.17</div>
+    <h2>重力场中气柱的内能与热容</h2>
+    <span class="tag">重力势的配分函数</span>
+  </div>
+  <div class="qbody">
+    <div class="problem">
+      <span class="problem-label">题目</span>
+      <p>气柱的高度为 \(H\)，处在重力场中。试证明此气柱的内能和热容为</p>
+    \[
+      U=U_0+NkT-\frac{NmgH}{e^{mgH/kT}-1},
+    \]
+    \[
+      C_V=C_V^0+Nk
+      -\frac{N(mgH)^2e^{mgH/kT}}{(e^{mgH/kT}-1)^2}\frac{1}{kT^2},
+    \]
+    <p>其中 \(U_0\)、\(C_V^0\) 为无重力时理想气体的内能和热容。</p>
+    </div>
+    <div class="callout indigo"><b>公式来源：</b>教材 §7.4–§7.5，pp.165–173；习题 7.17，p.184。把重力势 \(mgz\) 放进玻尔兹曼因子，对 \(z\in[0,H]\) 积分。</div>
+    <div class="callout gold"><b>先想什么：</b>先算单粒子配分函数。动量部分照常给出 \((2\pi mkT)^{3/2}\)，真正的新内容是 \(z\) 积分 \(\int_0^H e^{-\beta mgz}dz\)。内能由 \(-\partial_\beta\ln Z_1\) 得到；热容再对 \(T\) 求导。</div>
+    <ol class="steps">
+      <li><div class="step-title">写单粒子配分函数</div><div class="step-body"><p>设气柱截面积为 \(A\)，体积 \(V=AH\)。单粒子能量</p>
+        \[
+          \varepsilon=\frac{p^2}{2m}+mgz.
+        \]
+        <p>配分函数</p>
+        \[
+          Z_1=\frac{A}{h^3}
+          \int d^3p\,e^{-\beta p^2/(2m)}
+          \int_0^H dz\,e^{-\beta mgz}.
+        \]</div></li><li><div class="step-title">做两个积分</div><div class="step-body"><p>动量积分给出 \((2\pi mkT)^{3/2}\)；高度积分给出</p>
+        \[
+          \int_0^H e^{-\beta mgz}dz
+          =\frac{1-e^{-\beta mgH}}{\beta mg}.
+        \]
+        <p>因此</p>
+        \[
+          Z_1=\frac{A}{h^3}(2\pi mkT)^{3/2}
+          \frac{1-e^{-x}}{\beta mg},
+          \qquad x=\frac{mgH}{kT}.
+        \]</div></li><li><div class="step-title">求内能</div><div class="step-body"><p>用 \(U=-N\partial_\beta\ln Z_1\)。动量部分给 \(\frac32NkT\)；高度部分：</p>
+        \[
+          -\frac{\partial}{\partial\beta}
+          \ln\frac{1-e^{-\beta mgH}}{\beta mg}
+          =kT-\frac{mgH}{e^{mgH/kT}-1}.
+        \]
+        <p>所以</p>
+        \[
+          U=\frac32NkT+NkT-\frac{NmgH}{e^{mgH/kT}-1}.
+        \]
+        <p>把无重力内能记作 \(U_0=\frac32NkT\)，就是题给形式。</p></div></li><li><div class="step-title">对温度求热容</div><div class="step-body"><p>\(C_V=(\partial U/\partial T)_V\)。对</p>
+        \[
+          -\frac{NmgH}{e^{a/T}-1},\qquad a=\frac{mgH}{k}
+        \]
+        <p>求导：</p>
+        \[
+          \frac{d}{dT}\frac{1}{e^{a/T}-1}
+          =\frac{a e^{a/T}}{T^2(e^{a/T}-1)^2}.
+        \]
+        <p>因此</p>
+        \[
+          C_V=C_V^0+Nk
+          -\frac{N(mgH)^2e^{mgH/kT}}{kT^2(e^{mgH/kT}-1)^2},
+        \]
+        <p>其中 \(C_V^0=\frac32Nk\)。</p></div></li><li><div class="step-title">讨论两个极限</div><div class="step-body"><p>高温 \(kT\gg mgH\)（\(x\ll1\)）：\(e^x/(e^x-1)^2\approx1/x^2\)，最后一项趋于 \(Nk\)，所以 \(C_V\to C_V^0=\frac32Nk\)。此时密度几乎均匀，平均势能不随温度变。</p>
+        <p>低温 \(kT\ll mgH\)（\(x\gg1\)）：指数项可忽略，\(C_V\to C_V^0+Nk=\frac52Nk\)。粒子集中在底部，势能平均约 \(kT\)，多出一个 \(Nk\) 的热容。</p></div></li>
+    </ol>
+    <figure class="figure">
+<svg viewBox="0 0 760 300" role="img" aria-label="Heat capacity of a column"><rect x="0" y="0" width="760" height="300" fill="#fff"/><line x1="64" y1="250.0" x2="736" y2="250.0" stroke="#edf3f1" stroke-width="1"/><line x1="64" y1="194.0" x2="736" y2="194.0" stroke="#edf3f1" stroke-width="1"/><line x1="64" y1="138.0" x2="736" y2="138.0" stroke="#edf3f1" stroke-width="1"/><line x1="64" y1="82.0" x2="736" y2="82.0" stroke="#edf3f1" stroke-width="1"/><line x1="64" y1="26.0" x2="736" y2="26.0" stroke="#edf3f1" stroke-width="1"/><line x1="64.0" y1="26" x2="64.0" y2="250" stroke="#edf3f1" stroke-width="1"/><line x1="232.0" y1="26" x2="232.0" y2="250" stroke="#edf3f1" stroke-width="1"/><line x1="400.0" y1="26" x2="400.0" y2="250" stroke="#edf3f1" stroke-width="1"/><line x1="568.0" y1="26" x2="568.0" y2="250" stroke="#edf3f1" stroke-width="1"/><line x1="736.0" y1="26" x2="736.0" y2="250" stroke="#edf3f1" stroke-width="1"/><line x1="64" y1="250" x2="736" y2="250" stroke="#405a56" stroke-width="1.6"/><line x1="64" y1="26" x2="64" y2="250" stroke="#405a56" stroke-width="1.6"/><polyline points="64.00,44.67 67.73,44.67 71.47,44.67 75.20,44.67 78.93,44.69 82.67,44.75 86.40,44.88 90.13,45.11 93.87,45.50 97.60,46.09 101.33,46.94 105.07,48.10 108.80,49.64 112.53,51.63 116.27,54.16 120.00,57.29 123.73,61.11 127.47,65.72 131.20,71.21 134.93,77.69 138.67,85.25 142.40,94.02 146.13,104.12 149.87,115.65 153.60,128.76 157.33,143.58 161.07,160.24 164.80,178.89 168.53,199.68 172.27,222.77 176.00,248.31 179.73,250.00 183.47,250.00 187.20,250.00 190.93,250.00 194.67,250.00 198.40,250.00 202.13,250.00 205.87,250.00 209.60,250.00 213.33,250.00 217.07,250.00 220.80,250.00 224.53,250.00 228.27,250.00 232.00,250.00 235.73,250.00 239.47,250.00 243.20,250.00 246.93,250.00 250.67,250.00 254.40,250.00 258.13,250.00 261.87,250.00 265.60,250.00 269.33,250.00 273.07,250.00 276.80,250.00 280.53,250.00 284.27,250.00 288.00,250.00 291.73,250.00 295.47,250.00 299.20,250.00 302.93,250.00 306.67,250.00 310.40,250.00 314.13,250.00 317.87,250.00 321.60,250.00 325.33,250.00 329.07,250.00 332.80,250.00 336.53,250.00 340.27,250.00 344.00,250.00 347.73,250.00 351.47,250.00 355.20,250.00 358.93,250.00 362.67,250.00 366.40,250.00 370.13,250.00 373.87,250.00 377.60,250.00 381.33,250.00 385.07,250.00 388.80,250.00 392.53,250.00 396.27,250.00 400.00,250.00 403.73,250.00 407.47,250.00 411.20,250.00 414.93,250.00 418.67,250.00 422.40,250.00 426.13,250.00 429.87,250.00 433.60,250.00 437.33,250.00 441.07,250.00 444.80,250.00 448.53,250.00 452.27,250.00 456.00,250.00 459.73,250.00 463.47,250.00 467.20,250.00 470.93,250.00 474.67,250.00 478.40,250.00 482.13,250.00 485.87,250.00 489.60,250.00 493.33,250.00 497.07,250.00 500.80,250.00 504.53,250.00 508.27,250.00 512.00,250.00 515.73,250.00 519.47,250.00 523.20,250.00 526.93,250.00 530.67,250.00 534.40,250.00 538.13,250.00 541.87,250.00 545.60,250.00 549.33,250.00 553.07,250.00 556.80,250.00 560.53,250.00 564.27,250.00 568.00,250.00 571.73,250.00 575.47,250.00 579.20,250.00 582.93,250.00 586.67,250.00 590.40,250.00 594.13,250.00 597.87,250.00 601.60,250.00 605.33,250.00 609.07,250.00 612.80,250.00 616.53,250.00 620.27,250.00 624.00,250.00 627.73,250.00 631.47,250.00 635.20,250.00 638.93,250.00 642.67,250.00 646.40,250.00 650.13,250.00 653.87,250.00 657.60,250.00 661.33,250.00 665.07,250.00 668.80,250.00 672.53,250.00 676.27,250.00 680.00,250.00 683.73,250.00 687.47,250.00 691.20,250.00 694.93,250.00 698.67,250.00 702.40,250.00 706.13,250.00 709.87,250.00 713.60,250.00 717.33,250.00 721.07,250.00 724.80,250.00 728.53,250.00 732.27,250.00 736.00,250.00" fill="none" stroke="#0e6b5e" stroke-width="3" stroke-linecap="round"/><polyline points="64.00,44.67 67.73,44.67 71.47,44.67 75.20,44.67 78.93,44.67 82.67,44.67 86.40,44.67 90.13,44.67 93.87,44.67 97.60,44.67 101.33,44.67 105.07,44.67 108.80,44.67 112.53,44.67 116.27,44.67 120.00,44.67 123.73,44.67 127.47,44.67 131.20,44.67 134.93,44.67 138.67,44.67 142.40,44.67 146.13,44.67 149.87,44.67 153.60,44.67 157.33,44.67 161.07,44.67 164.80,44.67 168.53,44.67 172.27,44.67 176.00,44.67 179.73,44.67 183.47,44.67 187.20,44.67 190.93,44.67 194.67,44.67 198.40,44.67 202.13,44.67 205.87,44.67 209.60,44.67 213.33,44.67 217.07,44.67 220.80,44.67 224.53,44.67 228.27,44.67 232.00,44.67 235.73,44.67 239.47,44.67 243.20,44.67 246.93,44.67 250.67,44.67 254.40,44.67 258.13,44.67 261.87,44.67 265.60,44.67 269.33,44.67 273.07,44.67 276.80,44.67 280.53,44.67 284.27,44.67 288.00,44.67 291.73,44.67 295.47,44.67 299.20,44.67 302.93,44.67 306.67,44.67 310.40,44.67 314.13,44.67 317.87,44.67 321.60,44.67 325.33,44.67 329.07,44.67 332.80,44.67 336.53,44.67 340.27,44.67 344.00,44.67 347.73,44.67 351.47,44.67 355.20,44.67 358.93,44.67 362.67,44.67 366.40,44.67 370.13,44.67 373.87,44.67 377.60,44.67 381.33,44.67 385.07,44.67 388.80,44.67 392.53,44.67 396.27,44.67 400.00,44.67 403.73,44.67 407.47,44.67 411.20,44.67 414.93,44.67 418.67,44.67 422.40,44.67 426.13,44.67 429.87,44.67 433.60,44.67 437.33,44.67 441.07,44.67 444.80,44.67 448.53,44.67 452.27,44.67 456.00,44.67 459.73,44.67 463.47,44.67 467.20,44.67 470.93,44.67 474.67,44.67 478.40,44.67 482.13,44.67 485.87,44.67 489.60,44.67 493.33,44.67 497.07,44.67 500.80,44.67 504.53,44.67 508.27,44.67 512.00,44.67 515.73,44.67 519.47,44.67 523.20,44.67 526.93,44.67 530.67,44.67 534.40,44.67 538.13,44.67 541.87,44.67 545.60,44.67 549.33,44.67 553.07,44.67 556.80,44.67 560.53,44.67 564.27,44.67 568.00,44.67 571.73,44.67 575.47,44.67 579.20,44.67 582.93,44.67 586.67,44.67 590.40,44.67 594.13,44.67 597.87,44.67 601.60,44.67 605.33,44.67 609.07,44.67 612.80,44.67 616.53,44.67 620.27,44.67 624.00,44.67 627.73,44.67 631.47,44.67 635.20,44.67 638.93,44.67 642.67,44.67 646.40,44.67 650.13,44.67 653.87,44.67 657.60,44.67 661.33,44.67 665.07,44.67 668.80,44.67 672.53,44.67 676.27,44.67 680.00,44.67 683.73,44.67 687.47,44.67 691.20,44.67 694.93,44.67 698.67,44.67 702.40,44.67 706.13,44.67 709.87,44.67 713.60,44.67 717.33,44.67 721.07,44.67 724.80,44.67 728.53,44.67 732.27,44.67 736.00,44.67" fill="none" stroke="#a43c70" stroke-width="3" stroke-dasharray="5 5" stroke-linecap="round"/><polyline points="64.00,231.33 67.73,231.33 71.47,231.33 75.20,231.33 78.93,231.33 82.67,231.33 86.40,231.33 90.13,231.33 93.87,231.33 97.60,231.33 101.33,231.33 105.07,231.33 108.80,231.33 112.53,231.33 116.27,231.33 120.00,231.33 123.73,231.33 127.47,231.33 131.20,231.33 134.93,231.33 138.67,231.33 142.40,231.33 146.13,231.33 149.87,231.33 153.60,231.33 157.33,231.33 161.07,231.33 164.80,231.33 168.53,231.33 172.27,231.33 176.00,231.33 179.73,231.33 183.47,231.33 187.20,231.33 190.93,231.33 194.67,231.33 198.40,231.33 202.13,231.33 205.87,231.33 209.60,231.33 213.33,231.33 217.07,231.33 220.80,231.33 224.53,231.33 228.27,231.33 232.00,231.33 235.73,231.33 239.47,231.33 243.20,231.33 246.93,231.33 250.67,231.33 254.40,231.33 258.13,231.33 261.87,231.33 265.60,231.33 269.33,231.33 273.07,231.33 276.80,231.33 280.53,231.33 284.27,231.33 288.00,231.33 291.73,231.33 295.47,231.33 299.20,231.33 302.93,231.33 306.67,231.33 310.40,231.33 314.13,231.33 317.87,231.33 321.60,231.33 325.33,231.33 329.07,231.33 332.80,231.33 336.53,231.33 340.27,231.33 344.00,231.33 347.73,231.33 351.47,231.33 355.20,231.33 358.93,231.33 362.67,231.33 366.40,231.33 370.13,231.33 373.87,231.33 377.60,231.33 381.33,231.33 385.07,231.33 388.80,231.33 392.53,231.33 396.27,231.33 400.00,231.33 403.73,231.33 407.47,231.33 411.20,231.33 414.93,231.33 418.67,231.33 422.40,231.33 426.13,231.33 429.87,231.33 433.60,231.33 437.33,231.33 441.07,231.33 444.80,231.33 448.53,231.33 452.27,231.33 456.00,231.33 459.73,231.33 463.47,231.33 467.20,231.33 470.93,231.33 474.67,231.33 478.40,231.33 482.13,231.33 485.87,231.33 489.60,231.33 493.33,231.33 497.07,231.33 500.80,231.33 504.53,231.33 508.27,231.33 512.00,231.33 515.73,231.33 519.47,231.33 523.20,231.33 526.93,231.33 530.67,231.33 534.40,231.33 538.13,231.33 541.87,231.33 545.60,231.33 549.33,231.33 553.07,231.33 556.80,231.33 560.53,231.33 564.27,231.33 568.00,231.33 571.73,231.33 575.47,231.33 579.20,231.33 582.93,231.33 586.67,231.33 590.40,231.33 594.13,231.33 597.87,231.33 601.60,231.33 605.33,231.33 609.07,231.33 612.80,231.33 616.53,231.33 620.27,231.33 624.00,231.33 627.73,231.33 631.47,231.33 635.20,231.33 638.93,231.33 642.67,231.33 646.40,231.33 650.13,231.33 653.87,231.33 657.60,231.33 661.33,231.33 665.07,231.33 668.80,231.33 672.53,231.33 676.27,231.33 680.00,231.33 683.73,231.33 687.47,231.33 691.20,231.33 694.93,231.33 698.67,231.33 702.40,231.33 706.13,231.33 709.87,231.33 713.60,231.33 717.33,231.33 721.07,231.33 724.80,231.33 728.53,231.33 732.27,231.33 736.00,231.33" fill="none" stroke="#57489a" stroke-width="3" stroke-dasharray="2 5" stroke-linecap="round"/><text x="400.0" y="286" text-anchor="middle" font-size="14" fill="#405a56">T/T_0,\quad T_0=mgH/k</text><text x="16" y="138.0" transform="rotate(-90 16 138.0)" text-anchor="middle" font-size="14" fill="#405a56">C_V/Nk</text><text x="64.0" y="269" text-anchor="middle" font-size="11" fill="#738a85">0.05</text><text x="232.0" y="269" text-anchor="middle" font-size="11" fill="#738a85">1.5375</text><text x="400.0" y="269" text-anchor="middle" font-size="11" fill="#738a85">3.025</text><text x="568.0" y="269" text-anchor="middle" font-size="11" fill="#738a85">4.5125</text><text x="736.0" y="269" text-anchor="middle" font-size="11" fill="#738a85">6</text><text x="56" y="254.0" text-anchor="end" font-size="11" fill="#738a85">1.4</text><text x="56" y="198.0" text-anchor="end" font-size="11" fill="#738a85">1.7</text><text x="56" y="142.0" text-anchor="end" font-size="11" fill="#738a85">2</text><text x="56" y="86.0" text-anchor="end" font-size="11" fill="#738a85">2.3</text><text x="56" y="30.0" text-anchor="end" font-size="11" fill="#738a85">2.6</text><line x1="78" y1="38" x2="105" y2="38" stroke="#0e6b5e" stroke-width="3"/><text x="112" y="42" font-size="12" fill="#405a56">C_V/Nk</text><line x1="78" y1="58" x2="105" y2="58" stroke="#a43c70" stroke-width="3" stroke-dasharray="5 5"/><text x="112" y="62" font-size="12" fill="#405a56">低温极限 2.5</text><line x1="78" y1="78" x2="105" y2="78" stroke="#57489a" stroke-width="3" stroke-dasharray="2 5"/><text x="112" y="82" font-size="12" fill="#405a56">高温极限 1.5</text></svg>
+<figcaption>重力场中有限高气柱的 \(C_V\)：低温时粒子集中在底部，\(C_V\to\frac52Nk\)；高温时密度趋于均匀，势能平均几乎不随温度变，\(C_V\to\frac32Nk\)。</figcaption>
+</figure>
+    <div class="result">
+      <span class="result-label">结果</span>
+      \[
+      \boxed{
+        U=U_0+NkT-\frac{NmgH}{e^{mgH/kT}-1}
+      }
+    \]
+    \[
+      \boxed{
+        C_V=C_V^0+Nk
+        -\frac{N(mgH)^2e^{mgH/kT}}{kT^2(e^{mgH/kT}-1)^2}
+      }
+    \]
+    </div>
+    <div class="callout pink"><b>讨论与易错点：</b><p><b>别漏 \(U_0\)：</b>题给的 \(U_0\) 是“无重力时”的内能，三维理想气体 \(U_0=\frac32NkT\)；不要把它当成一个与温度无关的常数。</p>
+    <p><b>物理解释：</b>有限高气柱的势能平均在低温下约 \(kT\)，高温下趋于常数 \(mgH/2\)，所以热容从 \(\frac52Nk\) 降到 \(\frac32Nk\)。</p>
+    <p><b>易错：</b>对 \(T\) 求导时，\(x=mgH/(kT)\) 也含 \(T\)，要用链式法则；不要把 \(e^x\) 当常数。</p></div>
+  </div>
+</article>
+
+
+  <!-- 7.19 -->
+  
+<article class="qcard" id="q719">
+  <div class="qhead">
+    <div class="qnum">7.19</div>
+    <h2>双原子分子理想气体的转动熵</h2>
+    <span class="tag">高温转动配分函数</span>
+  </div>
+  <div class="qbody">
+    <div class="problem">
+      <span class="problem-label">题目</span>
+      <p>对于双原子分子，常温下 \(kT\) 远大于转动能级间距。试求双原子分子理想气体的转动熵。</p>
+    </div>
+    <div class="callout indigo"><b>公式来源：</b>教材 §7.6「理想气体的熵」，pp.173–176；习题 7.19，p.184。用刚性转子能级 \(E_J=\frac{\hbar^2}{2I}J(J+1)\)，高温下把求和换成积分。</div>
+    <div class="callout gold"><b>先想什么：</b>“常温下 \(kT\) 远大于转动能级间距”就是高温极限。这时相邻 \(J\) 的能级差远小于 \(kT\)，可以用积分代替求和。先求转动配分函数 \(Z_{\rm rot}\)，再用 \(F=-NkT\ln Z_{\rm rot}\) 和 \(S=(U-F)/T\)。</div>
+    <ol class="steps">
+      <li><div class="step-title">写转动能级和简并度</div><div class="step-body"><p>刚性转子：</p>
+        \[
+          E_J=\frac{\hbar^2}{2I}J(J+1),\qquad
+          g_J=2J+1,\qquad J=0,1,2,\cdots
+        \]</div></li><li><div class="step-title">高温下求和转积分</div><div class="step-body"><p>配分函数</p>
+        \[
+          Z_{\rm rot}=\sum_{J=0}^{\infty}(2J+1)
+          e^{-\beta\hbar^2J(J+1)/(2I)}.
+        \]
+        <p>令 \(x=J(J+1)\)，则 \(dx=(2J+1)dJ\)，所以</p>
+        \[
+          Z_{\rm rot}\approx\int_0^\infty(2J+1)
+          e^{-\beta\hbar^2J(J+1)/(2I)}dJ
+          =\frac{2I}{\beta\hbar^2}
+          =\frac{2IkT}{\hbar^2}.
+        \]</div></li><li><div class="step-title">用配分函数求熵</div><div class="step-body"><p>对 \(N\) 个独立分子，转动自由能</p>
+        \[
+          F_{\rm rot}=-NkT\ln Z_{\rm rot}.
+        \]
+        <p>熵</p>
+        \[
+          S_{\rm rot}
+          =-\left(\frac{\partial F_{\rm rot}}{\partial T}\right)_V
+          =Nk\left(\ln Z_{\rm rot}+T\frac{\partial\ln Z_{\rm rot}}{\partial T}\right).
+        \]
+        <p>因为 \(Z_{\rm rot}\propto T\)，所以 \(T\partial_T\ln Z_{\rm rot}=1\)，于是</p>
+        \[
+          S_{\rm rot}=Nk[\ln Z_{\rm rot}+1].
+        \]</div></li><li><div class="step-title">写成常用形式</div><div class="step-body"><p>代入 \(Z_{\rm rot}=2IkT/\hbar^2=8\pi^2IkT/h^2\)：</p>
+        \[
+          S_{\rm rot}
+          =Nk\left[\ln\left(\frac{2IkT}{\hbar^2}\right)+1\right]
+          =Nk\left[\ln\left(\frac{8\pi^2IkT}{h^2}\right)+1\right].
+        \]
+        <p>若定义转动特征温度 \(\theta_{\rm rot}=\hbar^2/(2Ik)\)，则</p>
+        \[
+          S_{\rm rot}=Nk\left[\ln\frac{T}{\theta_{\rm rot}}+1\right].
+        \]</div></li><li><div class="step-title">同核分子的对称数</div><div class="step-body"><p>若双原子分子是同核的（如 \(\mathrm{H_2}\)、\(\mathrm{N_2}\)），交换两个核给出同一构型，配分函数还要除以对称数 \(\sigma=2\)。这时</p>
+        \[
+          S_{\rm rot}=Nk\left[\ln\frac{T}{2\theta_{\rm rot}}+1\right].
+        \]
+        <p>异核分子取 \(\sigma=1\)，用上面的式子。</p></div></li>
+    </ol>
+    
+    <div class="result">
+      <span class="result-label">结果</span>
+      \[
+      \boxed{
+        S_{\rm rot}=Nk\left[\ln\left(\frac{2IkT}{\hbar^2}\right)+1\right]
+      }
+    \]
+    </div>
+    <div class="callout pink"><b>讨论与易错点：</b><p><b>只算转动：</b>题目问“转动熵”，不要加平动、振动、电子贡献。总熵是各项相加。</p>
+    <p><b>高温条件：</b>\(kT\gg\hbar^2/(2I)\)，即 \(T\gg\theta_{\rm rot}\)。低温时不能把求和换成积分，必须逐项求和。</p>
+    <p><b>易错：</b>转动能级差是 \(\frac{\hbar^2}{I}(J+1)\)，不是 \(\frac{\hbar^2}{2I}\)；积分时 \(dx=(2J+1)dJ\) 正好消掉简并度。</p></div>
+  </div>
+</article>
+
+
+  <!-- 7.21 -->
+  
+<article class="qcard" id="q721">
+  <div class="qhead">
+    <div class="qnum">7.21</div>
+    <h2>二能级定域系统的内能与熵</h2>
+    <span class="tag">两能级配分函数</span>
+  </div>
+  <div class="qbody">
+    <div class="problem">
+      <span class="problem-label">题目</span>
+      <p>定域系统含有 \(N\) 个近独立粒子，每个粒子有两个非简并能级 \(\varepsilon_1\) 和 \(\varepsilon_2\)（\(\varepsilon_2\gt\varepsilon_1\)）。求在温度为 \(T\) 的热平衡状态下系统的内能和熵，并在高温和低温极限下将结果化简，加以解释。</p>
+    </div>
+    <div class="callout indigo"><b>公式来源：</b>教材 §7.5–§7.6，pp.169–176；习题 7.21，p.184。定域粒子可分辨，配分函数是单粒子配分函数的 \(N\) 次方。</div>
+    <div class="callout gold"><b>先想什么：</b>这是整章最标准的“两能级模型”。先写单粒子配分函数 \(Z_1=e^{-\beta\varepsilon_1}+e^{-\beta\varepsilon_2}\)，再算 \(U=-N\partial_\beta\ln Z_1\) 和 \(F=-NkT\ln Z_1\)。令 \(\Delta=\varepsilon_2-\varepsilon_1\) 会让公式最简洁。</div>
+    <ol class="steps">
+      <li><div class="step-title">写单粒子配分函数</div><div class="step-body"><p>每个粒子两个非简并态，所以</p>
+        \[
+          Z_1=e^{-\beta\varepsilon_1}+e^{-\beta\varepsilon_2}
+          =e^{-\beta\varepsilon_1}(1+e^{-\beta\Delta}),
+          \qquad \Delta=\varepsilon_2-\varepsilon_1.
+        \]</div></li><li><div class="step-title">求内能</div><div class="step-body"><p>对 \(N\) 个定域粒子，\(U=-N\partial_\beta\ln Z_1\)：</p>
+        \[
+          U=N\frac{\varepsilon_1e^{-\beta\varepsilon_1}
+          +\varepsilon_2e^{-\beta\varepsilon_2}}{Z_1}
+          =N\left[\varepsilon_1+\frac{\Delta}{e^{\beta\Delta}+1}\right].
+        \]</div></li><li><div class="step-title">求熵</div><div class="step-body"><p>自由能</p>
+        \[
+          F=-NkT\ln Z_1
+          =N\varepsilon_1-NkT\ln(1+e^{-\beta\Delta}).
+        \]
+        <p>由 \(S=(U-F)/T\)：</p>
+        \[
+          S=Nk\left[\ln(1+e^{-\beta\Delta})
+          +\frac{\beta\Delta}{e^{\beta\Delta}+1}\right].
+        \]</div></li><li><div class="step-title">用概率表示（可选）</div><div class="step-body"><p>令 \(p_1=\frac{1}{1+e^{-\beta\Delta}}\)，\(p_2=\frac{e^{-\beta\Delta}}{1+e^{-\beta\Delta}}\)，则</p>
+        \[
+          S=-Nk(p_1\ln p_1+p_2\ln p_2),
+        \]
+        <p>与上式完全等价。这个写法更直观：熵就是两个能级占据概率的香农熵。</p></div></li><li><div class="step-title">高温极限</div><div class="step-body"><p>\(kT\gg\Delta\)，即 \(\beta\Delta\ll1\)：</p>
+        \[
+          U\approx N\left(\varepsilon_1+\frac{\Delta}{2}\right)
+          =\frac{N(\varepsilon_1+\varepsilon_2)}{2},
+        \]
+        \[
+          S\approx Nk\ln2.
+        \]
+        <p>两个能级几乎等概率占据，每个粒子有 2 个可及状态，熵最大。</p></div></li><li><div class="step-title">低温极限</div><div class="step-body"><p>\(kT\ll\Delta\)，即 \(\beta\Delta\gg1\)：</p>
+        \[
+          U\approx N\varepsilon_1,\qquad
+          S\approx Nk\beta\Delta e^{-\beta\Delta}\to0.
+        \]
+        <p>所有粒子都落到基态，系统只有一种微观状态，熵趋于零（热力学第三定律）。</p></div></li>
+    </ol>
+    <figure class="figure">
+<svg viewBox="0 0 760 300" role="img" aria-label="Two-level system"><rect x="0" y="0" width="760" height="300" fill="#fff"/><line x1="64" y1="250.0" x2="736" y2="250.0" stroke="#edf3f1" stroke-width="1"/><line x1="64" y1="194.0" x2="736" y2="194.0" stroke="#edf3f1" stroke-width="1"/><line x1="64" y1="138.0" x2="736" y2="138.0" stroke="#edf3f1" stroke-width="1"/><line x1="64" y1="82.0" x2="736" y2="82.0" stroke="#edf3f1" stroke-width="1"/><line x1="64" y1="26.0" x2="736" y2="26.0" stroke="#edf3f1" stroke-width="1"/><line x1="64.0" y1="26" x2="64.0" y2="250" stroke="#edf3f1" stroke-width="1"/><line x1="232.0" y1="26" x2="232.0" y2="250" stroke="#edf3f1" stroke-width="1"/><line x1="400.0" y1="26" x2="400.0" y2="250" stroke="#edf3f1" stroke-width="1"/><line x1="568.0" y1="26" x2="568.0" y2="250" stroke="#edf3f1" stroke-width="1"/><line x1="736.0" y1="26" x2="736.0" y2="250" stroke="#edf3f1" stroke-width="1"/><line x1="64" y1="250" x2="736" y2="250" stroke="#405a56" stroke-width="1.6"/><line x1="64" y1="26" x2="64" y2="250" stroke="#405a56" stroke-width="1.6"/><polyline points="64.00,250.00 67.73,250.00 71.47,249.96 75.20,249.75 78.93,249.16 82.67,248.06 86.40,246.43 90.13,244.33 93.87,241.87 97.60,239.15 101.33,236.28 105.07,233.34 108.80,230.39 112.53,227.48 116.27,224.64 120.00,221.90 123.73,219.27 127.47,216.75 131.20,214.36 134.93,212.08 138.67,209.92 142.40,207.87 146.13,205.93 149.87,204.09 153.60,202.35 157.33,200.69 161.07,199.13 164.80,197.64 168.53,196.23 172.27,194.89 176.00,193.62 179.73,192.41 183.47,191.25 187.20,190.15 190.93,189.10 194.67,188.10 198.40,187.15 202.13,186.23 205.87,185.36 209.60,184.52 213.33,183.72 217.07,182.95 220.80,182.22 224.53,181.51 228.27,180.83 232.00,180.17 235.73,179.54 239.47,178.94 243.20,178.35 246.93,177.79 250.67,177.25 254.40,176.73 258.13,176.22 261.87,175.73 265.60,175.26 269.33,174.80 273.07,174.36 276.80,173.93 280.53,173.52 284.27,173.12 288.00,172.73 291.73,172.35 295.47,171.98 299.20,171.63 302.93,171.28 306.67,170.95 310.40,170.62 314.13,170.30 317.87,169.99 321.60,169.69 325.33,169.40 329.07,169.12 332.80,168.84 336.53,168.57 340.27,168.31 344.00,168.05 347.73,167.80 351.47,167.56 355.20,167.32 358.93,167.09 362.67,166.86 366.40,166.64 370.13,166.42 373.87,166.21 377.60,166.01 381.33,165.80 385.07,165.61 388.80,165.41 392.53,165.23 396.27,165.04 400.00,164.86 403.73,164.68 407.47,164.51 411.20,164.34 414.93,164.17 418.67,164.01 422.40,163.85 426.13,163.69 429.87,163.54 433.60,163.39 437.33,163.24 441.07,163.10 444.80,162.96 448.53,162.82 452.27,162.68 456.00,162.54 459.73,162.41 463.47,162.28 467.20,162.16 470.93,162.03 474.67,161.91 478.40,161.79 482.13,161.67 485.87,161.55 489.60,161.44 493.33,161.33 497.07,161.22 500.80,161.11 504.53,161.00 508.27,160.89 512.00,160.79 515.73,160.69 519.47,160.59 523.20,160.49 526.93,160.39 530.67,160.30 534.40,160.20 538.13,160.11 541.87,160.02 545.60,159.93 549.33,159.84 553.07,159.75 556.80,159.67 560.53,159.58 564.27,159.50 568.00,159.42 571.73,159.34 575.47,159.26 579.20,159.18 582.93,159.10 586.67,159.02 590.40,158.95 594.13,158.87 597.87,158.80 601.60,158.73 605.33,158.66 609.07,158.59 612.80,158.52 616.53,158.45 620.27,158.38 624.00,158.31 627.73,158.25 631.47,158.18 635.20,158.12 638.93,158.05 642.67,157.99 646.40,157.93 650.13,157.87 653.87,157.81 657.60,157.75 661.33,157.69 665.07,157.63 668.80,157.57 672.53,157.52 676.27,157.46 680.00,157.41 683.73,157.35 687.47,157.30 691.20,157.24 694.93,157.19 698.67,157.14 702.40,157.09 706.13,157.04 709.87,156.98 713.60,156.94 717.33,156.89 721.07,156.84 724.80,156.79 728.53,156.74 732.27,156.69 736.00,156.65" fill="none" stroke="#0e6b5e" stroke-width="3" stroke-linecap="round"/><polyline points="64.00,250.00 67.73,249.98 71.47,249.64 75.20,248.08 78.93,244.56 82.67,239.05 86.40,232.04 90.13,224.12 93.87,215.85 97.60,207.64 101.33,199.74 105.07,192.33 108.80,185.46 112.53,179.18 116.27,173.46 120.00,168.28 123.73,163.60 127.47,159.37 131.20,155.56 134.93,152.11 138.67,149.00 142.40,146.19 146.13,143.63 149.87,141.31 153.60,139.20 157.33,137.28 161.07,135.53 164.80,133.92 168.53,132.45 172.27,131.10 176.00,129.86 179.73,128.71 183.47,127.66 187.20,126.68 190.93,125.77 194.67,124.93 198.40,124.15 202.13,123.42 205.87,122.74 209.60,122.11 213.33,121.52 217.07,120.97 220.80,120.45 224.53,119.96 228.27,119.50 232.00,119.07 235.73,118.67 239.47,118.29 243.20,117.93 246.93,117.59 250.67,117.26 254.40,116.96 258.13,116.67 261.87,116.40 265.60,116.14 269.33,115.89 273.07,115.66 276.80,115.43 280.53,115.22 284.27,115.02 288.00,114.83 291.73,114.64 295.47,114.47 299.20,114.30 302.93,114.14 306.67,113.98 310.40,113.84 314.13,113.69 317.87,113.56 321.60,113.43 325.33,113.31 329.07,113.19 332.80,113.07 336.53,112.96 340.27,112.85 344.00,112.75 347.73,112.65 351.47,112.56 355.20,112.47 358.93,112.38 362.67,112.30 366.40,112.22 370.13,112.14 373.87,112.06 377.60,111.99 381.33,111.92 385.07,111.85 388.80,111.78 392.53,111.72 396.27,111.65 400.00,111.59 403.73,111.54 407.47,111.48 411.20,111.42 414.93,111.37 418.67,111.32 422.40,111.27 426.13,111.22 429.87,111.18 433.60,111.13 437.33,111.09 441.07,111.04 444.80,111.00 448.53,110.96 452.27,110.92 456.00,110.88 459.73,110.85 463.47,110.81 467.20,110.77 470.93,110.74 474.67,110.71 478.40,110.67 482.13,110.64 485.87,110.61 489.60,110.58 493.33,110.55 497.07,110.52 500.80,110.50 504.53,110.47 508.27,110.44 512.00,110.42 515.73,110.39 519.47,110.37 523.20,110.34 526.93,110.32 530.67,110.30 534.40,110.27 538.13,110.25 541.87,110.23 545.60,110.21 549.33,110.19 553.07,110.17 556.80,110.15 560.53,110.13 564.27,110.11 568.00,110.09 571.73,110.07 575.47,110.06 579.20,110.04 582.93,110.02 586.67,110.01 590.40,109.99 594.13,109.97 597.87,109.96 601.60,109.94 605.33,109.93 609.07,109.92 612.80,109.90 616.53,109.89 620.27,109.87 624.00,109.86 627.73,109.85 631.47,109.83 635.20,109.82 638.93,109.81 642.67,109.80 646.40,109.78 650.13,109.77 653.87,109.76 657.60,109.75 661.33,109.74 665.07,109.73 668.80,109.72 672.53,109.71 676.27,109.70 680.00,109.69 683.73,109.68 687.47,109.67 691.20,109.66 694.93,109.65 698.67,109.64 702.40,109.63 706.13,109.62 709.87,109.61 713.60,109.60 717.33,109.59 721.07,109.59 724.80,109.58 728.53,109.57 732.27,109.56 736.00,109.55" fill="none" stroke="#a43c70" stroke-width="3" stroke-dasharray="6 5" stroke-linecap="round"/><text x="400.0" y="286" text-anchor="middle" font-size="14" fill="#405a56">kT/\Delta</text><text x="16" y="138.0" transform="rotate(-90 16 138.0)" text-anchor="middle" font-size="14" fill="#405a56">U/NΔ 或 S/Nk</text><text x="64.0" y="269" text-anchor="middle" font-size="11" fill="#738a85">0.05</text><text x="232.0" y="269" text-anchor="middle" font-size="11" fill="#738a85">1.5375</text><text x="400.0" y="269" text-anchor="middle" font-size="11" fill="#738a85">3.025</text><text x="568.0" y="269" text-anchor="middle" font-size="11" fill="#738a85">4.5125</text><text x="736.0" y="269" text-anchor="middle" font-size="11" fill="#738a85">6</text><text x="56" y="254.0" text-anchor="end" font-size="11" fill="#738a85">0</text><text x="56" y="198.0" text-anchor="end" font-size="11" fill="#738a85">0.275</text><text x="56" y="142.0" text-anchor="end" font-size="11" fill="#738a85">0.55</text><text x="56" y="86.0" text-anchor="end" font-size="11" fill="#738a85">0.825</text><text x="56" y="30.0" text-anchor="end" font-size="11" fill="#738a85">1.1</text><line x1="78" y1="38" x2="105" y2="38" stroke="#0e6b5e" stroke-width="3"/><text x="112" y="42" font-size="12" fill="#405a56">U/NΔ</text><line x1="78" y1="58" x2="105" y2="58" stroke="#a43c70" stroke-width="3" stroke-dasharray="6 5"/><text x="112" y="62" font-size="12" fill="#405a56">S/Nk</text></svg>
+<figcaption>二能级系统：温度升高时上能级被逐渐占据，\(U\) 从 \(N\epsilon_1\) 升到 \(N(\epsilon_1+\epsilon_2)/2\)，熵从 0 增到 \(Nk\ln2\)。</figcaption>
+</figure>
+    <div class="result">
+      <span class="result-label">结果</span>
+      \[
+      \boxed{
+        U=N\left[\varepsilon_1+\frac{\Delta}{e^{\beta\Delta}+1}\right]
+      }
+    \]
+    \[
+      \boxed{
+        S=Nk\left[\ln(1+e^{-\beta\Delta})
+        +\frac{\beta\Delta}{e^{\beta\Delta}+1}\right]
+      }
+    \]
+    </div>
+    <div class="callout pink"><b>讨论与易错点：</b><p><b>定域假设：</b>这里没有除以 \(N!\)。若把同样的两能级模型用于可分辨的定域粒子（如晶格中的原子），\(Z=Z_1^N\)；若是全同气体，还要考虑 \(1/N!\) 和空间自由度。</p>
+    <p><b>参考点：</b>\(\varepsilon_1\) 只是能量零点；\(U\) 中的 \(N\varepsilon_1\) 可以整体平移，但熵与 \(\varepsilon_1\) 无关。</p>
+    <p><b>易错：</b>低温熵不是严格为零，而是指数小；高温熵是 \(Nk\ln2\)，不是 \(Nk\ln N\)。</p></div>
+  </div>
+</article>
+
+
+  <!-- 7.22 -->
+  
+<article class="qcard" id="q722">
+  <div class="qhead">
+    <div class="qnum">7.22</div>
+    <h2>J=1 顺磁晶体的磁化强度</h2>
+    <span class="tag">三能级顺磁体</span>
+  </div>
+  <div class="qbody">
+    <div class="problem">
+      <span class="problem-label">题目</span>
+      <p>以 \(n\) 表示晶体中原子的密度。设原子的总角动量量子数为 1，磁矩为 \(\mu\)。在外磁场 \(B\) 下，原子磁矩可以有三个不同的取向，即平行、垂直、反平行于外磁场。假设磁矩之间的相互作用可以忽略。试求温度为 \(T\) 时晶体的磁化强度 \(M\)，及其在弱场高温极限和强场低温极限下的近似值。</p>
+    </div>
+    <div class="callout indigo"><b>公式来源：</b>教材 §7.8「顺磁性固体」，pp.179–180；习题 7.22，p.185。用 \(m=-1,0,1\) 三个磁量子态，能量 \(-\mu Bm\)。</div>
+    <div class="callout gold"><b>先想什么：</b>把“三个取向”翻译成 \(m=-1,0,1\)。每个态的玻尔兹曼因子是 \(e^{\beta\mu Bm}\)；配分函数是一个三项和。磁化强度是 \(\mu\langle m\rangle\) 乘以密度 \(n\)，所以先算 \(\langle m\rangle\)。</div>
+    <ol class="steps">
+      <li><div class="step-title">写三个态的能量</div><div class="step-body"><p>取磁场沿 \(z\) 方向。磁矩的 \(z\) 分量为 \(\mu m\)，所以塞曼能量</p>
+        \[
+          \varepsilon_m=-\mu Bm,\qquad m=-1,0,1.
+        \]</div></li><li><div class="step-title">写配分函数</div><div class="step-body"><p>令 \(x=\beta\mu B=\mu B/(kT)\)：</p>
+        \[
+          Z_1=\sum_{m=-1}^{1}e^{-\beta\varepsilon_m}
+          =e^{-x}+1+e^{x}
+          =1+2\cosh x.
+        \]</div></li><li><div class="step-title">求平均磁矩</div><div class="step-body"><p>每个原子的平均磁矩为</p>
+        \[
+          \langle\mu_z\rangle
+          =\mu\langle m\rangle
+          =\mu\frac{\sum_m m e^{xm}}{Z_1}
+          =\mu\frac{e^x-e^{-x}}{1+2\cosh x}
+          =\mu\frac{2\sinh x}{1+2\cosh x}.
+        \]
+        <p>乘以原子密度 \(n=N/V\)，得到磁化强度</p>
+        \[
+          M=n\mu\frac{2\sinh x}{1+2\cosh x}.
+        \]</div></li><li><div class="step-title">弱场高温极限</div><div class="step-body"><p>\(x\ll1\)：\(\sinh x\approx x\)，\(\cosh x\approx1+x^2/2\)，所以</p>
+        \[
+          M\approx n\mu\frac{2x}{3}
+          =\frac{2n\mu^2B}{3kT}.
+        \]
+        <p>磁化率</p>
+        \[
+          \chi=\left.\frac{\partial M}{\partial B}\right|_{B=0}
+          =\frac{2n\mu^2}{3kT},
+        \]
+        <p>服从 Curie 定律 \(\chi\propto1/T\)。</p></div></li><li><div class="step-title">强场低温极限</div><div class="step-body"><p>\(x\gg1\)：\(e^x\) 主导，</p>
+        \[
+          M\approx n\mu\frac{e^x}{e^x+1}
+          \approx n\mu(1-e^{-x}).
+        \]
+        <p>所有磁矩都平行于磁场，磁化强度趋于饱和值 \(n\mu\)。</p></div></li>
+    </ol>
+    <figure class="figure">
+<svg viewBox="0 0 760 300" role="img" aria-label="J=1 paramagnet"><rect x="0" y="0" width="760" height="300" fill="#fff"/><line x1="64" y1="250.0" x2="736" y2="250.0" stroke="#edf3f1" stroke-width="1"/><line x1="64" y1="194.0" x2="736" y2="194.0" stroke="#edf3f1" stroke-width="1"/><line x1="64" y1="138.0" x2="736" y2="138.0" stroke="#edf3f1" stroke-width="1"/><line x1="64" y1="82.0" x2="736" y2="82.0" stroke="#edf3f1" stroke-width="1"/><line x1="64" y1="26.0" x2="736" y2="26.0" stroke="#edf3f1" stroke-width="1"/><line x1="64.0" y1="26" x2="64.0" y2="250" stroke="#edf3f1" stroke-width="1"/><line x1="232.0" y1="26" x2="232.0" y2="250" stroke="#edf3f1" stroke-width="1"/><line x1="400.0" y1="26" x2="400.0" y2="250" stroke="#edf3f1" stroke-width="1"/><line x1="568.0" y1="26" x2="568.0" y2="250" stroke="#edf3f1" stroke-width="1"/><line x1="736.0" y1="26" x2="736.0" y2="250" stroke="#edf3f1" stroke-width="1"/><line x1="64" y1="250" x2="736" y2="250" stroke="#405a56" stroke-width="1.6"/><line x1="64" y1="26" x2="64" y2="250" stroke="#405a56" stroke-width="1.6"/><polyline points="64.00,250.00 67.73,245.39 71.47,240.79 75.20,236.20 78.93,231.62 82.67,227.06 86.40,222.53 90.13,218.03 93.87,213.56 97.60,209.13 101.33,204.74 105.07,200.40 108.80,196.12 112.53,191.88 116.27,187.71 120.00,183.60 123.73,179.55 127.47,175.57 131.20,171.66 134.93,167.82 138.67,164.05 142.40,160.36 146.13,156.74 149.87,153.21 153.60,149.75 157.33,146.37 161.07,143.08 164.80,139.86 168.53,136.73 172.27,133.67 176.00,130.70 179.73,127.80 183.47,124.99 187.20,122.25 190.93,119.59 194.67,117.01 198.40,114.51 202.13,112.08 205.87,109.72 209.60,107.44 213.33,105.23 217.07,103.08 220.80,101.01 224.53,99.00 228.27,97.05 232.00,95.17 235.73,93.36 239.47,91.60 243.20,89.90 246.93,88.25 250.67,86.67 254.40,85.13 258.13,83.65 261.87,82.22 265.60,80.84 269.33,79.51 273.07,78.22 276.80,76.98 280.53,75.78 284.27,74.63 288.00,73.51 291.73,72.43 295.47,71.39 299.20,70.39 302.93,69.42 306.67,68.49 310.40,67.59 314.13,66.72 317.87,65.88 321.60,65.08 325.33,64.30 329.07,63.55 332.80,62.82 336.53,62.12 340.27,61.45 344.00,60.80 347.73,60.17 351.47,59.56 355.20,58.98 358.93,58.41 362.67,57.87 366.40,57.35 370.13,56.84 373.87,56.35 377.60,55.88 381.33,55.43 385.07,54.99 388.80,54.57 392.53,54.16 396.27,53.76 400.00,53.38 403.73,53.02 407.47,52.66 411.20,52.32 414.93,51.99 418.67,51.67 422.40,51.36 426.13,51.07 429.87,50.78 433.60,50.50 437.33,50.24 441.07,49.98 444.80,49.73 448.53,49.49 452.27,49.26 456.00,49.03 459.73,48.82 463.47,48.61 467.20,48.41 470.93,48.21 474.67,48.02 478.40,47.84 482.13,47.67 485.87,47.50 489.60,47.33 493.33,47.17 497.07,47.02 500.80,46.87 504.53,46.73 508.27,46.59 512.00,46.46 515.73,46.33 519.47,46.21 523.20,46.08 526.93,45.97 530.67,45.86 534.40,45.75 538.13,45.64 541.87,45.54 545.60,45.44 549.33,45.35 553.07,45.26 556.80,45.17 560.53,45.08 564.27,45.00 568.00,44.92 571.73,44.84 575.47,44.77 579.20,44.70 582.93,44.63 586.67,44.56 590.40,44.50 594.13,44.43 597.87,44.37 601.60,44.31 605.33,44.26 609.07,44.20 612.80,44.15 616.53,44.10 620.27,44.05 624.00,44.00 627.73,43.95 631.47,43.91 635.20,43.86 638.93,43.82 642.67,43.78 646.40,43.74 650.13,43.71 653.87,43.67 657.60,43.63 661.33,43.60 665.07,43.57 668.80,43.53 672.53,43.50 676.27,43.47 680.00,43.44 683.73,43.42 687.47,43.39 691.20,43.36 694.93,43.34 698.67,43.31 702.40,43.29 706.13,43.27 709.87,43.24 713.60,43.22 717.33,43.20 721.07,43.18 724.80,43.16 728.53,43.14 732.27,43.13 736.00,43.11" fill="none" stroke="#0e6b5e" stroke-width="3" stroke-linecap="round"/><polyline points="64.00,250.00 67.73,247.70 71.47,245.39 75.20,243.09 78.93,240.78 82.67,238.48 86.40,236.17 90.13,233.87 93.87,231.56 97.60,229.26 101.33,226.95 105.07,224.65 108.80,222.35 112.53,220.04 116.27,217.74 120.00,215.43 123.73,213.13 127.47,210.82 131.20,208.52 134.93,206.21 138.67,203.91 142.40,201.60 146.13,199.30 149.87,197.00 153.60,194.69 157.33,192.39 161.07,190.08 164.80,187.78 168.53,185.47 172.27,183.17 176.00,180.86 179.73,178.56 183.47,176.26 187.20,173.95 190.93,171.65 194.67,169.34 198.40,167.04 202.13,164.73 205.87,162.43 209.60,160.12 213.33,157.82 217.07,155.51 220.80,153.21 224.53,150.91 228.27,148.60 232.00,146.30 235.73,143.99 239.47,141.69 243.20,139.38 246.93,137.08 250.67,134.77 254.40,132.47 258.13,130.16 261.87,127.86 265.60,125.56 269.33,123.25 273.07,120.95 276.80,118.64 280.53,116.34 284.27,114.03 288.00,111.73 291.73,109.42 295.47,107.12 299.20,104.81 302.93,102.51 306.67,100.21 310.40,97.90 314.13,95.60 317.87,93.29 321.60,90.99 325.33,88.68 329.07,86.38 332.80,84.07 336.53,81.77 340.27,79.47 344.00,77.16 347.73,74.86 351.47,72.55 355.20,70.25 358.93,67.94 362.67,65.64 366.40,63.33 370.13,61.03 373.87,58.72 377.60,56.42 381.33,54.12 385.07,51.81 388.80,49.51 392.53,47.20 396.27,44.90 400.00,42.59 403.73,40.29 407.47,37.98 411.20,35.68 414.93,33.37 418.67,31.07 422.40,28.77 426.13,26.46 429.87,26.00 433.60,26.00 437.33,26.00 441.07,26.00 444.80,26.00 448.53,26.00 452.27,26.00 456.00,26.00 459.73,26.00 463.47,26.00 467.20,26.00 470.93,26.00 474.67,26.00 478.40,26.00 482.13,26.00 485.87,26.00 489.60,26.00 493.33,26.00 497.07,26.00 500.80,26.00 504.53,26.00 508.27,26.00 512.00,26.00 515.73,26.00 519.47,26.00 523.20,26.00 526.93,26.00 530.67,26.00 534.40,26.00 538.13,26.00 541.87,26.00 545.60,26.00 549.33,26.00 553.07,26.00 556.80,26.00 560.53,26.00 564.27,26.00 568.00,26.00 571.73,26.00 575.47,26.00 579.20,26.00 582.93,26.00 586.67,26.00 590.40,26.00 594.13,26.00 597.87,26.00 601.60,26.00 605.33,26.00 609.07,26.00 612.80,26.00 616.53,26.00 620.27,26.00 624.00,26.00 627.73,26.00 631.47,26.00 635.20,26.00 638.93,26.00 642.67,26.00 646.40,26.00 650.13,26.00 653.87,26.00 657.60,26.00 661.33,26.00 665.07,26.00 668.80,26.00 672.53,26.00 676.27,26.00 680.00,26.00 683.73,26.00 687.47,26.00 691.20,26.00 694.93,26.00 698.67,26.00 702.40,26.00 706.13,26.00 709.87,26.00 713.60,26.00 717.33,26.00 721.07,26.00 724.80,26.00 728.53,26.00 732.27,26.00 736.00,26.00" fill="none" stroke="#a43c70" stroke-width="3" stroke-dasharray="6 5" stroke-linecap="round"/><text x="400.0" y="286" text-anchor="middle" font-size="14" fill="#405a56">x=\mu B/kT</text><text x="16" y="138.0" transform="rotate(-90 16 138.0)" text-anchor="middle" font-size="14" fill="#405a56">M/(n\mu)</text><text x="64.0" y="269" text-anchor="middle" font-size="11" fill="#738a85">0</text><text x="232.0" y="269" text-anchor="middle" font-size="11" fill="#738a85">1.5</text><text x="400.0" y="269" text-anchor="middle" font-size="11" fill="#738a85">3</text><text x="568.0" y="269" text-anchor="middle" font-size="11" fill="#738a85">4.5</text><text x="736.0" y="269" text-anchor="middle" font-size="11" fill="#738a85">6</text><text x="56" y="254.0" text-anchor="end" font-size="11" fill="#738a85">0</text><text x="56" y="198.0" text-anchor="end" font-size="11" fill="#738a85">0.27</text><text x="56" y="142.0" text-anchor="end" font-size="11" fill="#738a85">0.54</text><text x="56" y="86.0" text-anchor="end" font-size="11" fill="#738a85">0.81</text><text x="56" y="30.0" text-anchor="end" font-size="11" fill="#738a85">1.08</text><line x1="78" y1="38" x2="105" y2="38" stroke="#0e6b5e" stroke-width="3"/><text x="112" y="42" font-size="12" fill="#405a56">精确</text><line x1="78" y1="58" x2="105" y2="58" stroke="#a43c70" stroke-width="3" stroke-dasharray="6 5"/><text x="112" y="62" font-size="12" fill="#405a56">弱场 x/3</text></svg>
+<figcaption>\(J=1\) 顺磁体的磁化曲线：弱场高温时 \(M\propto B/T\)，强场低温时趋于饱和 \(M\to n\mu\)。</figcaption>
+</figure>
+    <div class="result">
+      <span class="result-label">结果</span>
+      \[
+      \boxed{
+        M=n\mu\frac{2\sinh(\mu B/kT)}
+        {1+2\cosh(\mu B/kT)}
+      }
+    \]
+    \[
+      \boxed{
+        M\approx\frac{2n\mu^2B}{3kT}\ (x\ll1),\qquad
+        M\approx n\mu\ (x\gg1)
+      }
+    \]
+    </div>
+    <div class="callout pink"><b>讨论与易错点：</b><p><b>为什么有三个态：</b>\(J=1\) 时 \(m=-1,0,1\)，对应磁矩反平行、垂直、平行于磁场；不是只有两个态。</p>
+    <p><b>强弱场判据：</b>\(x=\mu B/(kT)\)。弱场高温 \(x\ll1\)，强场低温 \(x\gg1\)。不要把“弱场”理解成 \(B=0\)，而是塞曼能远小于热运动能。</p>
+    <p><b>易错：</b>\(M\) 是单位体积的磁矩，所以乘 \(n\)；如果题目给总原子数 \(N\)，则总磁矩是 \(N\mu\langle m\rangle\)。另外 \(\mu\) 取大小，符号已由 \(m\) 表示。</p></div>
+  </div>
+</article>
+
+
+  <!-- 7.24 -->
+  
+<article class="qcard" id="q724">
+  <div class="qhead">
+    <div class="qnum">7.24</div>
+    <h2>刚性电偶极子的电极化强度</h2>
+    <span class="tag">Langevin 取向极化</span>
+  </div>
+  <div class="qbody">
+    <div class="problem">
+      <span class="problem-label">题目</span>
+      <p>承 7.23 题。试证明，在高温（\(\beta d_0E\ll1\)）极限下，单位体积的电偶极矩（电极化强度）为</p>
+    \[
+      P=\frac{nd_0^2}{3kT}E,
+    \]
+    <p>其中 \(n\) 是分子数密度，\(d_0\) 是固有电偶极矩，\(E\) 是电场。</p>
+    </div>
+    <div class="callout indigo"><b>公式来源：</b>教材 §7.8，pp.179–180；习题 7.24，p.185。用 7.23 的转动配分函数 \(Z_1'\)，通过 \(\langle d_0\cos\theta\rangle=\frac{1}{\beta}\partial_E\ln Z_1'\) 求平均偶极矩。</div>
+    <div class="callout gold"><b>先想什么：</b>不要重新做转动积分。7.23 已经把 \(Z_1'\) 算好了，7.24 只做两步：对电场求导得到 \(\langle\cos\theta\rangle\)，再在高温下展开 \(\coth x-1/x\)。</div>
+    <ol class="steps">
+      <li><div class="step-title">写出 7.23 的配分函数</div><div class="step-body"><p>令</p>
+        \[
+          x=\beta d_0E=\frac{d_0E}{kT}.
+        \]
+        <p>7.23 给出</p>
+        \[
+          Z_1'=\frac{I}{\beta h^2}
+          \frac{e^{x}-e^{-x}}{x}
+          \propto\frac{1}{\beta}\frac{\sinh x}{x}.
+        \]</div></li><li><div class="step-title">对电场求平均偶极矩</div><div class="step-body"><p>电场做的取向能量是 \(-d_0E\cos\theta\)。因此</p>
+        \[
+          \langle d_0\cos\theta\rangle
+          =\frac{1}{\beta}\frac{\partial\ln Z_1'}{\partial E}.
+        \]
+        <p>把 \(x=\beta d_0E\) 代入，\(\partial_E=\beta d_0\partial_x\)：</p>
+        \[
+          \langle d_0\cos\theta\rangle
+          =d_0\frac{d}{dx}
+          \left[\ln\left(\frac{\sinh x}{x}\right)\right]
+          =d_0\left(\coth x-\frac1x\right).
+        \]</div></li><li><div class="step-title">乘密度得电极化强度</div><div class="step-body"><p>单位体积有 \(n\) 个分子，所以</p>
+        \[
+          P=n\langle d_0\cos\theta\rangle
+          =nd_0\left(\coth x-\frac1x\right).
+        \]</div></li><li><div class="step-title">高温展开</div><div class="step-body"><p>\(x\ll1\) 时</p>
+        \[
+          \coth x=\frac1x+\frac{x}{3}-\frac{x^3}{45}+\cdots,
+        \]
+        <p>所以</p>
+        \[
+          \coth x-\frac1x\approx\frac{x}{3}.
+        \]
+        <p>代回：</p>
+        \[
+          P\approx nd_0\frac{x}{3}
+          =nd_0\frac{d_0E}{3kT}
+          =\frac{nd_0^2E}{3kT}.
+        \]</div></li><li><div class="step-title">低温/强场图像</div><div class="step-body"><p>当 \(x\gg1\) 时，\(\coth x\to1\)，\(P\to nd_0\)。所有偶极子都沿电场方向排列，达到饱和极化。</p></div></li>
+    </ol>
+    <figure class="figure">
+<svg viewBox="0 0 760 300" role="img" aria-label="Langevin polarization"><rect x="0" y="0" width="760" height="300" fill="#fff"/><line x1="64" y1="250.0" x2="736" y2="250.0" stroke="#edf3f1" stroke-width="1"/><line x1="64" y1="194.0" x2="736" y2="194.0" stroke="#edf3f1" stroke-width="1"/><line x1="64" y1="138.0" x2="736" y2="138.0" stroke="#edf3f1" stroke-width="1"/><line x1="64" y1="82.0" x2="736" y2="82.0" stroke="#edf3f1" stroke-width="1"/><line x1="64" y1="26.0" x2="736" y2="26.0" stroke="#edf3f1" stroke-width="1"/><line x1="64.0" y1="26" x2="64.0" y2="250" stroke="#edf3f1" stroke-width="1"/><line x1="232.0" y1="26" x2="232.0" y2="250" stroke="#edf3f1" stroke-width="1"/><line x1="400.0" y1="26" x2="400.0" y2="250" stroke="#edf3f1" stroke-width="1"/><line x1="568.0" y1="26" x2="568.0" y2="250" stroke="#edf3f1" stroke-width="1"/><line x1="736.0" y1="26" x2="736.0" y2="250" stroke="#edf3f1" stroke-width="1"/><line x1="64" y1="250" x2="736" y2="250" stroke="#405a56" stroke-width="1.6"/><line x1="64" y1="26" x2="64" y2="250" stroke="#405a56" stroke-width="1.6"/><polyline points="64.00,250.00 67.73,247.70 71.47,245.39 75.20,243.09 78.93,240.79 82.67,238.50 86.40,236.21 90.13,233.93 93.87,231.65 97.60,229.38 101.33,227.12 105.07,224.87 108.80,222.64 112.53,220.41 116.27,218.20 120.00,215.99 123.73,213.81 127.47,211.64 131.20,209.48 134.93,207.34 138.67,205.22 142.40,203.12 146.13,201.03 149.87,198.96 153.60,196.92 157.33,194.89 161.07,192.88 164.80,190.90 168.53,188.93 172.27,186.99 176.00,185.07 179.73,183.18 183.47,181.30 187.20,179.45 190.93,177.63 194.67,175.83 198.40,174.05 202.13,172.29 205.87,170.56 209.60,168.86 213.33,167.17 217.07,165.52 220.80,163.88 224.53,162.27 228.27,160.69 232.00,159.13 235.73,157.59 239.47,156.08 243.20,154.59 246.93,153.13 250.67,151.69 254.40,150.28 258.13,148.88 261.87,147.51 265.60,146.17 269.33,144.84 273.07,143.54 276.80,142.26 280.53,141.01 284.27,139.77 288.00,138.56 291.73,137.36 295.47,136.19 299.20,135.04 302.93,133.91 306.67,132.80 310.40,131.71 314.13,130.64 317.87,129.59 321.60,128.56 325.33,127.54 329.07,126.55 332.80,125.57 336.53,124.61 340.27,123.67 344.00,122.74 347.73,121.83 351.47,120.94 355.20,120.06 358.93,119.20 362.67,118.36 366.40,117.53 370.13,116.71 373.87,115.91 377.60,115.13 381.33,114.36 385.07,113.60 388.80,112.85 392.53,112.12 396.27,111.40 400.00,110.70 403.73,110.00 407.47,109.32 411.20,108.65 414.93,108.00 418.67,107.35 422.40,106.72 426.13,106.09 429.87,105.48 433.60,104.88 437.33,104.29 441.07,103.70 444.80,103.13 448.53,102.57 452.27,102.02 456.00,101.47 459.73,100.94 463.47,100.41 467.20,99.90 470.93,99.39 474.67,98.89 478.40,98.39 482.13,97.91 485.87,97.43 489.60,96.97 493.33,96.50 497.07,96.05 500.80,95.60 504.53,95.16 508.27,94.73 512.00,94.31 515.73,93.89 519.47,93.47 523.20,93.07 526.93,92.67 530.67,92.27 534.40,91.88 538.13,91.50 541.87,91.12 545.60,90.75 549.33,90.38 553.07,90.02 556.80,89.67 560.53,89.32 564.27,88.97 568.00,88.63 571.73,88.30 575.47,87.97 579.20,87.64 582.93,87.32 586.67,87.00 590.40,86.69 594.13,86.38 597.87,86.07 601.60,85.77 605.33,85.48 609.07,85.19 612.80,84.90 616.53,84.61 620.27,84.33 624.00,84.06 627.73,83.78 631.47,83.51 635.20,83.25 638.93,82.98 642.67,82.72 646.40,82.47 650.13,82.21 653.87,81.96 657.60,81.72 661.33,81.47 665.07,81.23 668.80,80.99 672.53,80.76 676.27,80.53 680.00,80.30 683.73,80.07 687.47,79.85 691.20,79.62 694.93,79.41 698.67,79.19 702.40,78.98 706.13,78.76 709.87,78.56 713.60,78.35 717.33,78.14 721.07,77.94 724.80,77.74 728.53,77.55 732.27,77.35 736.00,77.16" fill="none" stroke="#0e6b5e" stroke-width="3" stroke-linecap="round"/><polyline points="64.00,250.00 67.73,247.70 71.47,245.39 75.20,243.09 78.93,240.78 82.67,238.48 86.40,236.17 90.13,233.87 93.87,231.56 97.60,229.26 101.33,226.95 105.07,224.65 108.80,222.35 112.53,220.04 116.27,217.74 120.00,215.43 123.73,213.13 127.47,210.82 131.20,208.52 134.93,206.21 138.67,203.91 142.40,201.60 146.13,199.30 149.87,197.00 153.60,194.69 157.33,192.39 161.07,190.08 164.80,187.78 168.53,185.47 172.27,183.17 176.00,180.86 179.73,178.56 183.47,176.26 187.20,173.95 190.93,171.65 194.67,169.34 198.40,167.04 202.13,164.73 205.87,162.43 209.60,160.12 213.33,157.82 217.07,155.51 220.80,153.21 224.53,150.91 228.27,148.60 232.00,146.30 235.73,143.99 239.47,141.69 243.20,139.38 246.93,137.08 250.67,134.77 254.40,132.47 258.13,130.16 261.87,127.86 265.60,125.56 269.33,123.25 273.07,120.95 276.80,118.64 280.53,116.34 284.27,114.03 288.00,111.73 291.73,109.42 295.47,107.12 299.20,104.81 302.93,102.51 306.67,100.21 310.40,97.90 314.13,95.60 317.87,93.29 321.60,90.99 325.33,88.68 329.07,86.38 332.80,84.07 336.53,81.77 340.27,79.47 344.00,77.16 347.73,74.86 351.47,72.55 355.20,70.25 358.93,67.94 362.67,65.64 366.40,63.33 370.13,61.03 373.87,58.72 377.60,56.42 381.33,54.12 385.07,51.81 388.80,49.51 392.53,47.20 396.27,44.90 400.00,42.59 403.73,40.29 407.47,37.98 411.20,35.68 414.93,33.37 418.67,31.07 422.40,28.77 426.13,26.46 429.87,26.00 433.60,26.00 437.33,26.00 441.07,26.00 444.80,26.00 448.53,26.00 452.27,26.00 456.00,26.00 459.73,26.00 463.47,26.00 467.20,26.00 470.93,26.00 474.67,26.00 478.40,26.00 482.13,26.00 485.87,26.00 489.60,26.00 493.33,26.00 497.07,26.00 500.80,26.00 504.53,26.00 508.27,26.00 512.00,26.00 515.73,26.00 519.47,26.00 523.20,26.00 526.93,26.00 530.67,26.00 534.40,26.00 538.13,26.00 541.87,26.00 545.60,26.00 549.33,26.00 553.07,26.00 556.80,26.00 560.53,26.00 564.27,26.00 568.00,26.00 571.73,26.00 575.47,26.00 579.20,26.00 582.93,26.00 586.67,26.00 590.40,26.00 594.13,26.00 597.87,26.00 601.60,26.00 605.33,26.00 609.07,26.00 612.80,26.00 616.53,26.00 620.27,26.00 624.00,26.00 627.73,26.00 631.47,26.00 635.20,26.00 638.93,26.00 642.67,26.00 646.40,26.00 650.13,26.00 653.87,26.00 657.60,26.00 661.33,26.00 665.07,26.00 668.80,26.00 672.53,26.00 676.27,26.00 680.00,26.00 683.73,26.00 687.47,26.00 691.20,26.00 694.93,26.00 698.67,26.00 702.40,26.00 706.13,26.00 709.87,26.00 713.60,26.00 717.33,26.00 721.07,26.00 724.80,26.00 728.53,26.00 732.27,26.00 736.00,26.00" fill="none" stroke="#a43c70" stroke-width="3" stroke-dasharray="6 5" stroke-linecap="round"/><text x="400.0" y="286" text-anchor="middle" font-size="14" fill="#405a56">x=d_0E/kT</text><text x="16" y="138.0" transform="rotate(-90 16 138.0)" text-anchor="middle" font-size="14" fill="#405a56">P/(nd_0)</text><text x="64.0" y="269" text-anchor="middle" font-size="11" fill="#738a85">0</text><text x="232.0" y="269" text-anchor="middle" font-size="11" fill="#738a85">1.5</text><text x="400.0" y="269" text-anchor="middle" font-size="11" fill="#738a85">3</text><text x="568.0" y="269" text-anchor="middle" font-size="11" fill="#738a85">4.5</text><text x="736.0" y="269" text-anchor="middle" font-size="11" fill="#738a85">6</text><text x="56" y="254.0" text-anchor="end" font-size="11" fill="#738a85">0</text><text x="56" y="198.0" text-anchor="end" font-size="11" fill="#738a85">0.27</text><text x="56" y="142.0" text-anchor="end" font-size="11" fill="#738a85">0.54</text><text x="56" y="86.0" text-anchor="end" font-size="11" fill="#738a85">0.81</text><text x="56" y="30.0" text-anchor="end" font-size="11" fill="#738a85">1.08</text><line x1="78" y1="38" x2="105" y2="38" stroke="#0e6b5e" stroke-width="3"/><text x="112" y="42" font-size="12" fill="#405a56">精确</text><line x1="78" y1="58" x2="105" y2="58" stroke="#a43c70" stroke-width="3" stroke-dasharray="6 5"/><text x="112" y="62" font-size="12" fill="#405a56">高温 x/3</text></svg>
+<figcaption>刚性电偶极子的取向极化曲线：高温弱场时 \(P\propto E/T\)，低温强场时偶极趋于完全取向 \(P\to nd_0\)。</figcaption>
+</figure>
+    <div class="result">
+      <span class="result-label">结果</span>
+      \[
+      \boxed{
+        P=nd_0\left(\coth\frac{d_0E}{kT}
+        -\frac{kT}{d_0E}\right)
+      }
+    \]
+    \[
+      \boxed{
+        P\approx\frac{nd_0^2E}{3kT}
+        \qquad(\beta d_0E\ll1)
+      }
+    \]
+    </div>
+    <div class="callout pink"><b>讨论与易错点：</b><p><b>线性响应：</b>高温弱场下 \(P\propto E\)，比例系数 \(\chi_e=nd_0^2/(3kT)\) 就是取向极化率，服从 Curie 型 \(1/T\) 律。</p>
+    <p><b>易错：</b>求导时 \(x\) 含 \(\beta\)，但 \(\beta\) 固定、只对 \(E\) 求偏导；若同时对 \(\beta\) 求导会多出项。\(\coth x\) 的展开是 \(1/x+x/3-\cdots\)，不要漏掉 \(1/x\) 的抵消。</p>
+    <p><b>与 7.23 的关系：</b>7.23 的配分函数中整体常数因子（如 \(I/h^2\)）在对数求导后消失，所以不影响 \(P\)。</p></div>
+  </div>
+</article>
+
+
+  <section class="recap panel" id="recap" aria-labelledby="recapTitle">
+    <p class="eyebrow">One-Page Recap</p>
+    <h2 id="recapTitle">结果汇总与做题路线</h2>
+    <p class="sub">先看结果，再回想每一步用了哪条统计公式；考试时按“模型 → 配分函数/状态数 → 求导 → 极限”复现。</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>题号</th><th>核心结果</th><th>关键一步</th></tr></thead>
+        <tbody>
+          <tr><td>7.1</td><td>\(p=\frac{2U}{3V}\)</td><td>非相对论 \(\varepsilon\propto V^{-2/3}\)</td></tr>
+          <tr><td>7.2</td><td>\(p=\frac{U}{3V}\)</td><td>极端相对论 \(\varepsilon\propto V^{-1/3}\)</td></tr>
+          <tr><td>7.5</td><td>\(S=-Nk[x\ln x+(1-x)\ln(1-x)]\)</td><td>排列数 + 斯特林公式</td></tr>
+          <tr><td>7.8</td><td>高斯线型，宽度 \(\propto\sqrt{T/m}\)</td><td>麦克斯韦 \(v_z\) 分布 + 多普勒频移</td></tr>
+          <tr><td>7.9</td><td>\(p_z\) 换成 \(p_z-mv_0\) 的麦克斯韦分布</td><td>伽利略变换</td></tr>
+          <tr><td>7.16</td><td>\(\langle\varepsilon\rangle=2kT-\frac{b^2}{4a}\)</td><td>配分函数配方 + 对 \(\beta\) 求导</td></tr>
+          <tr><td>7.17</td><td>\(U=U_0+NkT-\frac{NmgH}{e^{mgH/kT}-1}\)</td><td>重力势的 \(z\) 积分</td></tr>
+          <tr><td>7.19</td><td>\(S_{\rm rot}=Nk[\ln(T/\theta_{\rm rot})+1]\)</td><td>高温下转动能级求和转积分</td></tr>
+          <tr><td>7.21</td><td>\(U=N[\epsilon_1+\frac{\Delta}{e^{\beta\Delta}+1}]\)</td><td>两能级配分函数</td></tr>
+          <tr><td>7.22</td><td>\(M=n\mu\frac{2\sinh x}{1+2\cosh x}\)</td><td>\(m=-1,0,1\) 三个取向</td></tr>
+          <tr><td>7.24</td><td>\(P=\frac{nd_0^2E}{3kT}\)（高温）</td><td>\(\coth x-1/x\approx x/3\)</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="callout gold" style="margin-top:14px;">
+      <b>统一检查：</b>最后的结果都要能通过三个检查——量纲是否正确、高温/低温极限是否回到已知结论、\(B\to0\) 或 \(E\to0\) 时是否消失。
+    </div>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <span>热力学·统计物理 · 第七章习题选讲 · 教材第六版 pp.182–185</span>
+  <span><a href="outline_thermo.html">返回热力学提纲</a> · <a href="index.html">打开阅读器</a></span>
+</footer>
+
+<script src="katex/katex.min.js"></script>
+<script src="katex/contrib/auto-render.min.js"></script>
+<script>
+(function () {
+  'use strict';
+
+  function renderMath() {
+    if (typeof window.renderMathInElement !== 'function') return;
+    window.renderMathInElement(document.body, {
+      delimiters: [
+        { left: '\\[', right: '\\]', display: true },
+        { left: '\\(', right: '\\)', display: false }
+      ],
+      throwOnError: false,
+      strict: false,
+      trust: false
+    });
+  }
+
+  function activeLink() {
+    var links = Array.prototype.slice.call(document.querySelectorAll('.qlink'));
+    var sections = links.map(function (a) {
+      var id = a.getAttribute('href');
+      return id && id.charAt(0) === '#' ? document.querySelector(id) : null;
+    }).filter(Boolean);
+    if (!sections.length) return;
+    var y = window.scrollY + 100;
+    var cur = sections[0];
+    sections.forEach(function (sec) {
+      if (sec.offsetTop <= y) cur = sec;
+    });
+    links.forEach(function (a) {
+      a.classList.toggle('active', a.getAttribute('href') === '#' + cur.id);
+    });
+  }
+
+  var ticking = false;
+  window.addEventListener('scroll', function () {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(function () {
+      activeLink();
+      ticking = false;
+    });
+  }, { passive: true });
+
+  document.getElementById('printBtn').addEventListener('click', function () {
+    window.print();
+  });
+
+  document.addEventListener('DOMContentLoaded', function () {
+    renderMath();
+    activeLink();
+    setTimeout(activeLink, 350);
+  });
+})();
+</script>
+</body>
+</html>
