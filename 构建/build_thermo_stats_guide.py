@@ -226,6 +226,7 @@ body = r'''
   __SEC_63__
   __SEC_64__
   __SEC_65__
+  __SEC_65B__
 
   __PART_CH7__
   __SEC_71__
@@ -1436,6 +1437,136 @@ def inline_katex(page: str) -> str:
     page = page.replace('<script src="katex/contrib/auto-render.min.js"></script>', "<script>" + auto + "</script>", 1)
     return page
 
+content["SEC_65B"] = sec(
+    "s65b", "6.5+", "三道作业题：把模板真正走一遍", "第6章 · 例题对照",
+    r'''
+<p class="lead">下面用三道作业题把 6.5 节的模板走一遍。重点不是答案，而是看每一步在题目里对应什么动作。</p>
+
+<h3>例 1：6.1 三维自由粒子的态密度</h3>
+<div class="problem"><span class="problem-label">题目</span><p>求体积 \(V\) 内，三维非相对论自由粒子在 \(\varepsilon\to\varepsilon+d\varepsilon\) 范围内的量子态数 \(D(\varepsilon)d\varepsilon\)。</p></div>
+<div class="table-wrap">
+<table class="example-table">
+<thead><tr><th>模板步骤</th><th>在 6.1 里具体做什么</th></tr></thead>
+<tbody>
+<tr><td>① 写 \(dN=(gV/h^3)d^3p\)</td><td>三维动量空间，取球壳 \(d^3p=4\pi p^2dp\)。</td></tr>
+<tr><td>② 换能量变量</td><td>\(\varepsilon=p^2/(2m)\)，\(p=\sqrt{2m\varepsilon}\)，\(dp/d\varepsilon=\sqrt{m/(2\varepsilon)}\)。</td></tr>
+<tr><td>③ 检查简并度</td><td>无自旋粒子 \(g=1\)；电子 \(g=2\)。</td></tr>
+<tr><td>④ 量纲/极限</td><td>\(D(\varepsilon)d\varepsilon\) 是态数，无量纲；低能按 \(\sqrt{\varepsilon}\) 趋零。</td></tr>
+</tbody>
+</table>
+</div>
+<ol class="steps">
+  <li><div class="step-title">写球壳</div><div class="step-body">\[dN=g\frac{V}{h^3}4\pi p^2dp.\]</div></li>
+  <li><div class="step-title">换能量</div><div class="step-body">\[p^2=2m\varepsilon,\qquad p\,dp=m\,d\varepsilon.\]</div></li>
+  <li><div class="step-title">代入化简</div><div class="step-body">\[
+    dN=g\frac{V}{h^3}4\pi p^2\frac{dp}{d\varepsilon}d\varepsilon
+    =g\frac{2\pi V}{h^3}(2m)^{3/2}\varepsilon^{1/2}d\varepsilon.
+  \]</div></li>
+  <li><div class="step-title">检查</div><div class="step-body">结果是 \(\varepsilon^{1/2}\)；电子加 \(g=2\)，光子用 \(\varepsilon=cp\) 换另一条态密度。</div></li>
+</ol>
+<div class="result"><span class="result-label">结果</span>\[
+  \boxed{D(\varepsilon)d\varepsilon=g\frac{2\pi V}{h^3}(2m)^{3/2}\varepsilon^{1/2}d\varepsilon}
+\]</div>
+
+<h3>例 2：6.5 两种可分辨粒子的最概然分布</h3>
+<div class="problem"><span class="problem-label">题目</span><p>系统含两种近独立、可分辨粒子，粒子数分别为 \(N,N'\)。证明平衡时
+\[
+a_l=\omega_l e^{-\alpha-\beta\varepsilon_l},\qquad
+a'_l=\omega'_l e^{-\alpha'-\beta\varepsilon'_l},
+\]
+并说明 \(\beta\) 相同、\(\alpha,\alpha'\) 一般不同。</p></div>
+<div class="table-wrap">
+<table class="example-table">
+<thead><tr><th>模板步骤</th><th>在 6.5 里具体做什么</th></tr></thead>
+<tbody>
+<tr><td>① 写 \(\Omega\)</td><td>两种粒子各自独立计数，乘起来：\(\Omega=\Omega_A\Omega_B\)。</td></tr>
+<tr><td>② 对数 + 斯特林</td><td>分别展开 \(N!\)、\(a_l!\)、\(N'!\)、\(a_l'!\)。</td></tr>
+<tr><td>③ 约束变分</td><td>\(\sum a_l=N\)、\(\sum a'_l=N'\)、总能量固定。</td></tr>
+<tr><td>④ 解出 \(a_l\) 并定乘子</td><td>得到两个分布；共同 \(\beta\)，不同 \(\alpha,\alpha'\)。</td></tr>
+</tbody>
+</table>
+</div>
+<ol class="steps">
+  <li><div class="step-title">写总微观状态数</div><div class="step-body">\[
+    \Omega=N!\prod_l\frac{\omega_l^{a_l}}{a_l!}\cdot
+    N'!\prod_l\frac{\omega_l'^{a'_l}}{a'_l!}.
+  \]</div></li>
+  <li><div class="step-title">取对数</div><div class="step-body">\[
+    \ln\Omega=N\ln N-\sum_l a_l\ln\frac{a_l}{\omega_l}
+    +N'\ln N'-\sum_l a'_l\ln\frac{a'_l}{\omega'_l}.
+  \]</div></li>
+  <li><div class="step-title">加三个约束</div><div class="step-body">粒子数分别守恒，总能量守恒：
+  \[
+    \delta\left(\ln\Omega-\alpha\sum a_l-\alpha'\sum a'_l
+    -\beta\sum(a_l\varepsilon_l+a'_l\varepsilon'_l)\right)=0.
+  \]</div></li>
+  <li><div class="step-title">对 \(a_l,a'_l\) 求导</div><div class="step-body">\[
+    -\ln\frac{a_l}{\omega_l}-\alpha-\beta\varepsilon_l=0,\qquad
+    -\ln\frac{a'_l}{\omega'_l}-\alpha'-\beta\varepsilon'_l=0.
+  \]</div></li>
+  <li><div class="step-title">解出并解释乘子</div><div class="step-body">\[
+    a_l=\omega_l e^{-\alpha-\beta\varepsilon_l},\qquad
+    a'_l=\omega'_l e^{-\alpha'-\beta\varepsilon'_l}.
+  \]
+  <p>两种粒子交换能量，所以 \(\beta=1/kT\) 相同；粒子数 \(N,N'\) 分别固定，所以 \(\alpha,\alpha'\) 一般不同。</p></div></li>
+</ol>
+<div class="result"><span class="result-label">结果</span>\[
+  \boxed{a_l=\omega_l e^{-\alpha-\beta\varepsilon_l},\quad
+  a'_l=\omega'_l e^{-\alpha'-\beta\varepsilon'_l},\quad
+  \beta=\frac1{kT}}
+\]</div>
+
+<h3>例 3：6.6 玻色/费米情形</h3>
+<div class="problem"><span class="problem-label">题目</span><p>承 6.5，如果两种粒子分别是玻色子或费米子，结果如何？</p></div>
+<div class="table-wrap">
+<table class="example-table">
+<thead><tr><th>模板步骤</th><th>玻色/费米里具体做什么</th></tr></thead>
+<tbody>
+<tr><td>① 写 \(\Omega\)</td><td>把 \(\omega_l^{a_l}/a_l!\) 换成玻色或费米的计数。</td></tr>
+<tr><td>② 对数 + 斯特林</td><td>形式多了 \(a_l+\omega_l\)、\(\omega_l-a_l\)。</td></tr>
+<tr><td>③ 约束变分</td><td>完全同 6.5：\(\alpha,\alpha',\beta\)。</td></tr>
+<tr><td>④ 解出</td><td>分母出现 \(-1\) 或 \(+1\)。</td></tr>
+</tbody>
+</table>
+</div>
+<ol class="steps">
+  <li><div class="step-title">玻色计数</div><div class="step-body">\[
+    \Omega_{\rm BE}=\prod_l\frac{(a_l+\omega_l-1)!}{a_l!(\omega_l-1)!}.
+  \]</div></li>
+  <li><div class="step-title">费米计数</div><div class="step-body">\[
+    \Omega_{\rm FD}=\prod_l\frac{\omega_l!}{a_l!(\omega_l-a_l)!}.
+  \]</div></li>
+  <li><div class="step-title">同样做约束变分</div><div class="step-body">对 \(\ln\Omega_{\rm BE/FD}\) 重复“取对数、加 \(\alpha,\beta\)、对 \(a_l\) 求导”。</div></li>
+  <li><div class="step-title">得到两种分布</div><div class="step-body">\[
+    a_l^{\rm BE}=\frac{\omega_l}{e^{\alpha+\beta\varepsilon_l}-1},\qquad
+    a_l^{\rm FD}=\frac{\omega_l}{e^{\alpha+\beta\varepsilon_l}+1}.
+  \]
+  <p>两种粒子各自有 \(\alpha,\alpha'\)，但共享同一个 \(\beta=1/kT\)。经典极限 \(e^{-\alpha}\gg1\) 时，两个分母都近似 \(e^{\alpha+\beta\varepsilon}\)，回到 6.5 的玻尔兹曼结果。</p></div></li>
+</ol>
+<div class="result"><span class="result-label">结果</span>\[
+  \boxed{
+  a_l^{\rm BE}=\frac{\omega_l}{e^{\alpha+\beta\varepsilon_l}-1},\qquad
+  a_l^{\rm FD}=\frac{\omega_l}{e^{\alpha+\beta\varepsilon_l}+1}
+  }
+\]</div>
+
+<div class="callout pink">
+<b>对照时最该看的三点：</b>
+<ul>
+<li><b>6.1：</b>模板的“换能量变量”就是 \(p^2dp\to\varepsilon^{1/2}d\varepsilon\)。</li>
+<li><b>6.5：</b>为什么 \(\alpha,\alpha'\) 不同、\(\beta\) 相同？粒子数分别守恒、能量可以交换。</li>
+<li><b>6.6：</b>只换计数，不换变分框架；玻色分母 \(-1\)，费米分母 \(+1\)。</li>
+</ul>
+</div>
+
+<p class="lead">如果想把这三题再展开看完整版，可以配合 <a href="thermo_ch6_solutions.html">第六章 6.1–6.6 题解</a> 一起读。</p>
+''' + checkpoint("作业题对照", [
+    "6.1 的 \(g\) 什么时候取 2？",
+    "6.5 为什么两个 \(\alpha\) 不同、\(\beta\) 相同？",
+    "6.6 中玻色和费米的分母符号分别是什么？",
+    "哪一步是三种统计完全共享的？",
+]))
+
 # ---------------------------------------------------------------- fill placeholders
 content["FIG_DOS"] = fig_dos
 content["FIG_FERMI"] = fig_fermi
@@ -1518,6 +1649,9 @@ extra_css = r"""
   .qa[open] > summary::before { content:'▾'; }
   .qa .qa-body { padding:2px 2px 12px; font-size:.9rem; color:var(--ink-2); border-top:1px dashed var(--line); }
 
+  .example-table td:first-child { color:var(--teal); font-weight:600; white-space:nowrap; }
+  .example-table td { font-size:.83rem; }
+
   @media (max-width:760px) {
     .model-grid { grid-template-columns:1fr; }
     .formula-map { flex-direction:column; }
@@ -1535,3 +1669,4 @@ out = out.replace("\x07", "\\a").replace("\x08", "\\b").replace("\x0b", "\\v").r
 with open(OUT, "w", encoding="utf-8", newline="\n") as f:
     f.write(out)
 print("written", OUT, len(out), "chars")
+
