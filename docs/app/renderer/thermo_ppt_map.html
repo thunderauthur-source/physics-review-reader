@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="热统第六、七章 PPT 逐页对照教材页码与统计物理学习指南；第八章按教材节次补充。">
+<title>统计物理 6–8 章 · PPT—教材—指南对照</title>
+<link rel="icon" type="image/x-icon" href="favicon.ico">
+<style>
+  :root {
+    --bg: #f5f8f7;
+    --paper: #ffffff;
+    --paper-soft: #f8fbfa;
+    --ink: #1d302e;
+    --ink-2: #405a56;
+    --muted: #738a85;
+    --line: #dbe8e4;
+    --line-strong: #c6d9d4;
+    --teal: #0e6b5e;
+    --teal-2: #1e8b7a;
+    --teal-soft: #e8f8f4;
+    --indigo: #57489a;
+    --indigo-soft: #f0edfb;
+    --gold: #926511;
+    --gold-soft: #fff7e4;
+    --pink: #a43c70;
+    --pink-soft: #fff0f7;
+    --shadow: 0 14px 40px rgba(24, 57, 50, .08);
+    --shadow-soft: 0 5px 18px rgba(24, 57, 50, .05);
+    --radius: 18px;
+    --maxw: 1060px;
+    --serif: Georgia, 'Noto Serif SC', 'Songti SC', 'SimSun', serif;
+    --sans: 'Microsoft YaHei UI', 'Microsoft YaHei', 'PingFang SC', 'Segoe UI', system-ui, sans-serif;
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 72px; }
+
+  body {
+    margin: 0;
+    color: var(--ink);
+    background-color: var(--bg);
+    background-image:
+      radial-gradient(circle at 8% 12%, rgba(65, 160, 145, .10) 0 1.2px, transparent 1.7px),
+      radial-gradient(circle at 84% 9%, rgba(110, 90, 170, .08) 0 1.2px, transparent 1.7px),
+      radial-gradient(900px 520px at 102% 0%, rgba(177, 226, 215, .22), transparent 62%),
+      radial-gradient(820px 500px at 0% 100%, rgba(197, 208, 245, .16), transparent 60%);
+    background-attachment: fixed;
+    font-family: var(--sans);
+    font-size: 16px;
+    line-height: 1.8;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  ::selection { background: rgba(65, 180, 155, .24); }
+  a { color: var(--teal); }
+
+  /* ---------- HERO ---------- */
+  .hero {
+    color: #fff;
+    padding: 29px 22px 33px;
+    background:
+      radial-gradient(800px 420px at 86% 20%, rgba(85, 220, 192, .20), transparent 64%),
+      radial-gradient(720px 420px at 8% 112%, rgba(105, 94, 200, .22), transparent 62%),
+      linear-gradient(135deg, #071a20 0%, #0d3b40 48%, #17364a 100%);
+  }
+
+  .hero-in { max-width: var(--maxw); margin: 0 auto; }
+
+  .crumb {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
+    color: rgba(255,255,255,.62); font-size: 12.5px;
+  }
+  .crumb a { color: rgba(255,255,255,.86); text-decoration: none; }
+  .crumb a:hover { color: #fff; text-decoration: underline; }
+
+  .kicker {
+    margin: 19px 0 7px;
+    color: #a6efdd; font-size: 11.5px; font-weight: 700;
+    letter-spacing: .18em; text-transform: uppercase;
+  }
+  .hero h1 {
+    margin: 0;
+    font-family: var(--serif);
+    font-size: clamp(2rem, 4.6vw, 3.15rem);
+    font-weight: 600; line-height: 1.2; letter-spacing: .025em;
+  }
+  .hero .sub {
+    max-width: 760px; margin: 11px 0 0;
+    color: rgba(255,255,255,.82); font-size: .96rem; line-height: 1.8;
+  }
+  .hero-actions { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 19px; }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center;
+    min-height: 36px; padding: 7px 14px;
+    border: 1px solid transparent; border-radius: 9px;
+    background: transparent; color: inherit;
+    font-family: inherit; font-size: 13px; line-height: 1.2;
+    text-decoration: none; cursor: pointer;
+    transition: background .18s ease, border-color .18s ease, transform .18s ease;
+  }
+  .btn:hover { transform: translateY(-1px); }
+  .btn-light { background: #fff; color: #12322e; border-color: #fff; font-weight: 600; }
+  .btn-light:hover { background: #effffa; }
+  .btn-ghost { background: rgba(255,255,255,.075); color: #fff; border-color: rgba(255,255,255,.34); }
+  .btn-ghost:hover { background: rgba(255,255,255,.16); }
+
+  .hero-meta { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 15px; }
+  .hero-meta span {
+    padding: 3px 9px; border: 1px solid rgba(255,255,255,.16);
+    border-radius: 999px; color: rgba(255,255,255,.70);
+    font-size: 11.5px;
+  }
+
+  /* ---------- NAV ---------- */
+  .quicknav {
+    position: sticky; top: 0; z-index: 30;
+    background: rgba(255,255,255,.90);
+    border-bottom: 1px solid var(--line);
+    backdrop-filter: blur(14px) saturate(1.2);
+    box-shadow: 0 4px 18px rgba(20, 55, 48, .04);
+  }
+  .quicknav-in {
+    display: flex; align-items: center; gap: 5px;
+    max-width: var(--maxw); margin: 0 auto; padding: 8px 20px;
+    overflow-x: auto; scrollbar-width: none;
+  }
+  .quicknav-in::-webkit-scrollbar { display: none; }
+  .qn-label {
+    flex: 0 0 auto; margin-right: 5px; color: var(--muted);
+    font-size: 11px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase;
+  }
+  .qlink {
+    display: inline-flex; align-items: center; gap: 6px; flex: 0 0 auto;
+    padding: 5px 10px; border: 1px solid transparent; border-radius: 999px;
+    color: var(--muted); font-size: 12.8px; text-decoration: none; white-space: nowrap;
+    transition: color .16s, background .16s, border-color .16s;
+  }
+  .qlink:hover { color: var(--ink); background: var(--paper-soft); border-color: var(--line); }
+  .qlink.active {
+    color: var(--teal); background: var(--teal-soft);
+    border-color: rgba(30,139,122,.25); font-weight: 600;
+  }
+
+  /* ---------- PAGE ---------- */
+  .page { max-width: var(--maxw); margin: 0 auto; padding: 24px 20px 56px; }
+
+  .panel {
+    background: var(--paper); border: 1px solid var(--line);
+    border-radius: var(--radius); box-shadow: var(--shadow-soft);
+  }
+
+  .intro { padding: 22px 25px 23px; }
+  .eyebrow {
+    margin: 0 0 3px; color: var(--teal);
+    font-size: 10.5px; font-weight: 800; letter-spacing: .17em; text-transform: uppercase;
+  }
+  .intro h2, .recap h2 {
+    margin: 0; color: var(--ink); font-family: var(--serif);
+    font-size: clamp(1.35rem, 2.7vw, 1.72rem); font-weight: 600;
+  }
+  .intro p { margin: 0; color: var(--ink-2); font-size: .94rem; }
+  .intro p + p { margin-top: 7px; }
+  .intro-grid {
+    display: grid; grid-template-columns: 1.04fr .96fr;
+    gap: 24px; margin-top: 14px;
+  }
+  .notation {
+    margin-top: 11px; padding: 11px 13px;
+    border: 1px solid var(--line); border-radius: 10px;
+    background: var(--paper-soft);
+    color: var(--ink-2); font-size: .9rem;
+  }
+  .notation b { color: var(--ink); }
+  .checklist { margin: 0; padding: 0; list-style: none; display: grid; gap: 7px; }
+  .checklist li {
+    display: flex; gap: 9px; color: var(--ink-2); font-size: .9rem; line-height: 1.7;
+  }
+  .checklist .dot {
+    flex: 0 0 6px; width: 6px; height: 6px; margin-top: .65em;
+    border-radius: 50%; background: var(--teal); box-shadow: 0 0 0 4px var(--teal-soft);
+  }
+
+  /* ---------- QUESTION CARD ---------- */
+  .qcard {
+    margin-top: 20px; background: var(--paper);
+    border: 1px solid var(--line); border-radius: var(--radius);
+    box-shadow: var(--shadow); overflow: hidden;
+    scroll-margin-top: 68px;
+  }
+  .qhead {
+    display: flex; align-items: center; gap: 14px;
+    padding: 17px 22px;
+    border-bottom: 1px solid var(--line);
+    background: linear-gradient(120deg, var(--teal-soft), transparent 68%);
+  }
+  .qnum {
+    flex: 0 0 auto; display: grid; place-items: center;
+    width: 48px; height: 48px; border-radius: 13px;
+    background: linear-gradient(135deg, var(--teal), var(--teal-2));
+    color: #fff; font-family: var(--serif); font-size: 1.2rem; font-weight: 700;
+    line-height: 1;
+  }
+  .qhead h2 {
+    margin: 0; color: var(--ink); font-family: var(--serif);
+    font-size: clamp(1.25rem, 2.5vw, 1.55rem); font-weight: 600; line-height: 1.4;
+  }
+  .qhead .tag {
+    margin-left: auto; flex: 0 0 auto;
+    padding: 3px 9px; border-radius: 999px;
+    background: var(--gold-soft); color: var(--gold);
+    font-size: 10.5px; font-weight: 700; white-space: nowrap;
+  }
+  .qbody { padding: 20px 24px 24px; }
+
+  .problem {
+    margin: 0 0 17px; padding: 13px 16px;
+    border-left: 4px solid var(--teal);
+    border-radius: 0 10px 10px 0;
+    background: var(--teal-soft);
+  }
+  .problem-label {
+    display: block; margin-bottom: 2px;
+    color: var(--teal); font-size: 10.5px; font-weight: 800;
+    letter-spacing: .14em;
+  }
+  .problem p { margin: 0; color: var(--ink); font-size: .94rem; }
+  .problem p + p { margin-top: 5px; }
+  .problem .katex-display { margin: .55em 0; }
+
+  .lead { margin: 0 0 13px; color: var(--ink-2); font-size: .94rem; }
+  .steps {
+    list-style: none; counter-reset: step;
+    margin: 12px 0 0; padding: 0;
+  }
+  .steps > li {
+    position: relative; counter-increment: step;
+    margin-left: 13px; padding: 0 0 17px 34px;
+    border-left: 1px solid var(--line);
+  }
+  .steps > li:last-child { padding-bottom: 0; border-left-color: transparent; }
+  .steps > li::before {
+    content: counter(step);
+    position: absolute; left: -13px; top: -1px;
+    display: grid; place-items: center;
+    width: 26px; height: 26px; border-radius: 50%;
+    background: var(--indigo); color: #fff;
+    font-size: 11px; font-weight: 700; line-height: 1;
+    box-shadow: 0 0 0 4px var(--paper);
+  }
+  .step-title {
+    margin: 0 0 3px; color: var(--ink);
+    font-size: .95rem; font-weight: 700; line-height: 1.55;
+  }
+  .step-body { color: var(--ink-2); font-size: .93rem; }
+  .step-body p { margin: 0; }
+  .step-body p + p { margin-top: 6px; }
+  .step-body .katex-display { margin: .55em 0; }
+
+  .mathbox {
+    margin: 9px 0; padding: 7px 11px;
+    border: 1px solid var(--line); border-radius: 8px;
+    background: var(--paper-soft); overflow-x: auto;
+  }
+  .mathbox .katex-display { margin: .08em 0; }
+
+  .result {
+    margin-top: 18px; padding: 13px 16px;
+    border: 1px solid rgba(146,101,17,.28);
+    border-radius: 11px;
+    background: linear-gradient(120deg, var(--gold-soft), transparent 85%);
+  }
+  .result-label {
+    display: block; margin-bottom: 2px;
+    color: var(--gold); font-size: 10px; font-weight: 800;
+    letter-spacing: .14em;
+  }
+  .result p { margin: 0; color: var(--ink); font-size: .93rem; }
+  .result .katex-display { margin: .4em 0; }
+
+  .callout {
+    margin: 14px 0 0; padding: 10px 13px;
+    border: 1px solid var(--line); border-radius: 9px;
+    background: var(--paper-soft); color: var(--ink-2);
+    font-size: .88rem; line-height: 1.72;
+  }
+  .callout b { color: var(--ink); }
+  .callout.gold { background: var(--gold-soft); border-color: #ecd9a8; }
+  .callout.indigo { background: var(--indigo-soft); border-color: #d9d1f2; }
+  .callout.pink { background: var(--pink-soft); border-color: #f0cadc; }
+
+  /* ---------- SUMMARY ---------- */
+  .recap { margin-top: 22px; padding: 22px 24px 23px; }
+  .recap p.sub { margin: 4px 0 12px; color: var(--muted); font-size: .88rem; }
+  .table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 11px; }
+  table { width: 100%; min-width: 720px; border-collapse: collapse; font-size: .9rem; }
+  th, td { padding: 10px 12px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+  th {
+    background: var(--paper-soft); color: var(--muted);
+    font-size: 10.5px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase;
+  }
+  tr:last-child td { border-bottom: 0; }
+  td:first-child { color: var(--teal); font-weight: 700; white-space: nowrap; }
+  td .katex-display { margin: .12em 0; }
+
+  .foot {
+    display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+    max-width: var(--maxw); margin: 0 auto; padding: 0 20px 44px;
+    color: var(--muted); font-size: 12px; line-height: 1.7;
+  }
+  .foot a { color: var(--muted); }
+  .foot a:hover { color: var(--ink); }
+
+  .katex-display { overflow-x: auto; overflow-y: hidden; padding: 1px 0; }
+  .katex { font-size: 1.02em; }
+
+  @media (max-width: 780px) {
+    .intro-grid { grid-template-columns: 1fr; gap: 18px; }
+    .qhead { padding: 14px 16px; }
+    .qnum { width: 42px; height: 42px; border-radius: 11px; font-size: 1.05rem; }
+    .qbody { padding: 16px 16px 19px; }
+    .qhead .tag { display: none; }
+    .intro { padding: 18px 16px 19px; }
+    .recap { padding: 17px 16px 18px; }
+  }
+
+  @media (max-width: 560px) {
+    body { font-size: 15px; }
+    .hero { padding: 22px 16px 26px; }
+    .quicknav-in { padding: 7px 13px; }
+    .qn-label { display: none; }
+    .page { padding: 17px 12px 40px; }
+    .problem { padding: 11px 12px; }
+    .steps > li { margin-left: 11px; padding-left: 29px; }
+    .steps > li::before { left: -11px; width: 22px; height: 22px; font-size: 10px; }
+    .foot { padding: 0 13px 32px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+  }
+
+  @media print {
+    :root { --bg: #fff; --paper: #fff; --paper-soft: #fff; --ink: #111; --ink-2: #222; --muted: #555; --line: #bbb; --shadow: none; --shadow-soft: none; }
+    body { background: #fff !important; font-size: 10.5pt; line-height: 1.6; }
+    .hero { color: #111; background: #fff; border-bottom: 2px solid #222; padding: 0 0 9px; }
+    .hero-actions, .hero-meta, .crumb, .quicknav, .foot { display: none !important; }
+    .hero h1 { font-size: 22pt; }
+    .hero .sub, .kicker { color: #444; }
+    .page { max-width: none; padding: 9px 0 0; }
+    .panel, .qcard { border: 1px solid #aaa; box-shadow: none; }
+    .qcard { margin-top: 12px; break-inside: auto; }
+    .qhead { background: #f2f2f2 !important; break-after: avoid; }
+    .qnum { background: #333 !important; }
+    .qbody { padding: 12px 14px 14px; }
+    .problem, .result, .callout, .mathbox, .table-wrap { break-inside: avoid; }
+    .steps > li { break-inside: avoid; }
+    .katex-display { overflow: visible; }
+    .table-wrap { overflow: visible; }
+    table { min-width: 0; font-size: 9pt; }
+    a { color: #111; text-decoration: none; }
+  }
+
+  .part-head { margin:24px 0 10px; padding:16px 20px; border-radius:14px; background:linear-gradient(135deg,#eef9f5,#fbfdfc); border:1px solid var(--line); }
+  .part-head .eyebrow { margin-bottom:2px; }
+  .part-head h2 { margin:0 0 3px; font-size:1.2rem; color:var(--teal); }
+  .part-head p:last-child { margin:0; color:var(--muted); font-size:.9rem; }
+  .map-wrap { overflow:auto; max-height:72vh; border:1px solid var(--line); border-radius:10px; }
+  .map-table { width:100%; border-collapse:collapse; font-size:.78rem; line-height:1.5; }
+  .map-table th { position:sticky; top:0; z-index:2; background:#eaf6f2; color:var(--teal); text-align:left; padding:8px 7px; border-bottom:1px solid #cde7df; white-space:nowrap; }
+  .map-table td { padding:7px; border-bottom:1px solid #edf3f1; vertical-align:top; }
+  .map-table tr:nth-child(even) td { background:#fbfdfc; }
+  .map-table td.pp { font-weight:700; color:var(--teal); white-space:nowrap; width:7%; }
+  .map-table td.sec { width:22%; color:var(--ink); font-weight:600; }
+  .map-table td.sum { width:38%; color:var(--ink-2); }
+  .map-table td.book { width:18%; color:var(--ink-2); white-space:nowrap; }
+  .map-table td.guide { width:15%; white-space:nowrap; }
+  .map-note { margin:8px 0 14px; padding:9px 12px; background:var(--gold-soft); border:1px solid #ecd9a8; border-radius:9px; font-size:.86rem; color:var(--ink-2); }
+  .map-count { color:var(--muted); font-size:.82rem; }
+  .ch8-table td { font-size:.84rem; }
+  @media (max-width:800px) {
+    .map-table { font-size:.72rem; }
+    .map-table th, .map-table td { padding:5px; }
+    .map-table td.book, .map-table td.guide { white-space:normal; }
+  }
+</style>
+</head>
+
+<body>
+<header class="hero">
+  <div class="hero-in">
+    <div class="crumb">
+      <a href="index.html">物理 · 提纲阅读器</a><span>/</span>
+      <a href="outline_thermo.html">热力学·统计物理</a><span>/</span>
+      <span>PPT—教材—指南对照</span>
+    </div>
+    <p class="kicker">Lecture Slides · Textbook · Study Guide</p>
+    <h1>统计物理 6–8 章：PPT 讲义对照</h1>
+    <p class="sub">第六、七章按 PPT 原页逐页对照教材节页与学习指南；第八章没有现成 PPT，按教材节次和课堂进度补充。表格里的“页面内容”是对该页文字/公式的自动摘要，用来快速定位，不代替原页。</p>
+    <div class="hero-actions">
+      <a class="btn btn-light" href="thermo_statistics_guide.html">← 返回学习指南</a>
+      <a class="btn btn-ghost" href="outline_thermo.html">热力学提纲</a>
+    </div>
+    <div class="hero-meta">
+      <span>第六章 PPT 72 页</span>
+      <span>第七章 PPT 86 页</span>
+      <span>第八章：教材/课堂补充</span>
+    </div>
+  </div>
+</header>
+
+<nav class="quicknav" aria-label="对照快速导航">
+  <div class="quicknav-in">
+    <span class="qn-label">对照</span>
+    <a class="qlink" href="#ch6">第六章 · 72 页</a>
+    <a class="qlink" href="#ch7">第七章 · 86 页</a>
+    <a class="qlink" href="#ch8">第八章 · 无 PPT</a>
+    <a class="qlink" href="#howto">怎么用</a>
+  </div>
+</nav>
+
+<main class="page">
+  <section class="intro panel" aria-labelledby="introTitle">
+    <p class="eyebrow">How to Read This Map</p>
+    <h2 id="introTitle">怎么用这张对照表</h2>
+    <div class="intro-grid">
+      <div>
+        <p>上课前先看老师这次要讲哪几页 PPT，在表里找到对应行，再看“教材”和“学习指南”两列。这样你不需要在 PPT、教材、指南之间来回猜。</p>
+        <ul class="checklist">
+          <li><span class="dot"></span><span><b>跟课：</b>按 PPT 页码找行，先看指南对应小节的“物理图像”。</span></li>
+          <li><span class="dot"></span><span><b>复习：</b>按教材页看定义和推导，再回指南看检查点。</span></li>
+          <li><span class="dot"></span><span><b>第八章：</b>没有 PPT 文件，按教材节次和指南的 8.1–8.5 走。</span></li>
+        </ul>
+      </div>
+      <div>
+        <div class="notation"><b>第六章：</b>72 页，覆盖经典/量子描述、微观状态、等概率原理、分布与三种统计。</div>
+        <div class="notation"><b>第七章：</b>86 页，覆盖统计表达式、物态方程、熵、能量均分、内能/热容、固体与顺磁。</div>
+        <div class="notation"><b>第八章：</b>老师刚讲巨配分函数；本表按教材 §8.1–8.5 给出落点，不假装有 PPT 页码。</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="part-head" id="ch6">
+    <p class="eyebrow">Chapter 6 · 72 slides</p>
+    <h2>第六章：近独立粒子的最概然分布</h2>
+    <p>PPT 页序与教材节序不完全一致；下表按 PPT 实际页段标注，教材页指中译本印刷页。</p>
+  </div>
+  <p class="map-count">共 72 页。表格可上下滚动，表头会自动固定。</p>
+  <div class="map-wrap"><table class="map-table"><thead><tr><th>PPT页</th><th>PPT 所属节</th><th>页面内容（自动摘要）</th><th>教材</th><th>学习指南</th></tr></thead><tbody><tr><td class="pp">p01</td><td class="sec">章首：近独立粒子的最概然分布</td><td class="sum">近独立粒子的最概然分布；§6 近独立粒子的最概然分布</td><td class="book">章首</td><td class="guide"><a href="thermo_statistics_guide.html#s0">指南导言</a></td></tr><tr><td class="pp">p02</td><td class="sec">绪论：统计物理的研究对象</td><td class="sum">热力学与统计物理的研究内容 -- 共性：；1.研究热运动的规律；</td><td class="book">章首/导论</td><td class="guide"><a href="thermo_statistics_guide.html#s0">指南 0</a></td></tr><tr><td class="pp">p03</td><td class="sec">6.1 粒子运动状态的经典描述</td><td class="sum">统计物理的基本思想：；1. 宏观系统是由微观粒子组成的；</td><td class="book">§6.1，pp.136–138</td><td class="guide"><a href="thermo_statistics_guide.html#s61">指南 6.1</a></td></tr><tr><td class="pp">p04</td><td class="sec">6.1 粒子运动状态的经典描述</td><td class="sum">μ空间：单粒子相空间；如果粒子的自由度是r，则该空</td><td class="book">§6.1，pp.136–138</td><td class="guide"><a href="thermo_statistics_guide.html#s61">指南 6.1</a></td></tr><tr><td class="pp">p05</td><td class="sec">6.1 粒子运动状态的经典描述</td><td class="sum">1. 自由粒子；三维空间，自由度为3，与之共轭的动量是：</td><td class="book">§6.1，pp.136–138</td><td class="guide"><a href="thermo_statistics_guide.html#s61">指南 6.1</a></td></tr><tr><td class="pp">p06</td><td class="sec">6.1 粒子运动状态的经典描述</td><td class="sum">2. 线性谐振子；自由度为1，在任一时刻，粒子位置由它的位移x确</td><td class="book">§6.1，pp.136–138</td><td class="guide"><a href="thermo_statistics_guide.html#s61">指南 6.1</a></td></tr><tr><td class="pp">p07</td><td class="sec">6.1 粒子运动状态的经典描述</td><td class="sum">3. 转子；考虑质量为的质点A，被一定长度的轻杆系于原点时</td><td class="book">§6.1，pp.136–138</td><td class="guide"><a href="thermo_statistics_guide.html#s61">指南 6.1</a></td></tr><tr><td class="pp">p08</td><td class="sec">6.1 粒子运动状态的经典描述</td><td class="sum">质点的能量表示为：；这里质点与原点距离不变即</td><td class="book">§6.1，pp.136–138</td><td class="guide"><a href="thermo_statistics_guide.html#s61">指南 6.1</a></td></tr><tr><td class="pp">p09</td><td class="sec">6.2 粒子运动状态的量子描述</td><td class="sum">单粒子运动状态的经典描述 q,p:；单粒子运动状态的量子描述ψ(t,x)</td><td class="book">§6.2，pp.139–142</td><td class="guide"><a href="thermo_statistics_guide.html#s62">指南 6.2</a></td></tr><tr><td class="pp">p10</td><td class="sec">6.2 粒子运动状态的量子描述</td><td class="sum">1. 线性谐振子：；圆频率为ω的线性谐振子能量的可能值：</td><td class="book">§6.2，pp.139–142</td><td class="guide"><a href="thermo_statistics_guide.html#s62">指南 6.2</a></td></tr><tr><td class="pp">p11</td><td class="sec">6.2 粒子运动状态的量子描述</td><td class="sum">2. 转子：；转子能量值为：    , 量子理论中，L2只能取分立值：</td><td class="book">§6.2，pp.139–142</td><td class="guide"><a href="thermo_statistics_guide.html#s62">指南 6.2</a></td></tr><tr><td class="pp">p12</td><td class="sec">6.2 粒子运动状态的量子描述</td><td class="sum">自由度为2，两个量子数l,m；概念：简并</td><td class="book">§6.2，pp.139–142</td><td class="guide"><a href="thermo_statistics_guide.html#s62">指南 6.2</a></td></tr><tr><td class="pp">p13</td><td class="sec">6.2 粒子运动状态的量子描述</td><td class="sum">3. 自旋角动量：；某些粒子有内禀角动量，称自旋角动量S.其平方S2数</td><td class="book">§6.2，pp.139–142</td><td class="guide"><a href="thermo_statistics_guide.html#s62">指南 6.2</a></td></tr><tr><td class="pp">p14</td><td class="sec">6.2 粒子运动状态的量子描述</td><td class="sum">自旋磁矩μ和自旋角动量S之比：；电子自旋角动量在z方向投影为</td><td class="book">§6.2，pp.139–142</td><td class="guide"><a href="thermo_statistics_guide.html#s62">指南 6.2</a></td></tr><tr><td class="pp">p15</td><td class="sec">6.2 粒子运动状态的量子描述</td><td class="sum">4. 一维自由粒子：；容器的长度L。采用周期性</td><td class="book">§6.2，pp.139–142</td><td class="guide"><a href="thermo_statistics_guide.html#s62">指南 6.2</a></td></tr><tr><td class="pp">p16</td><td class="sec">6.2 粒子运动状态的量子描述</td><td class="sum">将         , 代入德布罗意关系      ，；得一维自由粒子动量可能值：</td><td class="book">§6.2，pp.139–142</td><td class="guide"><a href="thermo_statistics_guide.html#s62">指南 6.2</a></td></tr><tr><td class="pp">p17</td><td class="sec">6.2 粒子运动状态的量子描述</td><td class="sum">微观粒子的波粒二象性；不确定关系：</td><td class="book">§6.2，pp.139–142</td><td class="guide"><a href="thermo_statistics_guide.html#s62">指南 6.2</a></td></tr><tr><td class="pp">p18</td><td class="sec">6.2 粒子运动状态的量子描述</td><td class="sum">5. 三维自由粒子：；粒子处于边长L的立方容器中，粒子三个动量分量px,</td><td class="book">§6.2，pp.139–142</td><td class="guide"><a href="thermo_statistics_guide.html#s62">指南 6.2</a></td></tr><tr><td class="pp">p19</td><td class="sec">6.2 粒子运动状态的量子描述</td><td class="sum">能级只取决于          , 简并度大于1。；假如L非常大，从          可以得出</td><td class="book">§6.2，pp.139–142</td><td class="guide"><a href="thermo_statistics_guide.html#s62">指南 6.2</a></td></tr><tr><td class="pp">p20</td><td class="sec">6.2 粒子运动状态的量子描述</td><td class="sum">同理，在py到py+dpy内，可能的py数目：；在pz到pz+dpz内，可能的pz数目：</td><td class="book">§6.2，pp.139–142</td><td class="guide"><a href="thermo_statistics_guide.html#s62">指南 6.2</a></td></tr><tr><td class="pp">p21</td><td class="sec">6.2 粒子运动状态的量子描述</td><td class="sum">也可以通过不确定关系来理解，一维相空间相格：；若粒子自由度为r，各自</td><td class="book">§6.2，pp.139–142</td><td class="guide"><a href="thermo_statistics_guide.html#s62">指南 6.2</a></td></tr><tr><td class="pp">p22</td><td class="sec">6.2 粒子运动状态的量子描述</td><td class="sum">所以，上式可以理解为μ空间相体积V dpx dpy dpz内；的三维自由粒子的总量子态数目。</td><td class="book">§6.2，pp.139–142</td><td class="guide"><a href="thermo_statistics_guide.html#s62">指南 6.2</a></td></tr><tr><td class="pp">p23</td><td class="sec">6.2 粒子运动状态的量子描述</td><td class="sum">再对θ从0到π, φ由0到2π 积分：；求得体积V内，动量大小在p到p+dp范围内（动量方</td><td class="book">§6.2，pp.139–142</td><td class="guide"><a href="thermo_statistics_guide.html#s62">指南 6.2</a></td></tr><tr><td class="pp">p24</td><td class="sec">6.2 粒子运动状态的量子描述</td><td class="sum">小结一下，对于三维自由粒子：；如果粒子有自旋，比如s=1/2，那么多了自旋自由度</td><td class="book">§6.2，pp.139–142</td><td class="guide"><a href="thermo_statistics_guide.html#s62">指南 6.2</a></td></tr><tr><td class="pp">p25</td><td class="sec">6.3 系统微观运动状态的描述</td><td class="sum">全同近独立粒子系统；•系统的微观运动状态：力学运动状态；</td><td class="book">§6.3，pp.143–145</td><td class="guide"><a href="thermo_statistics_guide.html#s63">指南 6.3</a></td></tr><tr><td class="pp">p26</td><td class="sec">6.3 系统微观运动状态的描述</td><td class="sum">经典力学下系统的微观状态：；•体系的N个粒子，在μ空间中就是N个点；</td><td class="book">§6.3，pp.143–145</td><td class="guide"><a href="thermo_statistics_guide.html#s63">指南 6.3</a></td></tr><tr><td class="pp">p27</td><td class="sec">6.3 系统微观运动状态的描述</td><td class="sum">讨论系统微观运动状态的量子描述前，首先讨论微；观粒子的全同性原理：</td><td class="book">§6.3，pp.143–145</td><td class="guide"><a href="thermo_statistics_guide.html#s63">指南 6.3</a></td></tr><tr><td class="pp">p28</td><td class="sec">6.3 系统微观运动状态的描述</td><td class="sum">量子力学下系统的微观状态：；•如果全同粒子可分辨：确定系统的微观状态可归结</td><td class="book">§6.3，pp.143–145</td><td class="guide"><a href="thermo_statistics_guide.html#s63">指南 6.3</a></td></tr><tr><td class="pp">p29</td><td class="sec">6.3 系统微观运动状态的描述</td><td class="sum">量子粒子的占据量子态的方式有两种，是由它们的；自旋来做出分类的。</td><td class="book">§6.3，pp.143–145</td><td class="guide"><a href="thermo_statistics_guide.html#s63">指南 6.3</a></td></tr><tr><td class="pp">p30</td><td class="sec">6.3 系统微观运动状态的描述</td><td class="sum">玻尔兹曼系统、费米系统和玻色系统的区别：；比如有两个可分辨粒子A，B，占据三个量子单态，</td><td class="book">§6.3，pp.143–145</td><td class="guide"><a href="thermo_statistics_guide.html#s63">指南 6.3</a></td></tr><tr><td class="pp">p31</td><td class="sec">6.3 系统微观运动状态的描述</td><td class="sum">对于玻色系统：A=B，则；共有6种方式</td><td class="book">§6.3，pp.143–145</td><td class="guide"><a href="thermo_statistics_guide.html#s63">指南 6.3</a></td></tr><tr><td class="pp">p32</td><td class="sec">6.3 系统微观运动状态的描述</td><td class="sum">对于费米系统：A=B，则；共有3种</td><td class="book">§6.3，pp.143–145</td><td class="guide"><a href="thermo_statistics_guide.html#s63">指南 6.3</a></td></tr><tr><td class="pp">p33</td><td class="sec">6.4 等概率原理</td><td class="sum">等概率原理（平衡态统计力学的基础）： 对于处在；平衡状态的孤立系统，系统各个可能的微观状态出</td><td class="book">§6.4，p.146</td><td class="guide"><a href="thermo_statistics_guide.html#s63">指南 6.3/6.4</a></td></tr><tr><td class="pp">p34</td><td class="sec">6.4 等概率原理</td><td class="sum">等概率原理是统计物理的基本假设，其正确性由它；所得到的结果，与实验或观测相比较是否符合来确</td><td class="book">§6.4，p.146</td><td class="guide"><a href="thermo_statistics_guide.html#s63">指南 6.3/6.4</a></td></tr><tr><td class="pp">p35</td><td class="sec">6.4 等概率原理</td><td class="sum">各态历经性（遍历性，ergodicity）原理： 由于体系；的微观状态总是在不停地跃迁，因此，体系从一个</td><td class="book">§6.4，p.146</td><td class="guide"><a href="thermo_statistics_guide.html#s63">指南 6.3/6.4</a></td></tr><tr><td class="pp">p36</td><td class="sec">6.4 等概率原理</td><td class="sum">等概率原理的重要性：为了正确的对微观状态计数，；没它不行。</td><td class="book">§6.4，p.146</td><td class="guide"><a href="thermo_statistics_guide.html#s63">指南 6.3/6.4</a></td></tr><tr><td class="pp">p37</td><td class="sec">6.5 分布和微观状态</td><td class="sum">图像：设一个由大量全同近；独立粒子组成的系统，有确</td><td class="book">§6.5，pp.147–149</td><td class="guide"><a href="thermo_statistics_guide.html#s61">指南 6.1–6.3</a></td></tr><tr><td class="pp">p38</td><td class="sec">6.5 分布和微观状态</td><td class="sum">以{al}表示数列a1 , a2 ,…,；al … ，称一个分布.</td><td class="book">§6.5，pp.147–149</td><td class="guide"><a href="thermo_statistics_guide.html#s61">指南 6.1–6.3</a></td></tr><tr><td class="pp">p39</td><td class="sec">6.5 分布和微观状态</td><td class="sum">分布(如下)：；能  级：ε1 , ε2 ,…, εl …</td><td class="book">§6.5，pp.147–149</td><td class="guide"><a href="thermo_statistics_guide.html#s61">指南 6.1–6.3</a></td></tr><tr><td class="pp">p40</td><td class="sec">6.5 分布和微观状态</td><td class="sum">分布(如下)：；能  级：ε1 , ε2 ,…, εl …</td><td class="book">§6.5，pp.147–149</td><td class="guide"><a href="thermo_statistics_guide.html#s61">指南 6.1–6.3</a></td></tr><tr><td class="pp">p41</td><td class="sec">6.5 分布和微观状态</td><td class="sum">对玻尔兹曼系统：；从N个可分辨粒子中取出a1</td><td class="book">§6.5，pp.147–149</td><td class="guide"><a href="thermo_statistics_guide.html#s61">指南 6.1–6.3</a></td></tr><tr><td class="pp">p42</td><td class="sec">6.5 分布和微观状态</td><td class="sum">第l个能级的简并度是ωl ，；有al个粒子，其占据总数</td><td class="book">§6.5，pp.147–149</td><td class="guide"><a href="thermo_statistics_guide.html#s61">指南 6.1–6.3</a></td></tr><tr><td class="pp">p43</td><td class="sec">6.5 分布和微观状态</td><td class="sum">对费米系统：；粒子不可分辨，每个个体量</td><td class="book">§6.5，pp.147–149</td><td class="guide"><a href="thermo_statistics_guide.html#s61">指南 6.1–6.3</a></td></tr><tr><td class="pp">p44</td><td class="sec">6.5 分布和微观状态</td><td class="sum">对玻色系统：；粒子也不可分辨，但每个个</td><td class="book">§6.5，pp.147–149</td><td class="guide"><a href="thermo_statistics_guide.html#s61">指南 6.1–6.3</a></td></tr><tr><td class="pp">p45</td><td class="sec">6.5 分布和微观状态</td><td class="sum">玻色分布的一个简单模型，对于；某个εl能级， ωl =3， al =2，共有</td><td class="book">§6.5，pp.147–149</td><td class="guide"><a href="thermo_statistics_guide.html#s61">指南 6.1–6.3</a></td></tr><tr><td class="pp">p46</td><td class="sec">6.5 分布和微观状态</td><td class="sum">可以认为，s1永远不动，；我只要从剩下的4个位</td><td class="book">§6.5，pp.147–149</td><td class="guide"><a href="thermo_statistics_guide.html#s61">指南 6.1–6.3</a></td></tr><tr><td class="pp">p47</td><td class="sec">6.5 分布和微观状态</td><td class="sum">在εl能级上的排布方式，共有：；那么在所有能级上的，玻色系</td><td class="book">§6.5，pp.147–149</td><td class="guide"><a href="thermo_statistics_guide.html#s61">指南 6.1–6.3</a></td></tr><tr><td class="pp">p48</td><td class="sec">6.5 分布和微观状态</td><td class="sum">对玻色系统与费米系统，若任一能级εl上粒子数均远；小于该能级的量子态数（经典极限），即：</td><td class="book">§6.5，pp.147–149</td><td class="guide"><a href="thermo_statistics_guide.html#s61">指南 6.1–6.3</a></td></tr><tr><td class="pp">p49</td><td class="sec">6.5 分布和微观状态</td><td class="sum">在经典极限：；费米系统的微观状态数也可近似为：</td><td class="book">§6.5，pp.147–149</td><td class="guide"><a href="thermo_statistics_guide.html#s61">指南 6.1–6.3</a></td></tr><tr><td class="pp">p50</td><td class="sec">6.5 分布和微观状态</td><td class="sum">经典极限条件，也叫非简并条件：；实现经典极限的方式：</td><td class="book">§6.5，pp.147–149</td><td class="guide"><a href="thermo_statistics_guide.html#s61">指南 6.1–6.3</a></td></tr><tr><td class="pp">p51</td><td class="sec">6.5 分布和微观状态</td><td class="sum">经典统计中的分布和微观状态数：；能级是量子物理中的概念，经典物理中没有能级这</td><td class="book">§6.5，pp.147–149</td><td class="guide"><a href="thermo_statistics_guide.html#s61">指南 6.1–6.3</a></td></tr><tr><td class="pp">p52</td><td class="sec">6.5 分布和微观状态</td><td class="sum">μ相空间宏细胞(macro-cell)：Δω= ΔqΔp；μ相空间微细胞(micro-cell)：δqiδpi=ℎ（一维）</td><td class="book">§6.5，pp.147–149</td><td class="guide"><a href="thermo_statistics_guide.html#s61">指南 6.1–6.3</a></td></tr><tr><td class="pp">p53</td><td class="sec">6.5 分布和微观状态</td><td class="sum">所以，N个粒子在μ空间中的分布是：；宏细胞 Δω1 , Δω2 , … , Δωl , …</td><td class="book">§6.5，pp.147–149</td><td class="guide"><a href="thermo_statistics_guide.html#s61">指南 6.1–6.3</a></td></tr><tr><td class="pp">p54</td><td class="sec">6.5 分布和微观状态</td><td class="sum">粒子与微观状态：；粒子是全同的，近独立的：</td><td class="book">§6.5，pp.147–149</td><td class="guide"><a href="thermo_statistics_guide.html#s61">指南 6.1–6.3</a></td></tr><tr><td class="pp">p55</td><td class="sec">6.5 分布和微观状态</td><td class="sum">粒子与微观状态：；微观状态：</td><td class="book">§6.5，pp.147–149</td><td class="guide"><a href="thermo_statistics_guide.html#s61">指南 6.1–6.3</a></td></tr><tr><td class="pp">p56</td><td class="sec">6.6 玻尔兹曼分布</td><td class="sum">先介绍一个近似公式：斯特林公式(Stirling’s formula):；如果n&gt;100，那么斯特林公式就会非常精确(统计物理：</td><td class="book">§6.6，pp.150–151</td><td class="guide"><a href="thermo_statistics_guide.html#s63">指南 6.3</a></td></tr><tr><td class="pp">p57</td><td class="sec">6.6 玻尔兹曼分布</td><td class="sum">对应着玻尔兹曼系统的分布{al}的微观状态数：；我们已将ΩM.B.简记为Ω</td><td class="book">§6.6，pp.150–151</td><td class="guide"><a href="thermo_statistics_guide.html#s63">指南 6.3</a></td></tr><tr><td class="pp">p58</td><td class="sec">6.6 玻尔兹曼分布</td><td class="sum">因为N很大，假设al也都很大，则使用Stirling公式，；两个约束条件：</td><td class="book">§6.6，pp.150–151</td><td class="guide"><a href="thermo_statistics_guide.html#s63">指南 6.3</a></td></tr><tr><td class="pp">p59</td><td class="sec">6.6 玻尔兹曼分布</td><td class="sum">这里，受约束的泛函是：</td><td class="book">§6.6，pp.150–151</td><td class="guide"><a href="thermo_statistics_guide.html#s63">指南 6.3</a></td></tr><tr><td class="pp">p60</td><td class="sec">6.6 玻尔兹曼分布</td><td class="sum">令λ1-1=-α，λ2=-β，则              成为：；α和β由两个约束条件确定：</td><td class="book">§6.6，pp.150–151</td><td class="guide"><a href="thermo_statistics_guide.html#s63">指南 6.3</a></td></tr><tr><td class="pp">p61</td><td class="sec">6.6 玻尔兹曼分布</td><td class="sum">对受约束的泛函；计算一阶变分，得到M-B分布：</td><td class="book">§6.6，pp.150–151</td><td class="guide"><a href="thermo_statistics_guide.html#s63">指南 6.3</a></td></tr><tr><td class="pp">p62</td><td class="sec">6.6 玻尔兹曼分布</td><td class="sum">假设         ，；对于 N~1023的系统，</td><td class="book">§6.6，pp.150–151</td><td class="guide"><a href="thermo_statistics_guide.html#s63">指南 6.3</a></td></tr><tr><td class="pp">p63</td><td class="sec">6.6 玻尔兹曼分布</td><td class="sum">•统计物理要求N是个大数，；也要求al&gt;&gt;1 (Stirling公式)；</td><td class="book">§6.6，pp.150–151</td><td class="guide"><a href="thermo_statistics_guide.html#s63">指南 6.3</a></td></tr><tr><td class="pp">p64</td><td class="sec">6.6 玻尔兹曼分布</td><td class="sum">最概然分布             的是处在能级εl的粒子数，；能级εl有ωl个量子态，那么能量是εs的单个量子态的</td><td class="book">§6.6，pp.150–151</td><td class="guide"><a href="thermo_statistics_guide.html#s63">指南 6.3</a></td></tr><tr><td class="pp">p65</td><td class="sec">6.6 玻尔兹曼分布</td><td class="sum">经典统计下的玻尔兹曼分布：；其中α、β满足：</td><td class="book">§6.6，pp.150–151</td><td class="guide"><a href="thermo_statistics_guide.html#s63">指南 6.3</a></td></tr><tr><td class="pp">p66</td><td class="sec">6.7 玻色分布和费米分布</td><td class="sum">玻色系统的Ω，对应于分布{al} ，为：；分布{al}满足条件：</td><td class="book">§6.7，pp.152–153</td><td class="guide"><a href="thermo_statistics_guide.html#s64">指南 6.4</a></td></tr><tr><td class="pp">p67</td><td class="sec">6.7 玻色分布和费米分布</td><td class="sum">设al&gt;&gt;1, ωl&gt;&gt;1，因而al + ωl -1 ≈al + ωl ，ωl -1 ≈ωl ，；使用Stirling公式，有：</td><td class="book">§6.7，pp.152–153</td><td class="guide"><a href="thermo_statistics_guide.html#s64">指南 6.4</a></td></tr><tr><td class="pp">p68</td><td class="sec">6.7 玻色分布和费米分布</td><td class="sum">费米系统的Ω，对应于分布{al} ，为：；分布{al}满足条件：</td><td class="book">§6.7，pp.152–153</td><td class="guide"><a href="thermo_statistics_guide.html#s64">指南 6.4</a></td></tr><tr><td class="pp">p69</td><td class="sec">6.7 玻色分布和费米分布</td><td class="sum">对于费米系统：；设al&gt;&gt;1, ωl&gt;&gt;1，ωl -al&gt;&gt;1，上式近似为</td><td class="book">§6.7，pp.152–153</td><td class="guide"><a href="thermo_statistics_guide.html#s64">指南 6.4</a></td></tr><tr><td class="pp">p70</td><td class="sec">6.7 玻色分布和费米分布</td><td class="sum">处于能量εs的量子态s上的平均粒子数，也就是分布；函数，为：</td><td class="book">§6.7，pp.152–153</td><td class="guide"><a href="thermo_statistics_guide.html#s64">指南 6.4</a></td></tr><tr><td class="pp">p71</td><td class="sec">6.8 三种分布的关系</td><td class="sum">玻尔兹曼分布：；玻色分布：</td><td class="book">§6.8，p.154</td><td class="guide"><a href="thermo_statistics_guide.html#s64">指南 6.4</a></td></tr><tr><td class="pp">p72</td><td class="sec">6.8 三种分布的关系</td><td class="sum">玻色分布：；玻尔兹曼分布：</td><td class="book">§6.8，p.154</td><td class="guide"><a href="thermo_statistics_guide.html#s64">指南 6.4</a></td></tr></tbody></table></div>
+
+  <div class="part-head" id="ch7">
+    <p class="eyebrow">Chapter 7 · 86 slides</p>
+    <h2>第七章：玻尔兹曼统计</h2>
+    <p>注意 PPT 的节序是 7.1 → 7.3 → 7.2；表中按 PPT 顺序排列，教材页仍按书上的节次。</p>
+  </div>
+  <p class="map-count">共 86 页。表格可上下滚动，表头会自动固定。</p>
+  <div class="map-wrap"><table class="map-table"><thead><tr><th>PPT页</th><th>PPT 所属节</th><th>页面内容（自动摘要）</th><th>教材</th><th>学习指南</th></tr></thead><tbody><tr><td class="pp">p01</td><td class="sec">章首：玻尔兹曼统计</td><td class="sum">玻尔兹曼统计；§7  玻尔兹曼统计</td><td class="book">章首</td><td class="guide"><a href="thermo_statistics_guide.html#s0">指南导言</a></td></tr><tr><td class="pp">p02</td><td class="sec">7.1 热力学量的统计表达式</td><td class="sum">经典粒子和满足经典极限条件（eα &gt;&gt;1和al /ωl&lt;&lt;1 ）；的玻色（费米）系统都遵守玻尔兹曼分布。</td><td class="book">§7.1，pp.157–160</td><td class="guide"><a href="thermo_statistics_guide.html#s71">指南 7.1–7.2</a></td></tr><tr><td class="pp">p03</td><td class="sec">7.1 热力学量的统计表达式</td><td class="sum">配分函数：；Z1是所有量子单态的加权总和</td><td class="book">§7.1，pp.157–160</td><td class="guide"><a href="thermo_statistics_guide.html#s71">指南 7.1–7.2</a></td></tr><tr><td class="pp">p04</td><td class="sec">7.1 热力学量的统计表达式</td><td class="sum">给出α与N和Z1的关系，可消去式中α，得：；注意，上述操作，∂与Σ可以交换。</td><td class="book">§7.1，pp.157–160</td><td class="guide"><a href="thermo_statistics_guide.html#s71">指南 7.1–7.2</a></td></tr><tr><td class="pp">p05</td><td class="sec">7.1 热力学量的统计表达式</td><td class="sum">我们知道，一个系统可以通过做功和加热两种方式；与外界交换能量。</td><td class="book">§7.1，pp.157–160</td><td class="guide"><a href="thermo_statistics_guide.html#s71">指南 7.1–7.2</a></td></tr><tr><td class="pp">p06</td><td class="sec">7.1 热力学量的统计表达式</td><td class="sum">粒子能量一般是外参量的函数：εl=εl(y),；这里：                        可见：</td><td class="book">§7.1，pp.157–160</td><td class="guide"><a href="thermo_statistics_guide.html#s71">指南 7.1–7.2</a></td></tr><tr><td class="pp">p07</td><td class="sec">7.1 热力学量的统计表达式</td><td class="sum">外参量改变时，因为 Δεl=∂yεlΔy，所以把Yl=∂yεl看作；外界施于处于能级εl上的粒子的广义力是合适的。因</td><td class="book">§7.1，pp.157–160</td><td class="guide"><a href="thermo_statistics_guide.html#s71">指南 7.1–7.2</a></td></tr><tr><td class="pp">p08</td><td class="sec">7.1 热力学量的统计表达式</td><td class="sum">它的一个重要例子：；在无穷小准静态过程中，外参量dy改变，外界对系</td><td class="book">§7.1，pp.157–160</td><td class="guide"><a href="thermo_statistics_guide.html#s71">指南 7.1–7.2</a></td></tr><tr><td class="pp">p09</td><td class="sec">7.1 热力学量的统计表达式</td><td class="sum">我们观察:=；dU=Σlaldεl + Σlεl dal=Ydy + Σlεl dal</td><td class="book">§7.1，pp.157–160</td><td class="guide"><a href="thermo_statistics_guide.html#s71">指南 7.1–7.2</a></td></tr><tr><td class="pp">p10</td><td class="sec">7.1 热力学量的统计表达式</td><td class="sum">dW=Ydy= Σlaldεl；dQ= Σlεl dal</td><td class="book">§7.1，pp.157–160</td><td class="guide"><a href="thermo_statistics_guide.html#s71">指南 7.1–7.2</a></td></tr><tr><td class="pp">p11</td><td class="sec">7.1 热力学量的统计表达式</td><td class="sum">如果知道；所有的热力学量都可以用配分函数来表达。</td><td class="book">§7.1，pp.157–160</td><td class="guide"><a href="thermo_statistics_guide.html#s71">指南 7.1–7.2</a></td></tr><tr><td class="pp">p12</td><td class="sec">7.1 热力学量的统计表达式</td><td class="sum">一个具体的例子，讨论经典统计中热力学的表达式。；玻尔兹曼分布的量子和经典表达式：</td><td class="book">§7.1，pp.157–160</td><td class="guide"><a href="thermo_statistics_guide.html#s71">指南 7.1–7.2</a></td></tr><tr><td class="pp">p13</td><td class="sec">7.1 热力学量的统计表达式</td><td class="sum">讨论h对经典统计结果的影响：；直观看起来是有关系的，但考虑到 e-α=N/Z1 , 且</td><td class="book">§7.1，pp.157–160</td><td class="guide"><a href="thermo_statistics_guide.html#s71">指南 7.1–7.2</a></td></tr><tr><td class="pp">p14</td><td class="sec">7.3 熵的统计解释</td><td class="sum">我们有：dU=dW+dQ=Ydy+dQ，则有：；上式使用了</td><td class="book">§7.3，pp.159–160</td><td class="guide"><a href="thermo_statistics_guide.html#s72">指南 7.2</a></td></tr><tr><td class="pp">p15</td><td class="sec">7.3 熵的统计解释</td><td class="sum">由于Z1是β和y的函数，所以</td><td class="book">§7.3，pp.159–160</td><td class="guide"><a href="thermo_statistics_guide.html#s72">指南 7.2</a></td></tr><tr><td class="pp">p16</td><td class="sec">7.3 熵的统计解释</td><td class="sum">所以，S可以积分出来，得熵的统计表达式：；C0中不含β和y，暂时将积分常数设定为C0 =0.</td><td class="book">§7.3，pp.159–160</td><td class="guide"><a href="thermo_statistics_guide.html#s72">指南 7.2</a></td></tr><tr><td class="pp">p17</td><td class="sec">7.3 熵的统计解释</td><td class="sum">熵的统计表达式；现在讨论熵函数的统计意义：</td><td class="book">§7.3，pp.159–160</td><td class="guide"><a href="thermo_statistics_guide.html#s72">指南 7.2</a></td></tr><tr><td class="pp">p18</td><td class="sec">7.3 熵的统计解释</td><td class="sum">所以玻尔兹曼系统的熵：；比较玻尔兹曼分布的状态数：</td><td class="book">§7.3，pp.159–160</td><td class="guide"><a href="thermo_statistics_guide.html#s72">指南 7.2</a></td></tr><tr><td class="pp">p19</td><td class="sec">7.3 熵的统计解释</td><td class="sum">物态方程：；现在，还可以得到一个新的热力学函数的统计表达</td><td class="book">§7.3，pp.159–160</td><td class="guide"><a href="thermo_statistics_guide.html#s72">指南 7.2</a></td></tr><tr><td class="pp">p20</td><td class="sec">7.2 理想气体的物态方程</td><td class="sum">以下是玻尔兹曼统计的最简单的应用：；单原子分子理想气体，能量表达式：</td><td class="book">§7.2，pp.161–162</td><td class="guide"><a href="thermo_statistics_guide.html#s72">指南 7.2–7.3</a></td></tr><tr><td class="pp">p21</td><td class="sec">7.2 理想气体的物态方程</td><td class="sum">可分解为六个积分的乘积:；其中V=∫∫∫dxdydz是气体体积。上式的计算利用了</td><td class="book">§7.2，pp.161–162</td><td class="guide"><a href="thermo_statistics_guide.html#s72">指南 7.2–7.3</a></td></tr><tr><td class="pp">p22</td><td class="sec">7.2 理想气体的物态方程</td><td class="sum">从：            ，求出理想气体压强为：；我们从热力学，知道理想气体的状态方程是：</td><td class="book">§7.2，pp.161–162</td><td class="guide"><a href="thermo_statistics_guide.html#s72">指南 7.2–7.3</a></td></tr><tr><td class="pp">p23</td><td class="sec">7.2 理想气体的物态方程</td><td class="sum">通过热力学对比，确定β=1/(kT)；理想气体状态方程pV=NkT，也常常写作： p=nkT, n</td><td class="book">§7.2，pp.161–162</td><td class="guide"><a href="thermo_statistics_guide.html#s72">指南 7.2–7.3</a></td></tr><tr><td class="pp">p24</td><td class="sec">7.2 理想气体的物态方程</td><td class="sum">经典极限条件：；这里：l3=V/N是分子的平均间隔。</td><td class="book">§7.2，pp.161–162</td><td class="guide"><a href="thermo_statistics_guide.html#s72">指南 7.2–7.3</a></td></tr><tr><td class="pp">p25</td><td class="sec">7.2 理想气体的物态方程</td><td class="sum">经典极限条件：；可见，经典极限若被满足，</td><td class="book">§7.2，pp.161–162</td><td class="guide"><a href="thermo_statistics_guide.html#s72">指南 7.2–7.3</a></td></tr><tr><td class="pp">p26</td><td class="sec">7.2 理想气体的物态方程</td><td class="sum">非量子气体满足经典极限条件：；经典气体（理想气体）化学</td><td class="book">§7.2，pp.161–162</td><td class="guide"><a href="thermo_statistics_guide.html#s72">指南 7.2–7.3</a></td></tr><tr><td class="pp">p27</td><td class="sec">7.2 理想气体的物态方程</td><td class="sum">推导出麦克斯韦速度分布律。；玻尔兹曼分布为：</td><td class="book">§7.2，pp.161–162</td><td class="guide"><a href="thermo_statistics_guide.html#s72">指南 7.2–7.3</a></td></tr><tr><td class="pp">p28</td><td class="sec">7.2 理想气体的物态方程</td><td class="sum">因此，在体积V内，dpxdpydpz的动量范围内的分子数；参数α由总分子数为N的条件定出：</td><td class="book">§7.2，pp.161–162</td><td class="guide"><a href="thermo_statistics_guide.html#s72">指南 7.2–7.3</a></td></tr><tr><td class="pp">p29</td><td class="sec">7.2 理想气体的物态方程</td><td class="sum">将                 代入；得质心平动dpxdpydpz范围内的分子数为</td><td class="book">§7.2，pp.161–162</td><td class="guide"><a href="thermo_statistics_guide.html#s72">指南 7.2–7.3</a></td></tr><tr><td class="pp">p30</td><td class="sec">7.2 理想气体的物态方程</td><td class="sum">求得在dvxdvydvz范围内的分子数为；单位体积内分子数n=N/V，单位体积内，速度</td><td class="book">§7.2，pp.161–162</td><td class="guide"><a href="thermo_statistics_guide.html#s72">指南 7.2–7.3</a></td></tr><tr><td class="pp">p31</td><td class="sec">7.2 理想气体的物态方程</td><td class="sum">函数f(vx,vy,vz)满足条件；可以称为normalization条件。</td><td class="book">§7.2，pp.161–162</td><td class="guide"><a href="thermo_statistics_guide.html#s72">指南 7.2–7.3</a></td></tr><tr><td class="pp">p32</td><td class="sec">7.2 理想气体的物态方程</td><td class="sum">引入速度空间的极坐标v, θ，φ，那么有：；dvxdvydvz =v2sinθdvdθdφ</td><td class="book">§7.2，pp.161–162</td><td class="guide"><a href="thermo_statistics_guide.html#s72">指南 7.2–7.3</a></td></tr><tr><td class="pp">p33</td><td class="sec">7.2 理想气体的物态方程</td><td class="sum">气体分子的速率分布函数：；如图，T1&lt;T2&lt;T3，存在最大值（称为最概然速率vm</td><td class="book">§7.2，pp.161–162</td><td class="guide"><a href="thermo_statistics_guide.html#s72">指南 7.2–7.3</a></td></tr><tr><td class="pp">p34</td><td class="sec">7.2 理想气体的物态方程</td><td class="sum">平均速率：；方均根速率vs是v2的平均值：</td><td class="book">§7.2，pp.161–162</td><td class="guide"><a href="thermo_statistics_guide.html#s72">指南 7.2–7.3</a></td></tr><tr><td class="pp">p35</td><td class="sec">7.4 能量均分定理</td><td class="sum">能量均分定理：；对于处在温度为T的平衡态的经典系统，粒子能量中</td><td class="book">§7.4，pp.165–169</td><td class="guide"><a href="thermo_statistics_guide.html#s73">指南 7.3</a></td></tr><tr><td class="pp">p36</td><td class="sec">7.4 能量均分定理</td><td class="sum">的平均值为：</td><td class="book">§7.4，pp.165–169</td><td class="guide"><a href="thermo_statistics_guide.html#s73">指南 7.3</a></td></tr><tr><td class="pp">p37</td><td class="sec">7.4 能量均分定理</td><td class="sum">分部积分，得；因为a1&gt;0，上式第一项为零，所以：</td><td class="book">§7.4，pp.165–169</td><td class="guide"><a href="thermo_statistics_guide.html#s73">指南 7.3</a></td></tr><tr><td class="pp">p38</td><td class="sec">7.4 能量均分定理</td><td class="sum">假如势能中有一部分可以表示为平方项；同样可证</td><td class="book">§7.4，pp.165–169</td><td class="guide"><a href="thermo_statistics_guide.html#s73">指南 7.3</a></td></tr><tr><td class="pp">p39</td><td class="sec">7.4 能量均分定理</td><td class="sum">老说法：能量按自由度均；分，不算恰当。</td><td class="book">§7.4，pp.165–169</td><td class="guide"><a href="thermo_statistics_guide.html#s73">指南 7.3</a></td></tr><tr><td class="pp">p40</td><td class="sec">7.4 能量均分定理</td><td class="sum">单原子分子： 只有平动，能量；有三个平方项，由能量均分定理，温度为T时，单原</td><td class="book">§7.4，pp.165–169</td><td class="guide"><a href="thermo_statistics_guide.html#s73">指南 7.3</a></td></tr><tr><td class="pp">p41</td><td class="sec">7.4 能量均分定理</td><td class="sum">定容热容量为CV；由热力学公式Cp-CV=Nk ，得定压热容量为</td><td class="book">§7.4，pp.165–169</td><td class="guide"><a href="thermo_statistics_guide.html#s73">指南 7.3</a></td></tr><tr><td class="pp">p42</td><td class="sec">7.4 能量均分定理</td><td class="sum">问题：为什么原子内的电子对热容没有贡献？；理论值：1.667</td><td class="book">§7.4，pp.165–169</td><td class="guide"><a href="thermo_statistics_guide.html#s73">指南 7.3</a></td></tr><tr><td class="pp">p43</td><td class="sec">7.4 能量均分定理</td><td class="sum">双原子分子：；不考虑相对运动，温度为T时，双原子分子平均能量</td><td class="book">§7.4，pp.165–169</td><td class="guide"><a href="thermo_statistics_guide.html#s73">指南 7.3</a></td></tr><tr><td class="pp">p44</td><td class="sec">7.4 能量均分定理</td><td class="sum">双原子分子理想气体内能和热容量为；因此定压热容量与定容热容量之比γ为</td><td class="book">§7.4，pp.165–169</td><td class="guide"><a href="thermo_statistics_guide.html#s73">指南 7.3</a></td></tr><tr><td class="pp">p45</td><td class="sec">7.4 能量均分定理</td><td class="sum">•H2在低温下反常；；•不考虑两原子相对</td><td class="book">§7.4，pp.165–169</td><td class="guide"><a href="thermo_statistics_guide.html#s73">指南 7.3</a></td></tr><tr><td class="pp">p46</td><td class="sec">7.4 能量均分定理</td><td class="sum">固体中的原子：；在其平衡位置附近做微振动.</td><td class="book">§7.4，pp.165–169</td><td class="guide"><a href="thermo_statistics_guide.html#s73">指南 7.3</a></td></tr><tr><td class="pp">p47</td><td class="sec">7.4 能量均分定理</td><td class="sum">但是通常实验测定的是Cp，需要应用热力学公式，；将Cp换算成CV ，才能比对：</td><td class="book">§7.4，pp.165–169</td><td class="guide"><a href="thermo_statistics_guide.html#s73">指南 7.3</a></td></tr><tr><td class="pp">p48</td><td class="sec">7.4 能量均分定理</td><td class="sum">辐射平衡态的能谱： 辐射(radiation)，简单讲是各；种频率电磁波，就是光气体。</td><td class="book">§7.4，pp.165–169</td><td class="guide"><a href="thermo_statistics_guide.html#s73">指南 7.3</a></td></tr><tr><td class="pp">p49</td><td class="sec">7.4 能量均分定理</td><td class="sum">辐射场可以分为各种单色平面波的的叠加，采用周；期性边界条件，单色平面波的电场分量表达为</td><td class="book">§7.4，pp.165–169</td><td class="guide"><a href="thermo_statistics_guide.html#s73">指南 7.3</a></td></tr><tr><td class="pp">p50</td><td class="sec">7.4 能量均分定理</td><td class="sum">代入波动方程：；注意，一个单色平面波相当于一个自由度的振子(假</td><td class="book">§7.4，pp.165–169</td><td class="guide"><a href="thermo_statistics_guide.html#s73">指南 7.3</a></td></tr><tr><td class="pp">p51</td><td class="sec">7.4 能量均分定理</td><td class="sum">如图，二维的k空间，每个格点就是一个振动模式。；那么令δnx=1，δny =1，</td><td class="book">§7.4，pp.165–169</td><td class="guide"><a href="thermo_statistics_guide.html#s73">指南 7.3</a></td></tr><tr><td class="pp">p52</td><td class="sec">7.4 能量均分定理</td><td class="sum">，那么：；就表示在(kx, ky, kz)~(kx +dkx, ky +dky, kz+dkz)之间，体</td><td class="book">§7.4，pp.165–169</td><td class="guide"><a href="thermo_statistics_guide.html#s73">指南 7.3</a></td></tr><tr><td class="pp">p53</td><td class="sec">7.4 能量均分定理</td><td class="sum">表示在体积V内，在ω~ω+dω范围内，辐射场（振子）；自由度数，所以，在体积V内，在ω~ω+dω内的平衡</td><td class="book">§7.4，pp.165–169</td><td class="guide"><a href="thermo_statistics_guide.html#s73">指南 7.3</a></td></tr><tr><td class="pp">p54</td><td class="sec">7.4 能量均分定理</td><td class="sum">平衡辐射能谱：；由瑞利-金斯公式，在有限</td><td class="book">§7.4，pp.165–169</td><td class="guide"><a href="thermo_statistics_guide.html#s73">指南 7.3</a></td></tr><tr><td class="pp">p55</td><td class="sec">7.4 能量均分定理</td><td class="sum">1. 单原子分子：为什么原子内的电子对热容没有贡；2. 双原子分子：为什么不考虑两原子相对运动？</td><td class="book">§7.4，pp.165–169</td><td class="guide"><a href="thermo_statistics_guide.html#s73">指南 7.3</a></td></tr><tr><td class="pp">p56</td><td class="sec">7.5 理想气体的内能和热容量</td><td class="sum">讨论双原子分子理想气体的内能和热容的量子统计；暂不考虑原子内电子的运动，在一定近似下双原子</td><td class="book">§7.5，pp.170–175</td><td class="guide"><a href="thermo_statistics_guide.html#s73">指南 7.3–7.4</a></td></tr><tr><td class="pp">p57</td><td class="sec">7.5 理想气体的内能和热容量</td><td class="sum">以ωt ，ωv ，ωr分别表示平动、振动、转动的简并度，；配分函数Z1可表为</td><td class="book">§7.5，pp.170–175</td><td class="guide"><a href="thermo_statistics_guide.html#s73">指南 7.3–7.4</a></td></tr><tr><td class="pp">p58</td><td class="sec">7.5 理想气体的内能和热容量</td><td class="sum">：表明总配分函数Z1可以写成平动配；分函数Z1</td><td class="book">§7.5，pp.170–175</td><td class="guide"><a href="thermo_statistics_guide.html#s73">指南 7.3–7.4</a></td></tr><tr><td class="pp">p59</td><td class="sec">7.5 理想气体的内能和热容量</td><td class="sum">平动对热容量的贡献：；配分函数与单原子情况一样，为：</td><td class="book">§7.5，pp.170–175</td><td class="guide"><a href="thermo_statistics_guide.html#s73">指南 7.3–7.4</a></td></tr><tr><td class="pp">p60</td><td class="sec">7.5 理想气体的内能和热容量</td><td class="sum">振动对热容量的贡献：；经典振动能量：</td><td class="book">§7.5，pp.170–175</td><td class="guide"><a href="thermo_statistics_guide.html#s73">指南 7.3–7.4</a></td></tr><tr><td class="pp">p61</td><td class="sec">7.5 理想气体的内能和热容量</td><td class="sum">利用：1+x+x2+…+xn+…=1/(1-x)，(|x|&lt;1)；振动对内能的贡献：</td><td class="book">§7.5，pp.170–175</td><td class="guide"><a href="thermo_statistics_guide.html#s73">指南 7.3–7.4</a></td></tr><tr><td class="pp">p62</td><td class="sec">7.5 理想气体的内能和热容量</td><td class="sum">引入特征温度θv：kθv =ћω；则内能、比热为：</td><td class="book">§7.5，pp.170–175</td><td class="guide"><a href="thermo_statistics_guide.html#s73">指南 7.3–7.4</a></td></tr><tr><td class="pp">p63</td><td class="sec">7.5 理想气体的内能和热容量</td><td class="sum">常温下，振动自由度都基本；处在基态，激发不起来，当</td><td class="book">§7.5，pp.170–175</td><td class="guide"><a href="thermo_statistics_guide.html#s73">指南 7.3–7.4</a></td></tr><tr><td class="pp">p64</td><td class="sec">7.5 理想气体的内能和热容量</td><td class="sum">双原子分子转动；量子能级：</td><td class="book">§7.5，pp.170–175</td><td class="guide"><a href="thermo_statistics_guide.html#s73">指南 7.3–7.4</a></td></tr><tr><td class="pp">p65</td><td class="sec">7.5 理想气体的内能和热容量</td><td class="sum">定义转动特征温度θr：kθr =ћ2/2I；可以将Z1</td><td class="book">§7.5，pp.170–175</td><td class="guide"><a href="thermo_statistics_guide.html#s73">指南 7.3–7.4</a></td></tr><tr><td class="pp">p66</td><td class="sec">7.5 理想气体的内能和热容量</td><td class="sum">令x= l(l+1)θr/T ，dx= l(l+1)(θr/T)dl, dl=1；由此得：Ur=NkT, CV</td><td class="book">§7.5，pp.170–175</td><td class="guide"><a href="thermo_statistics_guide.html#s73">指南 7.3–7.4</a></td></tr><tr><td class="pp">p67</td><td class="sec">7.5 理想气体的内能和热容量</td><td class="sum">同核双原子的情况：；由于不可分辨性，需要考虑微观粒子的全同性对分</td><td class="book">§7.5，pp.170–175</td><td class="guide"><a href="thermo_statistics_guide.html#s73">指南 7.3–7.4</a></td></tr><tr><td class="pp">p68</td><td class="sec">7.5 理想气体的内能和热容量</td><td class="sum">氢的转动内能：；转动热容：</td><td class="book">§7.5，pp.170–175</td><td class="guide"><a href="thermo_statistics_guide.html#s73">指南 7.3–7.4</a></td></tr><tr><td class="pp">p69</td><td class="sec">7.5 理想气体的内能和热容量</td><td class="sum">简单地讨论电子对气体热容的贡献：；对于单原子分子，在原子基态的S=0或L=0的情形下，</td><td class="book">§7.5，pp.170–175</td><td class="guide"><a href="thermo_statistics_guide.html#s73">指南 7.3–7.4</a></td></tr><tr><td class="pp">p70</td><td class="sec">7.5 理想气体的内能和热容量</td><td class="sum">简单讲： 理想气体内能和热容的量子统计理论与经；典统计理论的结果的差异：</td><td class="book">§7.5，pp.170–175</td><td class="guide"><a href="thermo_statistics_guide.html#s73">指南 7.3–7.4</a></td></tr><tr><td class="pp">p71</td><td class="sec">7.5 理想气体的内能和热容量</td><td class="sum">如果Δε&gt;&gt;kT ，则量子效应显著；比如对于H原子：</td><td class="book">§7.5，pp.170–175</td><td class="guide"><a href="thermo_statistics_guide.html#s73">指南 7.3–7.4</a></td></tr><tr><td class="pp">p72</td><td class="sec">7.6 理想气体的熵</td><td class="sum">讨论单原子理想气体的熵；熵的统计表达式：</td><td class="book">§7.6，p.176</td><td class="guide"><a href="thermo_statistics_guide.html#s74">指南 7.4</a></td></tr><tr><td class="pp">p73</td><td class="sec">7.6 理想气体的熵</td><td class="sum">讨论单原子理想气体的熵；熵的统计表达式：</td><td class="book">§7.6，p.176</td><td class="guide"><a href="thermo_statistics_guide.html#s74">指南 7.4</a></td></tr><tr><td class="pp">p74</td><td class="sec">7.6 理想气体的熵</td><td class="sum">当量子力学问世，量子统计建立起来，才知道：；•全同粒子本质上是量子粒子，不是经典粒子；</td><td class="book">§7.6，p.176</td><td class="guide"><a href="thermo_statistics_guide.html#s74">指南 7.4</a></td></tr><tr><td class="pp">p75</td><td class="sec">7.6 理想气体的熵</td><td class="sum">总结一下：；原来(C0 =0):            现在(C0=-klnN!)</td><td class="book">§7.6，p.176</td><td class="guide"><a href="thermo_statistics_guide.html#s74">指南 7.4</a></td></tr><tr><td class="pp">p76</td><td class="sec">7.6 理想气体的熵</td><td class="sum">代入理想气体状态方程，pV=NkT，并利用Svap=L/T,；L是相变潜热，可以得到饱和蒸气压公式，叫萨库尔</td><td class="book">§7.6，p.176</td><td class="guide"><a href="thermo_statistics_guide.html#s74">指南 7.4</a></td></tr><tr><td class="pp">p77</td><td class="sec">7.7 固体热容量的爱因斯坦理论</td><td class="sum">经典理论：；量子理论（Einstein理论）： 3N个一维振子，假定每</td><td class="book">§7.7，pp.177–178</td><td class="guide"><a href="thermo_statistics_guide.html#s74">指南 7.4</a></td></tr><tr><td class="pp">p78</td><td class="sec">7.7 固体热容量的爱因斯坦理论</td><td class="sum">固体内能：；第一项是3N个振子的零点能，第二项是温度为T时，</td><td class="book">§7.7，pp.177–178</td><td class="guide"><a href="thermo_statistics_guide.html#s74">指南 7.4</a></td></tr><tr><td class="pp">p79</td><td class="sec">7.7 固体热容量的爱因斯坦理论</td><td class="sum">金刚石的实验结果，；θE =1320K。</td><td class="book">§7.7，pp.177–178</td><td class="guide"><a href="thermo_statistics_guide.html#s74">指南 7.4</a></td></tr><tr><td class="pp">p80</td><td class="sec">7.8 顺磁性固体</td><td class="sum">抗磁性：一些物质放在磁场中经过磁化后，它的宏观；磁矩方向同磁场方向相反，此类物质称为抗磁性的；</td><td class="book">§7.8，pp.179–180</td><td class="guide"><a href="thermo_statistics_guide.html#s74">指南 7.4</a></td></tr><tr><td class="pp">p81</td><td class="sec">7.8 顺磁性固体</td><td class="sum">假定磁性离子定域在晶格上（一维的例子），密度较；低，距离够远，从而离子之间的相互作用可以忽略，</td><td class="book">§7.8，pp.179–180</td><td class="guide"><a href="thermo_statistics_guide.html#s74">指南 7.4</a></td></tr><tr><td class="pp">p82</td><td class="sec">7.8 顺磁性固体</td><td class="sum">μ与B同向： ε1=-μB；；μ与B反向： ε2=+μB；</td><td class="book">§7.8，pp.179–180</td><td class="guide"><a href="thermo_statistics_guide.html#s74">指南 7.4</a></td></tr><tr><td class="pp">p83</td><td class="sec">7.8 顺磁性固体</td><td class="sum">配分函数Z1为：Z1=Σlωle-βε=eβμB+e-βμB；顺磁性固体的磁化强度M（单位体积内的磁矩）是，</td><td class="book">§7.8，pp.179–180</td><td class="guide"><a href="thermo_statistics_guide.html#s74">指南 7.4</a></td></tr><tr><td class="pp">p84</td><td class="sec">7.8 顺磁性固体</td><td class="sum">弱场或高温极限下；(μB&lt;&lt;kT)  tanhβμB≈βμB</td><td class="book">§7.8，pp.179–180</td><td class="guide"><a href="thermo_statistics_guide.html#s74">指南 7.4</a></td></tr><tr><td class="pp">p85</td><td class="sec">7.8 顺磁性固体</td><td class="sum">顺磁性固体单位体积的熵：；tanh</td><td class="book">§7.8，pp.179–180</td><td class="guide"><a href="thermo_statistics_guide.html#s74">指南 7.4</a></td></tr><tr><td class="pp">p86</td><td class="sec">7.8 顺磁性固体</td><td class="sum">玻尔兹曼统计：；1. 玻尔兹曼分布：al= ωle-α-βε</td><td class="book">§7.8，pp.179–180</td><td class="guide"><a href="thermo_statistics_guide.html#s74">指南 7.4</a></td></tr></tbody></table></div>
+
+  <div class="part-head" id="ch8">
+    <p class="eyebrow">Chapter 8 · No slide deck</p>
+    <h2>第八章：玻色统计和费米统计</h2>
+    <p>目前没有第八章 PPT 文件。下面按教材节次给落点；老师讲到巨配分函数时，先看指南 8.1–8.3。</p>
+  </div>
+  <div class="map-wrap">
+    <table class="map-table ch8-table">
+      <thead><tr><th>教材节</th><th>标题</th><th>教材页</th><th>核心内容</th><th>学习指南</th></tr></thead>
+      <tbody><tr><td class="pp">8.1</td><td class="sec">热力学量的统计表达式</td><td class="book">pp.186–188</td><td class="sum">巨配分函数、lnΞ、N/U/p/S</td><td class="guide"><a href="thermo_statistics_guide.html#s81">s81–s83</a></td></tr><tr><td class="pp">8.2</td><td class="sec">弱简并理想玻色气体和费米气体</td><td class="book">pp.189–190</td><td class="sum">nλ³、弱简并修正</td><td class="guide"><a href="thermo_statistics_guide.html#s84">s84</a></td></tr><tr><td class="pp">8.3</td><td class="sec">玻色–爱因斯坦凝聚</td><td class="book">pp.191–193</td><td class="sum">Tc、凝聚体比例、热容尖峰</td><td class="guide"><a href="thermo_statistics_guide.html#s85">s85</a></td></tr><tr><td class="pp">8.4</td><td class="sec">光子气体</td><td class="book">pp.194–196</td><td class="sum">Planck 谱、T⁴、p=U/3V</td><td class="guide"><a href="thermo_statistics_guide.html#s86">s86</a></td></tr><tr><td class="pp">8.5</td><td class="sec">金属中的自由电子气体</td><td class="book">pp.197–204</td><td class="sum">费米球、EF、简并压、电子热容</td><td class="guide"><a href="thermo_statistics_guide.html#s87">s87</a></td></tr></tbody>
+    </table>
+  </div>
+  <div class="map-note"><b>第八章的读法：</b>先把 <a href="thermo_statistics_guide.html#s81">8.1</a> 的 ln Ξ 和五条派生公式看明白，再按老师进度看 8.2 弱简并、8.3 BEC、8.4 光子、8.5 电子气。第八章没有 PPT 页可对，表中的“教材页”是主索引。</div>
+
+  <div class="part-head" id="howto">
+    <p class="eyebrow">Workflow</p>
+    <h2>推荐使用顺序</h2>
+    <p>不要从第一行读到最后一行；按课堂进度查表。</p>
+  </div>
+  <div class="callout gold">
+    <ol>
+      <li>课前：看老师要讲的 PPT 页段，在表里找到对应行。</li>
+      <li>课前 10 分钟：只读指南对应小节的“物理图像”和“检查点”。</li>
+      <li>课后：按教材页复习公式来源，再做指南里的 1–2 道例题。</li>
+      <li>周末：把本周 PPT 页段对应的指南小节串一遍，做自测。</li>
+    </ol>
+  </div>
+</main>
+
+<footer class="foot">
+  <span>热力学·统计物理 · 第六、七章 PPT 逐页对照 · 第八章按教材补充</span>
+  <span><a href="thermo_statistics_guide.html">学习指南</a> · <a href="outline_thermo.html">热力学提纲</a></span>
+</footer>
+</body>
+</html>

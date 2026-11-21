@@ -134,6 +134,8 @@
   <https://thunderauthur-source.github.io/physics-review-reader/app/renderer/thermo_ch7_solutions.html>
 - **统计物理 6–8 章学习指南**：从数状态、配分函数到巨配分函数，按“物理图像 → 推导 → 检查点”组织，适合补统计部分
   <https://thunderauthur-source.github.io/physics-review-reader/app/renderer/thermo_statistics_guide.html>
+- **统计物理 PPT—教材—指南对照**：第六、七章 PPT 逐页对照教材页码与指南小节；第八章按教材节次补充
+  <https://thunderauthur-source.github.io/physics-review-reader/app/renderer/thermo_ppt_map.html>
 - 生成脚本：`构建/生成氢原子电子云.py`、`构建/生成氢原子汇报PPT.py`、`构建/添加氢原子公式页.py`、`构建/添加表情包.py`
 
 三处副本（`程序/resources/app/renderer`、`docs/app/renderer`、`发布/网页版/app/renderer`）内容保持一致；作业板块入口在阅读器顶栏「作业」、量子力学提纲顶部/侧栏，以及热统提纲顶部/侧栏。
@@ -356,6 +358,7 @@ python -m http.server 8080 --bind 127.0.0.1
 │     │  ├─ thermo_ch6_solutions.html   第六章近独立粒子习题详解
 │     │  ├─ thermo_ch7_solutions.html   第七章玻尔兹曼统计习题选讲
 │     │  ├─ thermo_statistics_guide.html  统计 6–8 章学习指南
+│     │  ├─ thermo_ppt_map.html         PPT—教材—指南逐页对照
 │     │  ├─ hydrogen_clouds.html        氢原子电子云五轨道
 │     │  ├─ hydrogen_clouds_code.html   左图右码代码版
 │     │  └─ hydrogen/                   五张电子云 WebP

@@ -168,6 +168,7 @@ body = r'''
     <div class="hero-actions">
       <a class="btn btn-light" href="outline_thermo.html">← 返回热力学提纲</a>
       <button class="btn btn-ghost" id="printBtn" type="button">打印 / 存 PDF</button>
+      <a class="btn btn-ghost" href="thermo_ppt_map.html">PPT—教材—指南对照</a>
     </div>
     <div class="hero-meta">
       <span>第 6–8 章</span>
