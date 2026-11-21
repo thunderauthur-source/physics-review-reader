@@ -1,0 +1,1822 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="热力学统计物理第6–8章学习指南：微观状态数、玻尔兹曼/玻色/费米分布、配分函数、巨配分函数、光子气体与电子气体。">
+<title>统计物理 6–8 章 · 一步一步学</title>
+<link rel="icon" type="image/x-icon" href="favicon.ico">
+<link rel="stylesheet" href="katex/katex.min.css">
+<style>
+  :root {
+    --bg: #f5f8f7;
+    --paper: #ffffff;
+    --paper-soft: #f8fbfa;
+    --ink: #1d302e;
+    --ink-2: #405a56;
+    --muted: #738a85;
+    --line: #dbe8e4;
+    --line-strong: #c6d9d4;
+    --teal: #0e6b5e;
+    --teal-2: #1e8b7a;
+    --teal-soft: #e8f8f4;
+    --indigo: #57489a;
+    --indigo-soft: #f0edfb;
+    --gold: #926511;
+    --gold-soft: #fff7e4;
+    --pink: #a43c70;
+    --pink-soft: #fff0f7;
+    --shadow: 0 14px 40px rgba(24, 57, 50, .08);
+    --shadow-soft: 0 5px 18px rgba(24, 57, 50, .05);
+    --radius: 18px;
+    --maxw: 1060px;
+    --serif: Georgia, 'Noto Serif SC', 'Songti SC', 'SimSun', serif;
+    --sans: 'Microsoft YaHei UI', 'Microsoft YaHei', 'PingFang SC', 'Segoe UI', system-ui, sans-serif;
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 72px; }
+
+  body {
+    margin: 0;
+    color: var(--ink);
+    background-color: var(--bg);
+    background-image:
+      radial-gradient(circle at 8% 12%, rgba(65, 160, 145, .10) 0 1.2px, transparent 1.7px),
+      radial-gradient(circle at 84% 9%, rgba(110, 90, 170, .08) 0 1.2px, transparent 1.7px),
+      radial-gradient(900px 520px at 102% 0%, rgba(177, 226, 215, .22), transparent 62%),
+      radial-gradient(820px 500px at 0% 100%, rgba(197, 208, 245, .16), transparent 60%);
+    background-attachment: fixed;
+    font-family: var(--sans);
+    font-size: 16px;
+    line-height: 1.8;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  ::selection { background: rgba(65, 180, 155, .24); }
+  a { color: var(--teal); }
+
+  /* ---------- HERO ---------- */
+  .hero {
+    color: #fff;
+    padding: 29px 22px 33px;
+    background:
+      radial-gradient(800px 420px at 86% 20%, rgba(85, 220, 192, .20), transparent 64%),
+      radial-gradient(720px 420px at 8% 112%, rgba(105, 94, 200, .22), transparent 62%),
+      linear-gradient(135deg, #071a20 0%, #0d3b40 48%, #17364a 100%);
+  }
+
+  .hero-in { max-width: var(--maxw); margin: 0 auto; }
+
+  .crumb {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
+    color: rgba(255,255,255,.62); font-size: 12.5px;
+  }
+  .crumb a { color: rgba(255,255,255,.86); text-decoration: none; }
+  .crumb a:hover { color: #fff; text-decoration: underline; }
+
+  .kicker {
+    margin: 19px 0 7px;
+    color: #a6efdd; font-size: 11.5px; font-weight: 700;
+    letter-spacing: .18em; text-transform: uppercase;
+  }
+  .hero h1 {
+    margin: 0;
+    font-family: var(--serif);
+    font-size: clamp(2rem, 4.6vw, 3.15rem);
+    font-weight: 600; line-height: 1.2; letter-spacing: .025em;
+  }
+  .hero .sub {
+    max-width: 760px; margin: 11px 0 0;
+    color: rgba(255,255,255,.82); font-size: .96rem; line-height: 1.8;
+  }
+  .hero-actions { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 19px; }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center;
+    min-height: 36px; padding: 7px 14px;
+    border: 1px solid transparent; border-radius: 9px;
+    background: transparent; color: inherit;
+    font-family: inherit; font-size: 13px; line-height: 1.2;
+    text-decoration: none; cursor: pointer;
+    transition: background .18s ease, border-color .18s ease, transform .18s ease;
+  }
+  .btn:hover { transform: translateY(-1px); }
+  .btn-light { background: #fff; color: #12322e; border-color: #fff; font-weight: 600; }
+  .btn-light:hover { background: #effffa; }
+  .btn-ghost { background: rgba(255,255,255,.075); color: #fff; border-color: rgba(255,255,255,.34); }
+  .btn-ghost:hover { background: rgba(255,255,255,.16); }
+
+  .hero-meta { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 15px; }
+  .hero-meta span {
+    padding: 3px 9px; border: 1px solid rgba(255,255,255,.16);
+    border-radius: 999px; color: rgba(255,255,255,.70);
+    font-size: 11.5px;
+  }
+
+  /* ---------- NAV ---------- */
+  .quicknav {
+    position: sticky; top: 0; z-index: 30;
+    background: rgba(255,255,255,.90);
+    border-bottom: 1px solid var(--line);
+    backdrop-filter: blur(14px) saturate(1.2);
+    box-shadow: 0 4px 18px rgba(20, 55, 48, .04);
+  }
+  .quicknav-in {
+    display: flex; align-items: center; gap: 5px;
+    max-width: var(--maxw); margin: 0 auto; padding: 8px 20px;
+    overflow-x: auto; scrollbar-width: none;
+  }
+  .quicknav-in::-webkit-scrollbar { display: none; }
+  .qn-label {
+    flex: 0 0 auto; margin-right: 5px; color: var(--muted);
+    font-size: 11px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase;
+  }
+  .qlink {
+    display: inline-flex; align-items: center; gap: 6px; flex: 0 0 auto;
+    padding: 5px 10px; border: 1px solid transparent; border-radius: 999px;
+    color: var(--muted); font-size: 12.8px; text-decoration: none; white-space: nowrap;
+    transition: color .16s, background .16s, border-color .16s;
+  }
+  .qlink:hover { color: var(--ink); background: var(--paper-soft); border-color: var(--line); }
+  .qlink.active {
+    color: var(--teal); background: var(--teal-soft);
+    border-color: rgba(30,139,122,.25); font-weight: 600;
+  }
+
+  /* ---------- PAGE ---------- */
+  .page { max-width: var(--maxw); margin: 0 auto; padding: 24px 20px 56px; }
+
+  .panel {
+    background: var(--paper); border: 1px solid var(--line);
+    border-radius: var(--radius); box-shadow: var(--shadow-soft);
+  }
+
+  .intro { padding: 22px 25px 23px; }
+  .eyebrow {
+    margin: 0 0 3px; color: var(--teal);
+    font-size: 10.5px; font-weight: 800; letter-spacing: .17em; text-transform: uppercase;
+  }
+  .intro h2, .recap h2 {
+    margin: 0; color: var(--ink); font-family: var(--serif);
+    font-size: clamp(1.35rem, 2.7vw, 1.72rem); font-weight: 600;
+  }
+  .intro p { margin: 0; color: var(--ink-2); font-size: .94rem; }
+  .intro p + p { margin-top: 7px; }
+  .intro-grid {
+    display: grid; grid-template-columns: 1.04fr .96fr;
+    gap: 24px; margin-top: 14px;
+  }
+  .notation {
+    margin-top: 11px; padding: 11px 13px;
+    border: 1px solid var(--line); border-radius: 10px;
+    background: var(--paper-soft);
+    color: var(--ink-2); font-size: .9rem;
+  }
+  .notation b { color: var(--ink); }
+  .checklist { margin: 0; padding: 0; list-style: none; display: grid; gap: 7px; }
+  .checklist li {
+    display: flex; gap: 9px; color: var(--ink-2); font-size: .9rem; line-height: 1.7;
+  }
+  .checklist .dot {
+    flex: 0 0 6px; width: 6px; height: 6px; margin-top: .65em;
+    border-radius: 50%; background: var(--teal); box-shadow: 0 0 0 4px var(--teal-soft);
+  }
+
+  /* ---------- QUESTION CARD ---------- */
+  .qcard {
+    margin-top: 20px; background: var(--paper);
+    border: 1px solid var(--line); border-radius: var(--radius);
+    box-shadow: var(--shadow); overflow: hidden;
+    scroll-margin-top: 68px;
+  }
+  .qhead {
+    display: flex; align-items: center; gap: 14px;
+    padding: 17px 22px;
+    border-bottom: 1px solid var(--line);
+    background: linear-gradient(120deg, var(--teal-soft), transparent 68%);
+  }
+  .qnum {
+    flex: 0 0 auto; display: grid; place-items: center;
+    width: 48px; height: 48px; border-radius: 13px;
+    background: linear-gradient(135deg, var(--teal), var(--teal-2));
+    color: #fff; font-family: var(--serif); font-size: 1.2rem; font-weight: 700;
+    line-height: 1;
+  }
+  .qhead h2 {
+    margin: 0; color: var(--ink); font-family: var(--serif);
+    font-size: clamp(1.25rem, 2.5vw, 1.55rem); font-weight: 600; line-height: 1.4;
+  }
+  .qhead .tag {
+    margin-left: auto; flex: 0 0 auto;
+    padding: 3px 9px; border-radius: 999px;
+    background: var(--gold-soft); color: var(--gold);
+    font-size: 10.5px; font-weight: 700; white-space: nowrap;
+  }
+  .qbody { padding: 20px 24px 24px; }
+
+  .problem {
+    margin: 0 0 17px; padding: 13px 16px;
+    border-left: 4px solid var(--teal);
+    border-radius: 0 10px 10px 0;
+    background: var(--teal-soft);
+  }
+  .problem-label {
+    display: block; margin-bottom: 2px;
+    color: var(--teal); font-size: 10.5px; font-weight: 800;
+    letter-spacing: .14em;
+  }
+  .problem p { margin: 0; color: var(--ink); font-size: .94rem; }
+  .problem p + p { margin-top: 5px; }
+  .problem .katex-display { margin: .55em 0; }
+
+  .lead { margin: 0 0 13px; color: var(--ink-2); font-size: .94rem; }
+  .steps {
+    list-style: none; counter-reset: step;
+    margin: 12px 0 0; padding: 0;
+  }
+  .steps > li {
+    position: relative; counter-increment: step;
+    margin-left: 13px; padding: 0 0 17px 34px;
+    border-left: 1px solid var(--line);
+  }
+  .steps > li:last-child { padding-bottom: 0; border-left-color: transparent; }
+  .steps > li::before {
+    content: counter(step);
+    position: absolute; left: -13px; top: -1px;
+    display: grid; place-items: center;
+    width: 26px; height: 26px; border-radius: 50%;
+    background: var(--indigo); color: #fff;
+    font-size: 11px; font-weight: 700; line-height: 1;
+    box-shadow: 0 0 0 4px var(--paper);
+  }
+  .step-title {
+    margin: 0 0 3px; color: var(--ink);
+    font-size: .95rem; font-weight: 700; line-height: 1.55;
+  }
+  .step-body { color: var(--ink-2); font-size: .93rem; }
+  .step-body p { margin: 0; }
+  .step-body p + p { margin-top: 6px; }
+  .step-body .katex-display { margin: .55em 0; }
+
+  .mathbox {
+    margin: 9px 0; padding: 7px 11px;
+    border: 1px solid var(--line); border-radius: 8px;
+    background: var(--paper-soft); overflow-x: auto;
+  }
+  .mathbox .katex-display { margin: .08em 0; }
+
+  .result {
+    margin-top: 18px; padding: 13px 16px;
+    border: 1px solid rgba(146,101,17,.28);
+    border-radius: 11px;
+    background: linear-gradient(120deg, var(--gold-soft), transparent 85%);
+  }
+  .result-label {
+    display: block; margin-bottom: 2px;
+    color: var(--gold); font-size: 10px; font-weight: 800;
+    letter-spacing: .14em;
+  }
+  .result p { margin: 0; color: var(--ink); font-size: .93rem; }
+  .result .katex-display { margin: .4em 0; }
+
+  .callout {
+    margin: 14px 0 0; padding: 10px 13px;
+    border: 1px solid var(--line); border-radius: 9px;
+    background: var(--paper-soft); color: var(--ink-2);
+    font-size: .88rem; line-height: 1.72;
+  }
+  .callout b { color: var(--ink); }
+  .callout.gold { background: var(--gold-soft); border-color: #ecd9a8; }
+  .callout.indigo { background: var(--indigo-soft); border-color: #d9d1f2; }
+  .callout.pink { background: var(--pink-soft); border-color: #f0cadc; }
+
+  /* ---------- SUMMARY ---------- */
+  .recap { margin-top: 22px; padding: 22px 24px 23px; }
+  .recap p.sub { margin: 4px 0 12px; color: var(--muted); font-size: .88rem; }
+  .table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 11px; }
+  table { width: 100%; min-width: 720px; border-collapse: collapse; font-size: .9rem; }
+  th, td { padding: 10px 12px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+  th {
+    background: var(--paper-soft); color: var(--muted);
+    font-size: 10.5px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase;
+  }
+  tr:last-child td { border-bottom: 0; }
+  td:first-child { color: var(--teal); font-weight: 700; white-space: nowrap; }
+  td .katex-display { margin: .12em 0; }
+
+  .foot {
+    display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+    max-width: var(--maxw); margin: 0 auto; padding: 0 20px 44px;
+    color: var(--muted); font-size: 12px; line-height: 1.7;
+  }
+  .foot a { color: var(--muted); }
+  .foot a:hover { color: var(--ink); }
+
+  .katex-display { overflow-x: auto; overflow-y: hidden; padding: 1px 0; }
+  .katex { font-size: 1.02em; }
+
+  @media (max-width: 780px) {
+    .intro-grid { grid-template-columns: 1fr; gap: 18px; }
+    .qhead { padding: 14px 16px; }
+    .qnum { width: 42px; height: 42px; border-radius: 11px; font-size: 1.05rem; }
+    .qbody { padding: 16px 16px 19px; }
+    .qhead .tag { display: none; }
+    .intro { padding: 18px 16px 19px; }
+    .recap { padding: 17px 16px 18px; }
+  }
+
+  @media (max-width: 560px) {
+    body { font-size: 15px; }
+    .hero { padding: 22px 16px 26px; }
+    .quicknav-in { padding: 7px 13px; }
+    .qn-label { display: none; }
+    .page { padding: 17px 12px 40px; }
+    .problem { padding: 11px 12px; }
+    .steps > li { margin-left: 11px; padding-left: 29px; }
+    .steps > li::before { left: -11px; width: 22px; height: 22px; font-size: 10px; }
+    .foot { padding: 0 13px 32px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+  }
+
+  @media print {
+    :root { --bg: #fff; --paper: #fff; --paper-soft: #fff; --ink: #111; --ink-2: #222; --muted: #555; --line: #bbb; --shadow: none; --shadow-soft: none; }
+    body { background: #fff !important; font-size: 10.5pt; line-height: 1.6; }
+    .hero { color: #111; background: #fff; border-bottom: 2px solid #222; padding: 0 0 9px; }
+    .hero-actions, .hero-meta, .crumb, .quicknav, .foot { display: none !important; }
+    .hero h1 { font-size: 22pt; }
+    .hero .sub, .kicker { color: #444; }
+    .page { max-width: none; padding: 9px 0 0; }
+    .panel, .qcard { border: 1px solid #aaa; box-shadow: none; }
+    .qcard { margin-top: 12px; break-inside: auto; }
+    .qhead { background: #f2f2f2 !important; break-after: avoid; }
+    .qnum { background: #333 !important; }
+    .qbody { padding: 12px 14px 14px; }
+    .problem, .result, .callout, .mathbox, .table-wrap { break-inside: avoid; }
+    .steps > li { break-inside: avoid; }
+    .katex-display { overflow: visible; }
+    .table-wrap { overflow: visible; }
+    table { min-width: 0; font-size: 9pt; }
+    a { color: #111; text-decoration: none; }
+  }
+
+  /* ---------- study guide ---------- */
+  .roadmap { display:flex; flex-direction:column; gap:6px; margin:10px 0 8px; }
+  .roadmap div { display:flex; gap:9px; align-items:flex-start; padding:7px 10px; background:var(--teal-soft); border-left:3px solid var(--teal); border-radius:0 7px 7px 0; }
+  .roadmap b { min-width:62px; color:var(--teal); }
+  .roadmap span { color:var(--ink-2); font-size:.92em; }
+
+  .part-head { margin:30px 0 12px; padding:18px 22px; border-radius:16px; background:linear-gradient(135deg,#eef9f5,#fbfdfc); border:1px solid var(--line); }
+  .part-head .eyebrow { margin-bottom:3px; }
+  .part-head h2 { margin:0 0 4px; font-size:1.28rem; color:var(--teal); }
+  .part-head p:last-child { margin:0; color:var(--muted); font-size:.92rem; }
+
+  .guide-sec { background:var(--paper); border:1px solid var(--line); border-radius:15px; margin:12px 0; box-shadow:var(--shadow-soft); overflow:hidden; }
+  .guide-head { display:flex; align-items:center; gap:10px; padding:15px 20px; border-bottom:1px solid var(--line); background:linear-gradient(90deg,var(--teal-soft),transparent 72%); }
+  .gnum { flex:0 0 auto; min-width:46px; height:32px; border-radius:9px; background:var(--teal); color:#fff; font-weight:700; display:flex; align-items:center; justify-content:center; font-size:.84rem; letter-spacing:.03em; }
+  .guide-head h2 { margin:0; font-size:1.08rem; }
+  .gtag { margin-left:auto; flex:0 0 auto; font-size:.71rem; color:var(--teal); background:var(--teal-soft); border:1px solid #cdebe3; border-radius:999px; padding:3px 9px; }
+  .guide-body { padding:14px 20px 18px; }
+  .guide-body h3 { font-size:.98rem; margin:16px 0 6px; color:var(--teal); display:flex; align-items:center; gap:6px; }
+  .guide-body h3::before { content:'◆'; font-size:.62em; color:var(--teal); opacity:.55; }
+  .guide-body p { font-size:.94rem; }
+  .guide-body .lead { margin:0 0 8px; color:var(--ink-2); }
+
+  .why { margin:10px 0 12px; padding:9px 12px; background:#f8f4ff; border-left:3px solid var(--indigo); border-radius:0 7px 7px 0; font-size:.9rem; color:var(--ink-2); }
+  .why b { color:var(--indigo); }
+
+  .checkpoint { margin:16px 0 2px; padding:12px 14px; background:var(--gold-soft); border:1px solid #ecd9a8; border-radius:10px; font-size:.9rem; }
+  .checkpoint > b { color:var(--gold); display:block; margin-bottom:3px; }
+  .checkpoint ol { margin:4px 0 0 20px; }
+
+  .model-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin:10px 0 6px; }
+  .model-card { padding:12px; border:1px solid var(--line); border-radius:10px; background:var(--paper-soft); }
+  .model-card h4 { margin:0 0 4px; font-size:.9rem; color:var(--teal); }
+  .model-card p { margin:4px 0 0; font-size:.82rem; color:var(--muted); }
+  .model-card .katex-display { margin:.35em 0; }
+
+  .formula-map { display:flex; align-items:stretch; gap:8px; margin:12px 0; }
+  .formula-map > div:not(.arrow) { flex:1; padding:12px; border:1px solid var(--line); border-radius:10px; background:var(--paper-soft); }
+  .formula-map b { display:block; color:var(--teal); font-size:.95rem; margin-bottom:4px; }
+  .formula-map span { color:var(--ink-2); font-size:.84rem; }
+  .formula-map .arrow { flex:0 0 auto; display:flex; align-items:center; color:var(--teal); font-size:1.3rem; }
+
+  .figure { margin:14px 0 16px; padding:10px 10px 6px; background:#fbfdfc; border:1px solid var(--line); border-radius:12px; }
+  .figure svg { display:block; width:100%; height:auto; }
+  .figure figcaption { margin-top:6px; padding:0 4px; color:var(--muted); font-size:.8rem; line-height:1.65; }
+
+  .qa { border:1px solid var(--line); border-radius:9px; margin:7px 0; background:var(--paper-soft); padding:0 14px; }
+  .qa > summary { cursor:pointer; padding:10px 2px; font-weight:600; font-size:.92rem; }
+  .qa > summary::-webkit-details-marker { display:none; }
+  .qa > summary::before { content:'▸'; color:var(--teal); margin-right:7px; }
+  .qa[open] > summary::before { content:'▾'; }
+  .qa .qa-body { padding:2px 2px 12px; font-size:.9rem; color:var(--ink-2); border-top:1px dashed var(--line); }
+
+  @media (max-width:760px) {
+    .model-grid { grid-template-columns:1fr; }
+    .formula-map { flex-direction:column; }
+    .formula-map .arrow { justify-content:center; transform:rotate(90deg); }
+    .guide-head { flex-wrap:wrap; }
+    .gtag { margin-left:0; }
+  }
+</style>
+</head>
+
+<body>
+
+<header class="hero">
+  <div class="hero-in">
+    <div class="crumb">
+      <a href="index.html">物理 · 提纲阅读器</a>
+      <span>/</span>
+      <a href="outline_thermo.html">热力学·统计物理</a>
+      <span>/</span>
+      <span>统计部分学习指南</span>
+    </div>
+    <p class="kicker">Statistical Physics · From Counting to Grand Partition Function</p>
+    <h1>统计物理 6–8 章，一步一步学</h1>
+    <p class="sub">给“前面没太听懂、但现在要跟第八章”的版本：第 6 章学会数状态，第 7 章学会用配分函数，第 8 章学会巨配分函数和玻色/费米统计。每个概念先讲物理图像，再推公式，最后给检查点。</p>
+    <div class="hero-actions">
+      <a class="btn btn-light" href="outline_thermo.html">← 返回热力学提纲</a>
+      <button class="btn btn-ghost" id="printBtn" type="button">打印 / 存 PDF</button>
+    </div>
+    <div class="hero-meta">
+      <span>第 6–8 章</span>
+      <span>从态数到巨配分函数</span>
+      <span>可当作 10 天自学讲义</span>
+    </div>
+  </div>
+</header>
+
+<nav class="quicknav" aria-label="学习指南快速导航">
+  <div class="quicknav-in">
+    <span class="qn-label">路线</span>
+    <a class="qlink" href="#toolkit">工具箱</a>
+    <a class="qlink" href="#ch6">第6章 数状态</a>
+    <a class="qlink" href="#ch7">第7章 配分函数</a>
+    <a class="qlink" href="#ch8">第8章 巨配分函数</a>
+    <a class="qlink" href="#map">一条线</a>
+    <a class="qlink" href="#plan">10 天计划</a>
+    <a class="qlink" href="#selftest">自测</a>
+  </div>
+</nav>
+
+<main class="page">
+
+  <section class="intro panel" aria-labelledby="introTitle">
+    <p class="eyebrow">Before You Start</p>
+    <h2 id="introTitle">先看清整门课的地图</h2>
+    <div class="intro-grid">
+      <div>
+        <p>统计物理不是“另一门热力学”，而是用微观状态解释热力学量。三章的分工非常清楚：</p>
+        <div class="roadmap">
+          <div><b>第 6 章</b><span>数微观状态 → 得到分布</span></div>
+          <div><b>第 7 章</b><span>用分布/配分函数 → 算热力学量</span></div>
+          <div><b>第 8 章</b><span>粒子数可变 → 巨配分函数 → 玻色/费米气体</span></div>
+        </div>
+        <p>把这三章看成一条流水线：<b>状态数 → 分布 → 配分函数 → 热力学量 → 具体气体</b>。任何一个环节卡住，后面都会像“突然听不懂”。</p>
+      </div>
+      <div>
+        <div class="notation"><b>三个关键词：</b>微观状态数 \(\Omega\)、配分函数 \(Z\)、巨配分函数 \(\Xi\)。它们分别对应“数得清”“算得动”“粒子数可变”。</div>
+        <div class="notation"><b>三个极限：</b>经典极限 \(e^{-\alpha}\gg1\)；高温 \(kT\gg\Delta E\)；低温 \(kT\ll\Delta E\)。每道题最后几乎都要检查一个极限。</div>
+        <div class="notation"><b>一个习惯：</b>每写一个公式，旁边写清楚“固定了什么、对什么求导、适用什么统计”。</div>
+      </div>
+    </div>
+    <div class="callout gold" style="margin-top:12px;">
+      <b>怎么用这份讲义：</b>第一遍只看“物理图像”和“结果”，知道每节在干什么；第二遍跟着“推导”自己写一遍；第三遍做检查点和课后题。不要第一遍就逐行背公式。
+    </div>
+  </section>
+
+  
+<div class="part-head" id="toolkit">
+  <p class="eyebrow">Part 0 · Toolkit</p>
+  <h2>先补四个工具，不补完整数学</h2>
+  <p>斯特林、拉格朗日乘子、态密度、热力学关系。这四个够你读懂 6–8 章 80% 的公式。</p>
+</div>
+
+  
+<section class="guide-sec" id="s0">
+  <div class="guide-head">
+    <span class="gnum">0</span>
+    <h2>四个工具：斯特林、拉格朗日、态密度、热力学关系</h2>
+    <span class="gtag">工具箱</span>
+  </div>
+  <div class="guide-body">
+    
+<p class="lead">这一节不是“数学课”，只讲后面马上会用的四件事。看不懂推导时，通常不是统计概念难，而是这四个工具里的某一个断了。</p>
+
+<h3>工具 1：斯特林公式</h3>
+<p>统计物理里的阶乘都很大，直接算不可能。用</p>
+\[
+\ln N!\approx N\ln N-N\qquad(N\gg1).
+\]
+<p>更精确一点是 \(N\ln N-N+\frac12\ln(2\pi N)\)，但统计物理通常只取前两项。它的作用是：把“排列组合”变成“可以求导的普通函数”。</p>
+<div class="why"><b>什么时候用？</b>出现 \(\ln W\)、\(\ln\Omega\)、\(\ln N!\) 时。不要对 \(N!\) 直接求导，先取对数再用斯特林。</div>
+
+<h3>工具 2：拉格朗日乘子</h3>
+<p>我们要在约束</p>
+\[
+\sum_l a_l=N,\qquad \sum_l a_l\varepsilon_l=U
+\]
+<p>下，让 \(\ln\Omega\) 最大。做法是引入两个乘子 \(\alpha,\beta\)，把约束乘进去：</p>
+\[
+\delta\left(\ln\Omega-\alpha\sum_l a_l-\beta\sum_l a_l\varepsilon_l\right)=0.
+\]
+<p>对每个 \(a_l\) 求偏导，令其为零。乘子的数值最后由 \(N,U\) 的约束定出；物理上 \(\beta=1/kT\)、\(\alpha=-\mu/kT\)。</p>
+<div class="why"><b>为什么可以这样做？</b>约束极值问题：在约束曲面上找驻点，等价于对“目标函数 + 乘子 × 约束”求无约束驻点。乘子的具体值不重要，重要的是消去它之后得到分布。</div>
+
+<h3>工具 3：态密度与求和转积分</h3>
+<p>能级很密时，\(\sum_l\) 可以换成积分：</p>
+\[
+\sum_l \rightarrow \int D(\varepsilon)d\varepsilon.
+\]
+<p>三维自由粒子的态密度是本节最重要的结果：</p>
+\[
+D(\varepsilon)d\varepsilon
+=\frac{g\,2\pi V}{h^3}(2m)^{3/2}\varepsilon^{1/2}d\varepsilon.
+\]
+<p>其中 \(g\) 是自旋/内部简并度。电子 \(g=2\)；光子有两个偏振，\(g=2\)。</p>
+<div class="table-wrap">
+<table>
+<thead><tr><th>系统</th><th>\(D(\varepsilon)\)</th><th>用途</th></tr></thead>
+<tbody>
+<tr><td>三维非相对论</td><td>\(\displaystyle \frac{g2\pi V}{h^3}(2m)^{3/2}\varepsilon^{1/2}\)</td><td>理想气体、电子气</td></tr>
+<tr><td>三维极端相对论</td><td>\(\displaystyle \frac{g4\pi V}{h^3c^3}\varepsilon^2\)</td><td>光子、极端相对论粒子</td></tr>
+<tr><td>二维</td><td>\(\displaystyle \frac{g2\pi L^2}{h^2}m\)</td><td>二维气体</td></tr>
+<tr><td>一维</td><td>\(\displaystyle \frac{g2L}{h}\left(\frac{m}{2\varepsilon}\right)^{1/2}\)</td><td>一维势阱</td></tr>
+</tbody>
+</table>
+</div>
+
+<h3>工具 4：热力学关系</h3>
+<p>统计部分算完 \(U,S,F\) 后，要用热力学关系收尾：</p>
+\[
+dU=TdS-pdV+\mu dN,
+\]
+\[
+F=U-TS,\qquad G=F+pV,\qquad \Omega=-pV.
+\]
+<p>第 7 章固定 \(N\)，用 \(F\)；第 8 章粒子数可变，用巨势 \(\Omega=-kT\ln\Xi\)。这两个“势”不要混。</p>
+
+<div class="callout gold">
+<b>一份最小公式表：</b>
+\[
+\ln N!\approx N\ln N-N,\quad
+\sum_l\to\int D(\varepsilon)d\varepsilon,\quad
+D(\varepsilon)\propto\sqrt{\varepsilon}\ \text{或}\ \varepsilon^2,
+\]
+\[
+dU=TdS-pdV+\mu dN,\quad F=U-TS,\quad \Omega=-pV.
+\]
+</div>
+
+<div class="checkpoint"><b>检查点：工具箱</b><ol><li>看到 \(\ln N!\) 会不会立刻想到斯特林公式？</li><li>约束极值会不会写“目标函数 − αN − βU”的变分？</li><li>三维非相对论和极端相对论的 \(D(\varepsilon)\) 分别正比于什么？</li><li>第 7 章用 \(F\)，第 8 章用巨势，能不能说清区别？</li></ol></div>
+  </div>
+</section>
+
+
+  
+<div class="part-head" id="ch6">
+  <p class="eyebrow">Part 1 · Chapter 6</p>
+  <h2>第 6 章：怎么数微观状态</h2>
+  <p>从“宏观态”到“分布”，再到玻尔兹曼、玻色、费米三种分布。</p>
+</div>
+
+  
+<section class="guide-sec" id="s61">
+  <div class="guide-head">
+    <span class="gnum">6.1</span>
+    <h2>微观状态、宏观态与分布</h2>
+    <span class="gtag">第6章 · 起点</span>
+  </div>
+  <div class="guide-body">
+    
+<p class="lead">统计物理的第一个问题是：<b>在给定宏观条件下，系统可能有多少种微观状态？</b> 先把这个“数数”问题说清楚，后面的分布才有意义。</p>
+
+<h3>宏观态与微观态</h3>
+<p><b>宏观态</b>由少数几个宏观量描述：\(N,V,U,T,p,\ldots\)。<b>微观态</b>是系统的一个具体量子态：每个粒子在哪个能级、哪个量子态上。</p>
+<p>例如 \(N\) 个近独立粒子，能级记作 \(\varepsilon_l\)，简并度 \(\omega_l\)。一个<b>分布</b> \(\{a_l\}\) 是说：</p>
+\[
+a_1\text{ 个粒子在 }\varepsilon_1,\quad
+a_2\text{ 个粒子在 }\varepsilon_2,\quad\ldots
+\]
+<p>它必须满足</p>
+\[
+\sum_l a_l=N,\qquad \sum_l a_l\varepsilon_l=U.
+\]
+<p>给定一个分布，还可能有很多种“具体放法”；这个数目就是微观状态数 \(\Omega(\{a_l\})\)。统计物理的核心假设是：<b>孤立系平衡时，每个可及微观状态等概率</b>；因此最概然分布就是使 \(\Omega\) 最大的分布。</p>
+
+<h3>三种粒子的计数规则</h3>
+<div class="table-wrap">
+<table>
+<thead><tr><th>粒子</th><th>是否可分辨</th><th>每个量子态最多放几个</th><th>统计</th></tr></thead>
+<tbody>
+<tr><td>经典粒子（定域或稀薄气体）</td><td>可分辨/近似可分辨</td><td>不限</td><td>玻尔兹曼</td></tr>
+<tr><td>玻色子</td><td>不可分辨</td><td>不限</td><td>玻色–爱因斯坦</td></tr>
+<tr><td>费米子</td><td>不可分辨</td><td>最多 1 个</td><td>费米–狄拉克</td></tr>
+</tbody>
+</table>
+</div>
+<p>“可分辨”不是哲学问题，而是计数方式：经典粒子可以编号，交换两个粒子算不同微观态；全同量子粒子不能编号，交换后是同一个态。</p>
+
+<h3>为什么先找最概然分布？</h3>
+<p>\(\Omega\) 在平衡分布附近极其尖锐地取极大。对宏观系统，偏离最概然分布的概率小到可以忽略。因此：</p>
+\[
+\text{平衡态}\approx\text{最概然分布}.
+\]
+<p>这就是为什么我们可以只对 \(\ln\Omega\) 求极大，而不用处理所有分布。</p>
+
+<div class="checkpoint"><b>检查点：6.1</b><ol><li>宏观态和微观态的区别是什么？</li><li>分布 \(\{a_l\}\) 要满足哪两个约束？</li><li>经典粒子、玻色子、费米子的计数规则各有什么不同？</li><li>为什么平衡态可以用最概然分布代替？</li></ol></div>
+  </div>
+</section>
+
+  
+<section class="guide-sec" id="s62">
+  <div class="guide-head">
+    <span class="gnum">6.2</span>
+    <h2>盒中量子态与态密度</h2>
+    <span class="gtag">第6章 · 计数</span>
+  </div>
+  <div class="guide-body">
+    
+<p class="lead">这一节只做一件事：把“动量空间里有多少个量子态”算出来。它是后面所有积分的基础。</p>
+
+<h3>三维盒子</h3>
+<p>边长为 \(L\) 的立方盒子，体积 \(V=L^3\)。自由粒子波函数在边界为零，所以</p>
+\[
+k_x=\frac{n_x\pi}{L},\quad k_y=\frac{n_y\pi}{L},\quad k_z=\frac{n_z\pi}{L},
+\qquad n_x,n_y,n_z=1,2,3,\ldots
+\]
+<p>动量 \(p=\hbar k\)。在 \(p\) 到 \(p+dp\) 的球壳内，动量空间体积是 \(4\pi p^2dp\)。每个量子态在动量空间占 \(h^3/V\)，所以</p>
+\[
+dN=g\frac{V}{h^3}4\pi p^2dp.
+\]
+<p>非相对论 \(\varepsilon=p^2/2m\)，\(p=\sqrt{2m\varepsilon}\)，\(dp/d\varepsilon=\sqrt{m/(2\varepsilon)}\)。代入：</p>
+\[
+D(\varepsilon)d\varepsilon
+=g\frac{2\pi V}{h^3}(2m)^{3/2}\varepsilon^{1/2}d\varepsilon.
+\]
+<p>这就是最常用的三维态密度。</p>
+
+<figure class="figure"><svg viewBox="0 0 760 300" role="img" aria-label="Density of states"><rect x="0" y="0" width="760" height="300" fill="#fff"/><line x1="64" y1="250.0" x2="736" y2="250.0" stroke="#edf3f1" stroke-width="1"/><line x1="64" y1="194.0" x2="736" y2="194.0" stroke="#edf3f1" stroke-width="1"/><line x1="64" y1="138.0" x2="736" y2="138.0" stroke="#edf3f1" stroke-width="1"/><line x1="64" y1="82.0" x2="736" y2="82.0" stroke="#edf3f1" stroke-width="1"/><line x1="64" y1="26.0" x2="736" y2="26.0" stroke="#edf3f1" stroke-width="1"/><line x1="64.0" y1="26" x2="64.0" y2="250" stroke="#edf3f1" stroke-width="1"/><line x1="232.0" y1="26" x2="232.0" y2="250" stroke="#edf3f1" stroke-width="1"/><line x1="400.0" y1="26" x2="400.0" y2="250" stroke="#edf3f1" stroke-width="1"/><line x1="568.0" y1="26" x2="568.0" y2="250" stroke="#edf3f1" stroke-width="1"/><line x1="736.0" y1="26" x2="736.0" y2="250" stroke="#edf3f1" stroke-width="1"/><line x1="64" y1="250" x2="736" y2="250" stroke="#405a56" stroke-width="1.6"/><line x1="64" y1="26" x2="64" y2="250" stroke="#405a56" stroke-width="1.6"/><polyline points="64.00,250.00 67.73,244.04 71.47,241.57 75.20,239.67 78.93,238.07 82.67,236.67 86.40,235.39 90.13,234.22 93.87,233.13 97.60,232.11 101.33,231.14 105.07,230.22 108.80,229.34 112.53,228.50 116.27,227.69 120.00,226.91 123.73,226.15 127.47,225.41 131.20,224.70 134.93,224.01 138.67,223.33 142.40,222.67 146.13,222.03 149.87,221.40 153.60,220.79 157.33,220.19 161.07,219.60 164.80,219.02 168.53,218.45 172.27,217.89 176.00,217.34 179.73,216.80 183.47,216.27 187.20,215.75 190.93,215.23 194.67,214.72 198.40,214.22 202.13,213.73 205.87,213.24 209.60,212.76 213.33,212.29 217.07,211.82 220.80,211.36 224.53,210.90 228.27,210.45 232.00,210.00 235.73,209.56 239.47,209.12 243.20,208.69 246.93,208.26 250.67,207.84 254.40,207.42 258.13,207.00 261.87,206.59 265.60,206.18 269.33,205.78 273.07,205.38 276.80,204.98 280.53,204.59 284.27,204.20 288.00,203.81 291.73,203.43 295.47,203.05 299.20,202.67 302.93,202.30 306.67,201.93 310.40,201.56 314.13,201.19 317.87,200.83 321.60,200.47 325.33,200.11 329.07,199.76 332.80,199.40 336.53,199.05 340.27,198.71 344.00,198.36 347.73,198.02 351.47,197.68 355.20,197.34 358.93,197.00 362.67,196.67 366.40,196.33 370.13,196.00 373.87,195.68 377.60,195.35 381.33,195.03 385.07,194.70 388.80,194.38 392.53,194.06 396.27,193.75 400.00,193.43 403.73,193.12 407.47,192.81 411.20,192.50 414.93,192.19 418.67,191.88 422.40,191.58 426.13,191.27 429.87,190.97 433.60,190.67 437.33,190.37 441.07,190.07 444.80,189.78 448.53,189.48 452.27,189.19 456.00,188.90 459.73,188.61 463.47,188.32 467.20,188.03 470.93,187.75 474.67,187.46 478.40,187.18 482.13,186.90 485.87,186.61 489.60,186.33 493.33,186.06 497.07,185.78 500.80,185.50 504.53,185.23 508.27,184.95 512.00,184.68 515.73,184.41 519.47,184.14 523.20,183.87 526.93,183.60 530.67,183.33 534.40,183.07 538.13,182.80 541.87,182.54 545.60,182.28 549.33,182.01 553.07,181.75 556.80,181.49 560.53,181.23 564.27,180.98 568.00,180.72 571.73,180.46 575.47,180.21 579.20,179.95 582.93,179.70 586.67,179.45 590.40,179.20 594.13,178.94 597.87,178.69 601.60,178.45 605.33,178.20 609.07,177.95 612.80,177.70 616.53,177.46 620.27,177.21 624.00,176.97 627.73,176.73 631.47,176.49 635.20,176.24 638.93,176.00 642.67,175.76 646.40,175.52 650.13,175.29 653.87,175.05 657.60,174.81 661.33,174.58 665.07,174.34 668.80,174.11 672.53,173.87 676.27,173.64 680.00,173.41 683.73,173.17 687.47,172.94 691.20,172.71 694.93,172.48 698.67,172.25 702.40,172.03 706.13,171.80 709.87,171.57 713.60,171.34 717.33,171.12 721.07,170.89 724.80,170.67 728.53,170.45 732.27,170.22 736.00,170.00" fill="none" stroke="#0e6b5e" stroke-width="3" stroke-linecap="round"/><polyline points="64.00,250.00 67.73,249.99 71.47,249.97 75.20,249.94 78.93,249.89 82.67,249.84 86.40,249.76 90.13,249.68 93.87,249.58 97.60,249.47 101.33,249.34 105.07,249.20 108.80,249.05 112.53,248.89 116.27,248.71 120.00,248.52 123.73,248.31 127.47,248.10 131.20,247.87 134.93,247.62 138.67,247.37 142.40,247.10 146.13,246.81 149.87,246.52 153.60,246.21 157.33,245.88 161.07,245.55 164.80,245.20 168.53,244.84 172.27,244.46 176.00,244.07 179.73,243.67 183.47,243.26 187.20,242.83 190.93,242.39 194.67,241.93 198.40,241.47 202.13,240.99 205.87,240.49 209.60,239.99 213.33,239.47 217.07,238.93 220.80,238.39 224.53,237.83 228.27,237.25 232.00,236.67 235.73,236.07 239.47,235.46 243.20,234.83 246.93,234.19 250.67,233.54 254.40,232.87 258.13,232.20 261.87,231.50 265.60,230.80 269.33,230.08 273.07,229.35 276.80,228.61 280.53,227.85 284.27,227.08 288.00,226.30 291.73,225.50 295.47,224.69 299.20,223.87 302.93,223.03 306.67,222.18 310.40,221.32 314.13,220.44 317.87,219.55 321.60,218.65 325.33,217.74 329.07,216.81 332.80,215.87 336.53,214.91 340.27,213.94 344.00,212.96 347.73,211.97 351.47,210.96 355.20,209.94 358.93,208.91 362.67,207.86 366.40,206.80 370.13,205.73 373.87,204.64 377.60,203.54 381.33,202.43 385.07,201.30 388.80,200.16 392.53,199.01 396.27,197.85 400.00,196.67 403.73,195.47 407.47,194.27 411.20,193.05 414.93,191.82 418.67,190.58 422.40,189.32 426.13,188.05 429.87,186.76 433.60,185.47 437.33,184.16 441.07,182.83 444.80,181.50 448.53,180.15 452.27,178.78 456.00,177.41 459.73,176.02 463.47,174.62 467.20,173.20 470.93,171.77 474.67,170.33 478.40,168.87 482.13,167.41 485.87,165.92 489.60,164.43 493.33,162.92 497.07,161.40 500.80,159.87 504.53,158.32 508.27,156.76 512.00,155.19 515.73,153.60 519.47,152.00 523.20,150.39 526.93,148.76 530.67,147.12 534.40,145.47 538.13,143.80 541.87,142.12 545.60,140.43 549.33,138.72 553.07,137.01 556.80,135.27 560.53,133.53 564.27,131.77 568.00,130.00 571.73,128.22 575.47,126.42 579.20,124.61 582.93,122.78 586.67,120.95 590.40,119.10 594.13,117.23 597.87,115.36 601.60,113.47 605.33,111.56 609.07,109.65 612.80,107.72 616.53,105.78 620.27,103.82 624.00,101.85 627.73,99.87 631.47,97.87 635.20,95.87 638.93,93.85 642.67,91.81 646.40,89.76 650.13,87.70 653.87,85.63 657.60,83.54 661.33,81.44 665.07,79.33 668.80,77.20 672.53,75.06 676.27,72.91 680.00,70.74 683.73,68.56 687.47,66.37 691.20,64.16 694.93,61.94 698.67,59.71 702.40,57.47 706.13,55.21 709.87,52.94 713.60,50.65 717.33,48.35 721.07,46.04 724.80,43.72 728.53,41.38 732.27,39.03 736.00,36.67" fill="none" stroke="#a43c70" stroke-width="3" stroke-dasharray="6 5" stroke-linecap="round"/><text x="400.0" y="286" text-anchor="middle" font-size="14" fill="#405a56">ε</text><text x="16" y="138.0" transform="rotate(-90 16 138.0)" text-anchor="middle" font-size="14" fill="#405a56">D(ε)</text><text x="64.0" y="269" text-anchor="middle" font-size="11" fill="#738a85">0</text><text x="232.0" y="269" text-anchor="middle" font-size="11" fill="#738a85">1</text><text x="400.0" y="269" text-anchor="middle" font-size="11" fill="#738a85">2</text><text x="568.0" y="269" text-anchor="middle" font-size="11" fill="#738a85">3</text><text x="736.0" y="269" text-anchor="middle" font-size="11" fill="#738a85">4</text><text x="56" y="254.0" text-anchor="end" font-size="11" fill="#738a85">0</text><text x="56" y="198.0" text-anchor="end" font-size="11" fill="#738a85">0.7</text><text x="56" y="142.0" text-anchor="end" font-size="11" fill="#738a85">1.4</text><text x="56" y="86.0" text-anchor="end" font-size="11" fill="#738a85">2.1</text><text x="56" y="30.0" text-anchor="end" font-size="11" fill="#738a85">2.8</text><line x1="78" y1="38" x2="105" y2="38" stroke="#0e6b5e" stroke-width="3"/><text x="112" y="42" font-size="12" fill="#405a56">3D 非相对论 √ε</text><line x1="78" y1="58" x2="105" y2="58" stroke="#a43c70" stroke-width="3" stroke-dasharray="6 5"/><text x="112" y="62" font-size="12" fill="#405a56">3D 极端相对论 ε²</text></svg><figcaption>三维自由粒子的态密度：非相对论按 \(\sqrt{\varepsilon}\) 增长，极端相对论按 \(\varepsilon^2\) 增长。高能区相对论态密度增长更快。</figcaption></figure>
+
+<h3>一维、二维、极端相对论</h3>
+<div class="table-wrap">
+<table>
+<thead><tr><th>情形</th><th>态密度</th><th>关键</th></tr></thead>
+<tbody>
+<tr><td>三维非相对论</td><td>\(\displaystyle g\frac{2\pi V}{h^3}(2m)^{3/2}\varepsilon^{1/2}\)</td><td>球壳 \(4\pi p^2dp\)</td></tr>
+<tr><td>一维</td><td>\(\displaystyle g\frac{2L}{h}\left(\frac{m}{2\varepsilon}\right)^{1/2}\)</td><td>\(p=\pm\sqrt{2m\varepsilon}\) 两个方向</td></tr>
+<tr><td>二维</td><td>\(\displaystyle g\frac{2\pi L^2}{h^2}m\)</td><td>圆环 \(2\pi p\,dp\)，结果与 \(\varepsilon\) 无关</td></tr>
+<tr><td>极端相对论</td><td>\(\displaystyle g\frac{4\pi V}{h^3c^3}\varepsilon^2\)</td><td>\(\varepsilon=cp\)，\(dp=d\varepsilon/c\)</td></tr>
+</tbody>
+</table>
+</div>
+
+<div class="why"><b>\(g\) 是什么？</b>内部自由度（自旋、偏振）带来的简并。电子 \(g=2\)；光子两个偏振 \(g=2\)。做电子气题时漏掉 \(g=2\)，费米能会差 \(2^{2/3}\)。</div>
+
+<div class="checkpoint"><b>检查点：6.2</b><ol><li>为什么每个量子态在动量空间占 \(h^3/V\)？</li><li>三维非相对论态密度为什么是 \(\sqrt{\varepsilon}\)？</li><li>一维为什么会出现两个方向？</li><li>二维态密度为什么与能量无关？</li></ol></div>
+  </div>
+</section>
+
+  
+<section class="guide-sec" id="s63">
+  <div class="guide-head">
+    <span class="gnum">6.3</span>
+    <h2>玻尔兹曼分布：完整推导</h2>
+    <span class="gtag">第6章 · 核心</span>
+  </div>
+  <div class="guide-body">
+    
+<p class="lead">这是第 6 章最重要的推导。目标不是背 \(a_l=\omega_l e^{-\alpha-\beta\varepsilon_l}\)，而是知道它从“数排列 + 两个约束”来。</p>
+
+<h3>第一步：写微观状态数</h3>
+<p>经典可分辨粒子，第 \(l\) 个能级有 \(\omega_l\) 个量子态，放 \(a_l\) 个粒子。每个粒子有 \(\omega_l\) 种选择，再除以同能级粒子的排列 \(a_l!\)：</p>
+\[
+\Omega=N!\prod_l\frac{\omega_l^{a_l}}{a_l!}.
+\]
+<p>取对数并用斯特林：</p>
+\[
+\ln\Omega
+=N\ln N-\sum_l a_l\ln\frac{a_l}{\omega_l}.
+\]
+
+<h3>第二步：加约束，做变分</h3>
+<p>约束是</p>
+\[
+\sum_l a_l=N,\qquad \sum_l a_l\varepsilon_l=U.
+\]
+<p>引入 \(\alpha,\beta\)，令</p>
+\[
+\delta\left(\ln\Omega-\alpha\sum_l a_l-\beta\sum_l a_l\varepsilon_l\right)=0.
+\]
+<p>对 \(a_l\) 求偏导：</p>
+\[
+\frac{\partial\ln\Omega}{\partial a_l}
+=-\ln\frac{a_l}{\omega_l}.
+\]
+<p>所以</p>
+\[
+-\ln\frac{a_l}{\omega_l}-\alpha-\beta\varepsilon_l=0.
+\]
+
+<h3>第三步：解出分布</h3>
+\[
+\boxed{a_l=\omega_l e^{-\alpha-\beta\varepsilon_l}}.
+\]
+<p>这就是玻尔兹曼分布。乘子由约束定出：</p>
+\[
+N=e^{-\alpha}\sum_l\omega_l e^{-\beta\varepsilon_l}
+=e^{-\alpha}Z_1,
+\]
+<p>其中</p>
+\[
+\boxed{Z_1=\sum_l\omega_l e^{-\beta\varepsilon_l}}
+\]
+<p>叫单粒子配分函数。于是</p>
+\[
+e^{-\alpha}=\frac{N}{Z_1}.
+\]
+
+<h3>第四步：\(\alpha,\beta\) 的物理意义</h3>
+<p>与热力学比较可得</p>
+\[
+\beta=\frac{1}{kT},\qquad \alpha=-\frac{\mu}{kT}.
+\]
+<p>所以玻尔兹曼分布也可以写成</p>
+\[
+a_l=\omega_l e^{(\mu-\varepsilon_l)/(kT)}.
+\]
+<p>\(\mu\) 是化学势：粒子数增加一个所需的自由能代价。\(\mu\) 越大，高能级越容易被占据。</p>
+
+<h3>第五步：经典极限</h3>
+<p>当</p>
+\[
+e^{-\alpha}=\frac{N}{Z_1}\gg1
+\]
+<p>时，每个量子态上的平均粒子数远小于 1，玻色/费米分布都退化为玻尔兹曼分布。这个条件也叫“非简并条件”。</p>
+
+<div class="checkpoint"><b>检查点：6.3</b><ol><li>\(\Omega=N!\prod \omega_l^{a_l}/a_l!\) 里的 \(N!\) 和 \(a_l!\) 各代表什么？</li><li>为什么对 \(\ln\Omega\) 求极值，而不是对 \(\Omega\) 本身？</li><li>\(\alpha\) 和 \(\mu\) 的符号关系是什么？</li><li>经典极限 \(e^{-\alpha}\gg1\) 的物理意思是什么？</li></ol></div>
+  </div>
+</section>
+
+  
+<section class="guide-sec" id="s64">
+  <div class="guide-head">
+    <span class="gnum">6.4</span>
+    <h2>玻色与费米分布：只换计数</h2>
+    <span class="gtag">第6章 · 三种统计</span>
+  </div>
+  <div class="guide-body">
+    
+<p class="lead">玻色/费米分布的推导和玻尔兹曼完全一样，唯一区别是“微观状态数 \(\Omega\)”的计数公式。不要把三套推导分开背。</p>
+
+<h3>玻色子计数</h3>
+<p>\(a_l\) 个不可分辨粒子放进 \(\omega_l\) 个量子态，每个态不限个数。把 \(a_l\) 个球和 \(\omega_l-1\) 个隔板排列：</p>
+\[
+\Omega_{\rm BE}
+=\prod_l\frac{(a_l+\omega_l-1)!}{a_l!(\omega_l-1)!}.
+\]
+
+<h3>费米子计数</h3>
+<p>每个量子态最多一个粒子，从 \(\omega_l\) 个态中选 \(a_l\) 个：</p>
+\[
+\Omega_{\rm FD}
+=\prod_l\frac{\omega_l!}{a_l!(\omega_l-a_l)!}.
+\]
+
+<h3>同样的拉格朗日变分</h3>
+<p>把 \(\ln\Omega_{\rm BE/FD}\) 代入同样的约束变分，得到</p>
+\[
+\boxed{
+a_l^{\rm BE}=\frac{\omega_l}{e^{\alpha+\beta\varepsilon_l}-1}
+}
+\]
+\[
+\boxed{
+a_l^{\rm FD}=\frac{\omega_l}{e^{\alpha+\beta\varepsilon_l}+1}
+}
+\]
+<p>与玻尔兹曼分布相比，分母多了 \(\mp1\)。这一个符号就是量子统计关联的全部来源。</p>
+
+<div class="table-wrap">
+<table>
+<thead><tr><th>统计</th><th>分布</th><th>一个量子态最多几个</th><th>经典极限</th></tr></thead>
+<tbody>
+<tr><td>玻尔兹曼</td><td>\(\omega_l e^{-\alpha-\beta\varepsilon_l}\)</td><td>不限</td><td>本身</td></tr>
+<tr><td>玻色–爱因斯坦</td><td>\(\omega_l/(e^{\alpha+\beta\varepsilon_l}-1)\)</td><td>不限</td><td>\(e^{-\alpha}\gg1\) 时回到玻尔兹曼</td></tr>
+<tr><td>费米–狄拉克</td><td>\(\omega_l/(e^{\alpha+\beta\varepsilon_l}+1)\)</td><td>1</td><td>\(e^{-\alpha}\gg1\) 时回到玻尔兹曼</td></tr>
+</tbody>
+</table>
+</div>
+
+<h3>为什么费米分布不能超过 1？</h3>
+<p>费米分布的分母 \(e^{\alpha+\beta\varepsilon}+1\) 永远大于 1，所以每个量子态的平均粒子数小于 1。这正是泡利不相容原理的统计表现。</p>
+
+<div class="checkpoint"><b>检查点：6.4</b><ol><li>玻色和费米计数公式的区别在哪里？</li><li>为什么费米分布的分母是 \(+1\)，玻色是 \(-1\)？</li><li>经典极限下三种分布为什么一致？</li><li>费米分布如何体现泡利原理？</li></ol></div>
+  </div>
+</section>
+
+  
+<section class="guide-sec" id="s65">
+  <div class="guide-head">
+    <span class="gnum">6.5</span>
+    <h2>第 6 章解题模板</h2>
+    <span class="gtag">第6章 · 收口</span>
+  </div>
+  <div class="guide-body">
+    
+<p class="lead">第 6 章题目基本只有两类：<b>算态数</b>和<b>推分布</b>。套下面四步即可。</p>
+
+<h3>模板：态数题</h3>
+<ol class="steps">
+  <li><div class="step-title">写 \(dN=(gV/h^3)d^3p\)</div><div class="step-body">先判断维度，选 \(d^3p\)、\(d^2p\) 或 \(dp\)。</div></li>
+  <li><div class="step-title">换能量变量</div><div class="step-body">用 \(\varepsilon(p)\) 把 \(p\) 和 \(dp\) 换成 \(\varepsilon,d\varepsilon\)。</div></li>
+  <li><div class="step-title">检查简并度</div><div class="step-body">电子 \(g=2\)，光子 \(g=2\)，无自旋粒子 \(g=1\)。</div></li>
+  <li><div class="step-title">检查量纲/极限</div><div class="step-body">\(D(\varepsilon)d\varepsilon\) 是态数，必须无量纲；低能/高能行为是否合理。</div></li>
+</ol>
+
+<h3>模板：分布题</h3>
+<ol class="steps">
+  <li><div class="step-title">写 \(\Omega\)</div><div class="step-body">可分辨、玻色、费米，三选一。</div></li>
+  <li><div class="step-title">取对数 + 斯特林</div><div class="step-body">把阶乘变成 \(a\ln a\)。</div></li>
+  <li><div class="step-title">加约束变分</div><div class="step-body">\(\delta(\ln\Omega-\alpha N-\beta U)=0\)。</div></li>
+  <li><div class="step-title">解出 \(a_l\) 并定乘子</div><div class="step-body">用 \(N=e^{-\alpha}Z_1\) 或 \(e^{-\alpha}\ll1\) 讨论。</div></li>
+</ol>
+
+<h3>一个必须会的小例子</h3>
+<p>求三维非相对论自由粒子的态密度。按模板：</p>
+\[
+dN=g\frac{V}{h^3}4\pi p^2dp,\quad
+p=\sqrt{2m\varepsilon},\quad
+dp=\sqrt{\frac{m}{2\varepsilon}}d\varepsilon.
+\]
+\[
+D(\varepsilon)d\varepsilon
+=g\frac{2\pi V}{h^3}(2m)^{3/2}\varepsilon^{1/2}d\varepsilon.
+\]
+
+<div class="callout pink">
+<b>第 6 章最常见的四个错误：</b>
+<ul>
+<li>一维态数漏掉 \(p=\pm\) 两个方向；</li>
+<li>电子态密度漏掉 \(g=2\)；</li>
+<li>斯特林展开时把 \(-N\) 项丢了，导致熵差常数；</li>
+<li>把“最概然分布”当成“每个微观状态的概率”。</li>
+</ul>
+</div>
+
+<div class="checkpoint"><b>检查点：6.5</b><ol><li>拿到一道态数题，第一步写什么？</li><li>分布题里 \(\alpha,\beta\) 通过什么定出？</li><li>电子和光子的简并度各是多少？</li><li>为什么一维态数有两个方向？</li></ol></div>
+  </div>
+</section>
+
+
+  
+<div class="part-head" id="ch7">
+  <p class="eyebrow">Part 2 · Chapter 7</p>
+  <h2>第 7 章：配分函数与热力学量</h2>
+  <p>把第 6 章的分布变成 U、S、F、p；学会六张模型卡。</p>
+</div>
+
+  
+<section class="guide-sec" id="s71">
+  <div class="guide-head">
+    <span class="gnum">7.1</span>
+    <h2>从微正则到正则：配分函数从哪里来</h2>
+    <span class="gtag">第7章 · 桥</span>
+  </div>
+  <div class="guide-body">
+    
+<p class="lead">第 6 章找的是“最概然分布”；第 7 章换一个更方便的出发点：把系统放在恒温大热源里，求它处于某个微观态的概率。这样得到的配分函数，是后面所有计算的引擎。</p>
+
+<h3>恒温系统：为什么是指数分布？</h3>
+<p>系统 \(S\) 与大热源 \(R\) 接触，总能量 \(E_0\) 固定。系统处于微观态 \(s\)（能量 \(E_s\)）时，热源有 \(\Omega_R(E_0-E_s)\) 个状态。系统处于 \(s\) 的概率正比于热源的状态数：</p>
+\[
+P_s\propto\Omega_R(E_0-E_s).
+\]
+<p>热源很大，做展开：</p>
+\[
+\ln\Omega_R(E_0-E_s)
+\approx\ln\Omega_R(E_0)-\frac{\partial\ln\Omega_R}{\partial E}E_s.
+\]
+<p>而 \(\partial\ln\Omega_R/\partial E=1/(kT)\)，所以</p>
+\[
+P_s\propto e^{-\beta E_s},\qquad \beta=\frac{1}{kT}.
+\]
+<p>归一化后：</p>
+\[
+\boxed{P_s=\frac{e^{-\beta E_s}}{Z}},\qquad
+\boxed{Z=\sum_s e^{-\beta E_s}}.
+\]
+<p>\(Z\) 叫配分函数。它不是“概率”，而是所有玻尔兹曼因子的总和；概率是某一项除以 \(Z\)。</p>
+
+<div class="why"><b>为什么叫“配分”：</b>\(Z\) 把总概率“分配”到各个微观态；\(e^{-\beta E_s}/Z\) 就是分给状态 \(s\) 的份额。</div>
+
+<h3>三种系统，三种 Z</h3>
+<ul>
+<li><b>定域/可分辨粒子：</b>\(Z=Z_1^N\)，其中 \(Z_1\) 是单粒子配分函数。</li>
+<li><b>非定域气体：</b>\(Z=Z_1^N/N!\)，除以 \(N!\) 避免交换粒子被重复计数。</li>
+<li><b>有相互作用的系统：</b>不能简单写成 \(Z_1^N\)，必须对整个系统的能级求和。第 7 章主要处理近独立粒子，所以前两种够用。</li>
+</ul>
+
+<div class="checkpoint"><b>检查点：7.1</b><ol><li>为什么恒温系统的概率是 \(e^{-\beta E_s}/Z\)？</li><li>\(Z\) 和 \(P_s\) 的区别是什么？</li><li>定域粒子和非定域气体的 \(Z\) 差什么？</li><li>为什么非定域气体要除以 \(N!\)？</li></ol></div>
+  </div>
+</section>
+
+  
+<section class="guide-sec" id="s72">
+  <div class="guide-head">
+    <span class="gnum">7.2</span>
+    <h2>从 Z 到热力学量：五条公式</h2>
+    <span class="gtag">第7章 · 核心</span>
+  </div>
+  <div class="guide-body">
+    
+<p class="lead">配分函数之所以重要，是因为所有热力学量都能从 \(\ln Z\) 的偏导得到。这一节只记五条，但要会解释每一条固定了什么。</p>
+
+<h3>五条公式</h3>
+\[
+F=-kT\ln Z
+\]
+\[
+U=-\frac{\partial\ln Z}{\partial\beta}
+\]
+\[
+S=\frac{U-F}{T}
+\]
+\[
+p=-\left(\frac{\partial F}{\partial V}\right)_T
+=\frac{1}{\beta}\left(\frac{\partial\ln Z}{\partial V}\right)_T
+\]
+\[
+C_V=\left(\frac{\partial U}{\partial T}\right)_V
+\]
+
+<p>如果是近独立粒子，\(Z=Z_1^N\) 或 \(Z_1^N/N!\)，于是可以写成单粒子形式：</p>
+\[
+U=-N\frac{\partial\ln Z_1}{\partial\beta},
+\qquad
+p=\frac{N}{\beta}\frac{\partial\ln Z_1}{\partial V}.
+\]
+<p>这两个式子是第 7 章做题的“主力”。</p>
+
+<h3>为什么 \(F=-kT\ln Z\)？</h3>
+<p>由统计定义 \(S=k\ln\Omega\) 和 \(F=U-TS\)，可以推出 \(F=-kT\ln Z\)。更直观地看：\(Z\) 是“有效可及状态数”，\(\ln Z\) 是它的对数；自由能就是 \(-kT\) 乘这个对数。</p>
+
+<h3>一个常用检查</h3>
+<p>对理想气体，\(Z_1\propto V\)，所以</p>
+\[
+p=\frac{N}{\beta}\frac{\partial\ln Z_1}{\partial V}
+=\frac{N}{\beta}\frac{1}{V}
+=\frac{NkT}{V}.
+\]
+<p>这就是理想气体物态方程。看到 \(Z_1\propto V\)，应立刻能想到 \(pV=NkT\)。</p>
+
+<div class="checkpoint"><b>检查点：7.2</b><ol><li>\(F=-kT\ln Z\) 里 \(Z\) 是系统配分函数还是单粒子配分函数？</li><li>\(U=-\partial_\beta\ln Z\) 固定了什么变量？</li><li>为什么 \(Z_1\propto V\) 会给出 \(pV=NkT\)？</li><li>定域和非定域系统的 \(F\) 有什么差别？</li></ol></div>
+  </div>
+</section>
+
+  
+<section class="guide-sec" id="s73">
+  <div class="guide-head">
+    <span class="gnum">7.3</span>
+    <h2>理想气体、能量均分与外场</h2>
+    <span class="gtag">第7章 · 标准模型</span>
+  </div>
+  <div class="guide-body">
+    
+<p class="lead">这一节把第 7 章的公式用在三个最常见的场景：平动、能量均分、外场中的经典粒子。</p>
+
+<h3>理想气体：平动配分函数</h3>
+<p>单粒子平动配分函数</p>
+\[
+Z_1=\frac{V}{h^3}(2\pi mkT)^{3/2}.
+\]
+<p>由此</p>
+\[
+U=\frac32NkT,\qquad pV=NkT.
+\]
+<p>熵（Sackur–Tetrode）为</p>
+\[
+S=Nk\left[
+\ln\frac{V}{N}+\frac32\ln\frac{2\pi mkT}{h^2}+\frac52
+\right].
+\]
+<p>不要死记常数；记住它来自 \(Z_1^N/N!\) 和斯特林。</p>
+
+<h3>能量均分定理</h3>
+<p>经典哈密顿量中每一个平方项（动能或势能）对平均能量的贡献都是 \(\frac12kT\)。</p>
+<ul>
+<li>三维平动：3 个平方项 → \(\frac32kT\)。</li>
+<li>一维谐振子：动能 + 势能 2 个平方项 → \(kT\)。</li>
+<li>双原子分子：平动 3 + 转动 2（高温）→ \(\frac52kT\)，再加振动（若激发）。</li>
+</ul>
+<p>均分定理只适用于“经典、二次型、温度足够高”的自由度。低温量子自由度会被冻结。</p>
+
+<h3>外场中的经典粒子</h3>
+<p>能量 \(\varepsilon=p^2/2m+u(\mathbf r)\)，配分函数分成动量部分和空间部分：</p>
+\[
+Z_1=\frac{(2\pi mkT)^{3/2}}{h^3}\int e^{-\beta u(\mathbf r)}d^3r.
+\]
+<p>重力场 \(u=mgz\)、谐振子势 \(u=\frac12m\omega^2x^2\)、线性项 \(ax^2+bx\) 都套这个式子。</p>
+
+<div class="checkpoint"><b>检查点：7.3</b><ol><li>理想气体 \(Z_1\) 为什么正比于 \(V\)？</li><li>三维平动的内能为什么是 \(\frac32NkT\)？</li><li>均分定理对哪些自由度不适用？</li><li>外场中的配分函数如何分离动量与空间？</li></ol></div>
+  </div>
+</section>
+
+  
+<section class="guide-sec" id="s74">
+  <div class="guide-head">
+    <span class="gnum">7.4</span>
+    <h2>六张模型卡：第 7 章的应用</h2>
+    <span class="gtag">第7章 · 模型</span>
+  </div>
+  <div class="guide-body">
+    
+<p class="lead">第 7 章题目看起来多，其实只有六张模型卡。每张卡只记四行：能量、\(Z_1\)、热力学量、极限。</p>
+
+<div class="model-grid">
+  <div class="model-card">
+    <h4>① 理想气体</h4>
+    \[
+      Z_1=\frac{V}{h^3}(2\pi mkT)^{3/2}
+    \]
+    <p>\(U=\frac32NkT\)，\(pV=NkT\)。用于压力、内能、熵。</p>
+  </div>
+  <div class="model-card">
+    <h4>② 二能级系统</h4>
+    \[
+      Z_1=e^{-\beta\varepsilon_1}+e^{-\beta\varepsilon_2}
+    \]
+    <p>\(U=N[\varepsilon_1+\Delta/(e^{\beta\Delta}+1)]\)。高温熵 \(Nk\ln2\)。</p>
+  </div>
+  <div class="model-card">
+    <h4>③ 顺磁体</h4>
+    \[
+      Z_1=\sum_{m=-J}^{J}e^{\beta\mu Bm}
+    \]
+    <p>小场 \(M\propto B/T\)；强场饱和。\(J=1\) 时 \(Z=1+2\cosh x\)。</p>
+  </div>
+  <div class="model-card">
+    <h4>④ 刚性转子</h4>
+    \[
+      Z_{\rm rot}=\frac{2IkT}{\hbar^2}
+    \]
+    <p>高温转动熵 \(S=Nk[\ln(T/\theta_{\rm rot})+1]\)。</p>
+  </div>
+  <div class="model-card">
+    <h4>⑤ 谐振子/固体</h4>
+    \[
+      Z_1=\frac{1}{1-e^{-\beta\hbar\omega}}
+    \]
+    <p>平均能量 \(\hbar\omega/(e^{\beta\hbar\omega}-1)\)；低温冻结。</p>
+  </div>
+  <div class="model-card">
+    <h4>⑥ 外场中的经典粒子</h4>
+    \[
+      Z_1\propto\int e^{-\beta u(\mathbf r)}d^3r
+    \]
+    <p>重力、线性项、势阱都归到这里。</p>
+  </div>
+</div>
+
+<h3>二能级系统再看一遍</h3>
+\[
+U=N\left[\varepsilon_1+\frac{\Delta}{e^{\beta\Delta}+1}\right],
+\qquad
+S=Nk\left[\ln(1+e^{-\beta\Delta})+\frac{\beta\Delta}{e^{\beta\Delta}+1}\right].
+\]
+<p>高温：\(U\to N(\varepsilon_1+\varepsilon_2)/2\)，\(S\to Nk\ln2\)。低温：\(U\to N\varepsilon_1\)，\(S\to0\)。</p>
+
+<h3>顺磁体再看一遍</h3>
+<p>\(J=1\)，\(x=\mu B/kT\)：</p>
+\[
+M=n\mu\frac{2\sinh x}{1+2\cosh x}.
+\]
+<p>\(x\ll1\)：\(M\approx2n\mu^2B/(3kT)\)；\(x\gg1\)：\(M\to n\mu\)。</p>
+
+<div class="checkpoint"><b>检查点：7.4</b><ol><li>六张模型卡中，哪一张对应光子/声子？</li><li>二能级系统的高温熵为什么是 \(Nk\ln2\)？</li><li>顺磁体的弱场磁化率为什么正比于 \(1/T\)？</li><li>刚性转子的高温配分函数为什么正比于 \(T\)？</li></ol></div>
+  </div>
+</section>
+
+  
+<section class="guide-sec" id="s75">
+  <div class="guide-head">
+    <span class="gnum">7.5</span>
+    <h2>第 7 章解题模板</h2>
+    <span class="gtag">第7章 · 收口</span>
+  </div>
+  <div class="guide-body">
+    
+<p class="lead">第 7 章的题，先认模型，再写 \(Z_1\)，最后求导。不要一上来就套公式。</p>
+
+<h3>五步模板</h3>
+<ol class="steps">
+  <li><div class="step-title">认模型</div><div class="step-body">自由粒子、二能级、顺磁、转子、谐振子、外场？</div></li>
+  <li><div class="step-title">写 \(Z_1\)</div><div class="step-body">求和或积分；注意简并度和 \(N!\)。</div></li>
+  <li><div class="step-title">求 \(\ln Z_1\)</div><div class="step-body">把乘积分成加法，方便求导。</div></li>
+  <li><div class="step-title">求热力学量</div><div class="step-body">\(U=-\partial_\beta\ln Z\)，\(p=(N/\beta)\partial_V\ln Z\)，\(S=(U-F)/T\)。</div></li>
+  <li><div class="step-title">检查极限</div><div class="step-body">高温/低温、\(B\to0\)、\(T\to0\)；量纲和符号。</div></li>
+</ol>
+
+<h3>一个完整小例子</h3>
+<p>二能级系统，求 \(U\) 和 \(S\)：</p>
+\[
+Z_1=e^{-\beta\varepsilon_1}(1+e^{-\beta\Delta}).
+\]
+\[
+U=-N\partial_\beta\ln Z_1
+=N\left[\varepsilon_1+\frac{\Delta}{e^{\beta\Delta}+1}\right].
+\]
+\[
+F=-NkT\ln Z_1
+=N\varepsilon_1-NkT\ln(1+e^{-\beta\Delta}),
+\]
+\[
+S=\frac{U-F}{T}
+=Nk\left[\ln(1+e^{-\beta\Delta})+\frac{\beta\Delta}{e^{\beta\Delta}+1}\right].
+\]
+<p>最后检查：\(T\to\infty\) 时 \(S\to Nk\ln2\)，\(T\to0\) 时 \(S\to0\)。</p>
+
+<div class="callout pink">
+<b>第 7 章最常见的五个错误：</b>
+<ul>
+<li>定域系统用了 \(1/N!\)，或气体忘了 \(1/N!\)；</li>
+<li>把 \(Z_1\) 和 \(Z\) 混用；</li>
+<li>对 \(\beta\) 求导时把 \(\beta\) 当常数；</li>
+<li>顺磁体只写两个态，忘了 \(m=0\)；</li>
+<li>取极限时没有检查 \(T\to0\) 熵是否为零。</li>
+</ul>
+</div>
+
+<div class="checkpoint"><b>检查点：7.5</b><ol><li>第 7 章五步模板的第一步是什么？</li><li>定域和非定域系统的 \(Z\) 有什么区别？</li><li>二能级系统低温熵为什么趋于零？</li><li>顺磁体 \(J=1\) 有几个态？</li></ol></div>
+  </div>
+</section>
+
+
+  
+<div class="part-head" id="ch8">
+  <p class="eyebrow">Part 3 · Chapter 8</p>
+  <h2>第 8 章：巨配分函数与量子气体</h2>
+  <p>粒子数可变；用 \(\Xi\) 统一处理玻色/费米气体、光子气体和电子气体。</p>
+</div>
+
+  
+<section class="guide-sec" id="s81">
+  <div class="guide-head">
+    <span class="gnum">8.1</span>
+    <h2>为什么需要巨配分函数</h2>
+    <span class="gtag">第8章 · 起点</span>
+  </div>
+  <div class="guide-body">
+    
+<p class="lead">第 7 章固定粒子数 \(N\)；第 8 章要处理玻色/费米气体，粒子数会涨落，而且光子数根本不守恒。最方便的工具是<b>巨正则系综</b>：把系统放在“热源 + 粒子源”里，让 \(N\) 和 \(E\) 都能交换。</p>
+
+<h3>从正则到巨正则</h3>
+<p>正则配分函数 \(Z_N\) 固定 \(N\)。巨配分函数把所有 \(N\) 的贡献按权重 \(e^{-\alpha N}\) 加起来：</p>
+\[
+\boxed{
+\Xi(\alpha,\beta,V)=\sum_{N=0}^{\infty}e^{-\alpha N}Z_N
+}
+\]
+<p>其中</p>
+\[
+\alpha=-\frac{\mu}{kT},\qquad \beta=\frac{1}{kT}.
+\]
+<p>\(\mu\) 是化学势。\(e^{-\alpha}=e^{\mu/kT}\) 叫逸度，控制“加一个粒子”的权重。</p>
+
+<h3>一个非常有用的桥</h3>
+<p>对经典近独立气体，\(Z_N=Z_1^N/N!\)，所以</p>
+\[
+\Xi=\sum_{N=0}^{\infty}\frac{(e^{-\alpha}Z_1)^N}{N!}
+=e^{e^{-\alpha}Z_1}.
+\]
+<p>于是</p>
+\[
+\ln\Xi=e^{-\alpha}Z_1.
+\]
+<p>这个式子把第 7 章和第 8 章接起来了：<b>第 7 章的 \(Z_1\) 就是第 8 章巨配分函数的“燃料”</b>。量子情形不能直接这样写，要按能级分别求积（下一节）。</p>
+
+<h3>巨势</h3>
+<p>巨配分函数对应的热力学势是巨势：</p>
+\[
+J=-kT\ln\Xi=-pV.
+\]
+<p>所以只要求出 \(\ln\Xi\)，压力、内能、粒子数、熵都能得到。</p>
+
+<div class="why"><b>为什么光子可以用巨正则？</b>光子数不守恒，\(\mu=0\)，所以 \(\alpha=0\)。这不是“近似”，而是光子可以被器壁吸收/发射，\(N\) 没有固定值。</div>
+
+<div class="checkpoint"><b>检查点：8.1</b><ol><li>巨配分函数和正则配分函数最重要的区别是什么？</li><li>\(\alpha\) 和 \(\mu\) 的符号关系是什么？</li><li>经典理想气体的 \(\ln\Xi\) 为什么等于 \(e^{-\alpha}Z_1\)？</li><li>光子的 \(\alpha\) 为什么等于 0？</li></ol></div>
+  </div>
+</section>
+
+  
+<section class="guide-sec" id="s82">
+  <div class="guide-head">
+    <span class="gnum">8.2</span>
+    <h2>玻色/费米巨配分函数：按能级求积</h2>
+    <span class="gtag">第8章 · 核心推导</span>
+  </div>
+  <div class="guide-body">
+    
+<p class="lead">独立粒子的巨配分函数可以对每个能级分别求和。玻色子和费米子的区别，只在“一个能级能放几个粒子”。</p>
+
+<h3>单能级：先算最简单的情况</h3>
+<p>一个能级 \(\varepsilon\)，简并度 \(\omega=1\)。巨配分函数是</p>
+\[
+\Xi_\varepsilon=\sum_{n}e^{-n(\alpha+\beta\varepsilon)}.
+\]
+<p><b>玻色子：</b>\(n=0,1,2,\ldots\)，等比级数：</p>
+\[
+\Xi_\varepsilon^{\rm BE}=\frac{1}{1-e^{-\alpha-\beta\varepsilon}}.
+\]
+<p><b>费米子：</b>\(n=0,1\)，只有两项：</p>
+\[
+\Xi_\varepsilon^{\rm FD}=1+e^{-\alpha-\beta\varepsilon}.
+\]
+<p>如果有 \(\omega_\varepsilon\) 个简并态，每个态独立，所以取 \(\omega_\varepsilon\) 次方：</p>
+\[
+\Xi_\varepsilon^{\rm BE}=(1-e^{-\alpha-\beta\varepsilon})^{-\omega_\varepsilon},
+\qquad
+\Xi_\varepsilon^{\rm FD}=(1+e^{-\alpha-\beta\varepsilon})^{\omega_\varepsilon}.
+\]
+
+<h3>整个系统：乘起来</h3>
+\[
+\boxed{
+\ln\Xi_{\rm BE}
+=-\sum_l\omega_l\ln\left(1-e^{-\alpha-\beta\varepsilon_l}\right)
+}
+\]
+\[
+\boxed{
+\ln\Xi_{\rm FD}
+=+\sum_l\omega_l\ln\left(1+e^{-\alpha-\beta\varepsilon_l}\right)
+}
+\]
+<p>这两行是第 8 章的总公式。玻色的负号来自 \(-\ln(1-x)\)，费米的正号来自 \(\ln(1+x)\)。</p>
+
+<h3>占据数</h3>
+<p>对 \(\ln\Xi\) 关于 \(\alpha\) 求导：</p>
+\[
+\bar n_l=-\frac{1}{\omega_l}\frac{\partial\ln\Xi}{\partial\alpha}
+\]
+<p>得到</p>
+\[
+\boxed{
+\bar n_l^{\rm BE}=\frac{1}{e^{\alpha+\beta\varepsilon_l}-1}
+}
+\]
+\[
+\boxed{
+\bar n_l^{\rm FD}=\frac{1}{e^{\alpha+\beta\varepsilon_l}+1}
+}
+\]
+<p>这与第 6 章的最概然分布完全一致；区别只是现在 \(\alpha\) 由粒子源/化学势给定，而不是由固定 \(N\) 解出。</p>
+
+<div class="callout gold">
+<b>只记两行：</b>
+\[
+\ln\Xi_{\rm BE}=-\sum\omega\ln(1-e^{-\alpha-\beta\varepsilon}),\qquad
+\bar n_{\rm BE}=\frac{1}{e^{\alpha+\beta\varepsilon}-1}.
+\]
+\[
+\ln\Xi_{\rm FD}=+\sum\omega\ln(1+e^{-\alpha-\beta\varepsilon}),\qquad
+\bar n_{\rm FD}=\frac{1}{e^{\alpha+\beta\varepsilon}+1}.
+\]
+</div>
+
+<div class="checkpoint"><b>检查点：8.2</b><ol><li>玻色单能级为什么是等比级数？</li><li>费米单能级为什么只有两项？</li><li>\(\ln\Xi\) 的求和前面为什么有 \(\omega_l\)？</li><li>占据数是对哪个变量求导得到的？</li></ol></div>
+  </div>
+</section>
+
+  
+<section class="guide-sec" id="s83">
+  <div class="guide-head">
+    <span class="gnum">8.3</span>
+    <h2>从 lnΞ 到热力学量</h2>
+    <span class="gtag">第8章 · 公式链</span>
+  </div>
+  <div class="guide-body">
+    
+<p class="lead">有了 \(\ln\Xi(\alpha,\beta,V)\)，热力学量全部由偏导给出。和第 7 章一样，关键是“固定什么”。</p>
+
+<h3>五条公式</h3>
+\[
+\boxed{\bar N=-\frac{\partial\ln\Xi}{\partial\alpha}}
+\]
+\[
+\boxed{U=-\frac{\partial\ln\Xi}{\partial\beta}}
+\]
+\[
+\boxed{p=\frac{1}{\beta}\frac{\partial\ln\Xi}{\partial V}}
+\]
+\[
+\boxed{J=-kT\ln\Xi=-pV}
+\]
+\[
+\boxed{S=k\left(\ln\Xi+\alpha\bar N+\beta U\right)}
+\]
+<p>如果还有外参量 \(y\)，广义力是</p>
+\[
+Y=-\frac{1}{\beta}\frac{\partial\ln\Xi}{\partial y}.
+\]
+
+<h3>和第 7 章对照</h3>
+<div class="table-wrap">
+<table>
+<thead><tr><th></th><th>正则（第7章）</th><th>巨正则（第8章）</th></tr></thead>
+<tbody>
+<tr><td>固定</td><td>\(N,T,V\)</td><td>\(\mu,T,V\)（或 \(\alpha,T,V\)）</td></tr>
+<tr><td>配分函数</td><td>\(Z\)</td><td>\(\Xi\)</td></tr>
+<tr><td>势</td><td>\(F=-kT\ln Z\)</td><td>\(J=-kT\ln\Xi=-pV\)</td></tr>
+<tr><td>粒子数</td><td>固定</td><td>\(\bar N=-\partial_\alpha\ln\Xi\)</td></tr>
+<tr><td>内能</td><td>\(U=-\partial_\beta\ln Z\)</td><td>\(U=-\partial_\beta\ln\Xi\)</td></tr>
+</tbody>
+</table>
+</div>
+
+<h3>标准流程</h3>
+<ol class="steps">
+  <li><div class="step-title">写 \(\ln\Xi\)</div><div class="step-body">求和或积分；玻色/费米符号不要错。</div></li>
+  <li><div class="step-title">求 \(\bar N\)</div><div class="step-body">用 \(-\partial_\alpha\ln\Xi\)；需要时反解 \(\alpha\) 或 \(\mu\)。</div></li>
+  <li><div class="step-title">求 \(U,p\)</div><div class="step-body">分别对 \(\beta,V\) 求导。</div></li>
+  <li><div class="step-title">求 \(S,J\)</div><div class="step-body">用 \(S=k(\ln\Xi+\alpha N+\beta U)\)，\(J=-kT\ln\Xi\)。</div></li>
+  <li><div class="step-title">取极限</div><div class="step-body">经典 \(e^{-\alpha}\gg1\)；光子 \(\alpha=0\)；电子 \(T\to0\)。</div></li>
+</ol>
+
+<div class="checkpoint"><b>检查点：8.3</b><ol><li>\(\bar N\) 是对 \(\alpha\) 还是 \(\beta\) 求导？</li><li>巨势 \(J\) 和 \(pV\) 的关系是什么？</li><li>巨正则的熵公式比正则多了哪两项？</li><li>为什么说 \(\ln\Xi\) 是特性函数？</li></ol></div>
+  </div>
+</section>
+
+  
+<section class="guide-sec" id="s84">
+  <div class="guide-head">
+    <span class="gnum">8.4</span>
+    <h2>占据数与经典极限</h2>
+    <span class="gtag">第8章 · 从量子到经典</span>
+  </div>
+  <div class="guide-body">
+    
+<p class="lead">玻色/费米分布什么时候回到经典？答案是一个无量纲数 \(n\lambda^3\)。它衡量“热德布罗意波长”与粒子间距的关系。</p>
+
+<h3>热波长</h3>
+\[
+\lambda=\frac{h}{\sqrt{2\pi mkT}}.
+\]
+<p>如果 \(n\lambda^3\ll1\)，粒子波包几乎不重叠，量子统计关联可以忽略，回到玻尔兹曼统计。相反，\(n\lambda^3\gtrsim1\) 时必须用量子统计。</p>
+
+<h3>弱简并展开</h3>
+<p>当 \(e^{-\alpha}\ll1\) 时，把分布展开：</p>
+\[
+\bar n_l=e^{-\alpha-\beta\varepsilon_l}
+\left(1\mp e^{-\alpha-\beta\varepsilon_l}+\cdots\right).
+\]
+<p>第一项就是玻尔兹曼分布；第二项是量子统计修正。教材给出的一阶修正为</p>
+\[
+U=\frac32NkT\left[1\pm\frac{1}{4\sqrt2}e^{-\alpha}\right].
+\]
+<p>其中“+”对应费米子，“−”对应玻色子。物理图像是：费米子排斥（能量偏高），玻色子吸引（能量偏低）。</p>
+
+<figure class="figure"><svg viewBox="0 0 760 300" role="img" aria-label="Fermi occupation"><rect x="0" y="0" width="760" height="300" fill="#fff"/><line x1="64" y1="250.0" x2="736" y2="250.0" stroke="#edf3f1" stroke-width="1"/><line x1="64" y1="194.0" x2="736" y2="194.0" stroke="#edf3f1" stroke-width="1"/><line x1="64" y1="138.0" x2="736" y2="138.0" stroke="#edf3f1" stroke-width="1"/><line x1="64" y1="82.0" x2="736" y2="82.0" stroke="#edf3f1" stroke-width="1"/><line x1="64" y1="26.0" x2="736" y2="26.0" stroke="#edf3f1" stroke-width="1"/><line x1="64.0" y1="26" x2="64.0" y2="250" stroke="#edf3f1" stroke-width="1"/><line x1="232.0" y1="26" x2="232.0" y2="250" stroke="#edf3f1" stroke-width="1"/><line x1="400.0" y1="26" x2="400.0" y2="250" stroke="#edf3f1" stroke-width="1"/><line x1="568.0" y1="26" x2="568.0" y2="250" stroke="#edf3f1" stroke-width="1"/><line x1="736.0" y1="26" x2="736.0" y2="250" stroke="#edf3f1" stroke-width="1"/><line x1="64" y1="250" x2="736" y2="250" stroke="#405a56" stroke-width="1.6"/><line x1="64" y1="26" x2="64" y2="250" stroke="#405a56" stroke-width="1.6"/><polyline points="64.00,46.36 67.73,46.36 71.47,46.36 75.20,46.36 78.93,46.36 82.67,46.36 86.40,46.36 90.13,46.36 93.87,46.36 97.60,46.36 101.33,46.36 105.07,46.36 108.80,46.36 112.53,46.36 116.27,46.36 120.00,46.36 123.73,46.36 127.47,46.36 131.20,46.36 134.93,46.36 138.67,46.36 142.40,46.36 146.13,46.36 149.87,46.36 153.60,46.36 157.33,46.36 161.07,46.36 164.80,46.36 168.53,46.36 172.27,46.36 176.00,46.36 179.73,46.36 183.47,46.36 187.20,46.36 190.93,46.36 194.67,46.36 198.40,46.36 202.13,46.36 205.87,46.36 209.60,46.36 213.33,46.36 217.07,46.36 220.80,46.36 224.53,46.36 228.27,46.36 232.00,46.36 235.73,46.36 239.47,46.36 243.20,46.36 246.93,46.36 250.67,46.36 254.40,46.36 258.13,46.36 261.87,46.36 265.60,46.36 269.33,46.36 273.07,46.36 276.80,46.36 280.53,46.36 284.27,46.36 288.00,46.36 291.73,46.36 295.47,46.36 299.20,46.36 302.93,46.36 306.67,46.36 310.40,46.36 314.13,46.36 317.87,46.36 321.60,46.36 325.33,46.36 329.07,46.36 332.80,46.36 336.53,46.36 340.27,46.36 344.00,46.36 347.73,46.36 351.47,46.36 355.20,46.36 358.93,46.36 362.67,46.36 366.40,46.36 370.13,46.36 373.87,46.36 377.60,46.36 381.33,46.36 385.07,46.36 388.80,46.36 392.53,46.36 396.27,46.36 400.00,250.00 403.73,250.00 407.47,250.00 411.20,250.00 414.93,250.00 418.67,250.00 422.40,250.00 426.13,250.00 429.87,250.00 433.60,250.00 437.33,250.00 441.07,250.00 444.80,250.00 448.53,250.00 452.27,250.00 456.00,250.00 459.73,250.00 463.47,250.00 467.20,250.00 470.93,250.00 474.67,250.00 478.40,250.00 482.13,250.00 485.87,250.00 489.60,250.00 493.33,250.00 497.07,250.00 500.80,250.00 504.53,250.00 508.27,250.00 512.00,250.00 515.73,250.00 519.47,250.00 523.20,250.00 526.93,250.00 530.67,250.00 534.40,250.00 538.13,250.00 541.87,250.00 545.60,250.00 549.33,250.00 553.07,250.00 556.80,250.00 560.53,250.00 564.27,250.00 568.00,250.00 571.73,250.00 575.47,250.00 579.20,250.00 582.93,250.00 586.67,250.00 590.40,250.00 594.13,250.00 597.87,250.00 601.60,250.00 605.33,250.00 609.07,250.00 612.80,250.00 616.53,250.00 620.27,250.00 624.00,250.00 627.73,250.00 631.47,250.00 635.20,250.00 638.93,250.00 642.67,250.00 646.40,250.00 650.13,250.00 653.87,250.00 657.60,250.00 661.33,250.00 665.07,250.00 668.80,250.00 672.53,250.00 676.27,250.00 680.00,250.00 683.73,250.00 687.47,250.00 691.20,250.00 694.93,250.00 698.67,250.00 702.40,250.00 706.13,250.00 709.87,250.00 713.60,250.00 717.33,250.00 721.07,250.00 724.80,250.00 728.53,250.00 732.27,250.00 736.00,250.00" fill="none" stroke="#a43c70" stroke-width="3" stroke-dasharray="6 5" stroke-linecap="round"/><polyline points="64.00,46.87 67.73,46.90 71.47,46.94 75.20,46.98 78.93,47.02 82.67,47.07 86.40,47.11 90.13,47.17 93.87,47.22 97.60,47.28 101.33,47.34 105.07,47.41 108.80,47.48 112.53,47.56 116.27,47.64 120.00,47.73 123.73,47.82 127.47,47.92 131.20,48.03 134.93,48.14 138.67,48.26 142.40,48.39 146.13,48.53 149.87,48.68 153.60,48.83 157.33,49.00 161.07,49.18 164.80,49.37 168.53,49.58 172.27,49.79 176.00,50.03 179.73,50.27 183.47,50.54 187.20,50.82 190.93,51.12 194.67,51.44 198.40,51.78 202.13,52.14 205.87,52.53 209.60,52.94 213.33,53.38 217.07,53.84 220.80,54.34 224.53,54.87 228.27,55.43 232.00,56.02 235.73,56.65 239.47,57.32 243.20,58.04 246.93,58.79 250.67,59.59 254.40,60.44 258.13,61.34 261.87,62.29 265.60,63.30 269.33,64.37 273.07,65.49 276.80,66.68 280.53,67.93 284.27,69.25 288.00,70.64 291.73,72.10 295.47,73.64 299.20,75.25 302.93,76.94 306.67,78.72 310.40,80.57 314.13,82.51 317.87,84.54 321.60,86.65 325.33,88.84 329.07,91.13 332.80,93.50 336.53,95.96 340.27,98.50 344.00,101.13 347.73,103.84 351.47,106.63 355.20,109.50 358.93,112.44 362.67,115.45 366.40,118.52 370.13,121.66 373.87,124.85 377.60,128.09 381.33,131.37 385.07,134.69 388.80,138.03 392.53,141.40 396.27,144.79 400.00,148.18 403.73,151.57 407.47,154.96 411.20,158.33 414.93,161.68 418.67,165.00 422.40,168.28 426.13,171.52 429.87,174.71 433.60,177.84 437.33,180.92 441.07,183.93 444.80,186.87 448.53,189.73 452.27,192.52 456.00,195.23 459.73,197.86 463.47,200.41 467.20,202.86 470.93,205.23 474.67,207.52 478.40,209.72 482.13,211.83 485.87,213.85 489.60,215.79 493.33,217.65 497.07,219.42 500.80,221.11 504.53,222.73 508.27,224.26 512.00,225.73 515.73,227.12 519.47,228.44 523.20,229.69 526.93,230.87 530.67,232.00 534.40,233.06 538.13,234.07 541.87,235.02 545.60,235.92 549.33,236.77 553.07,237.57 556.80,238.33 560.53,239.04 564.27,239.71 568.00,240.34 571.73,240.94 575.47,241.50 579.20,242.02 582.93,242.52 586.67,242.99 590.40,243.42 594.13,243.83 597.87,244.22 601.60,244.58 605.33,244.92 609.07,245.24 612.80,245.54 616.53,245.83 620.27,246.09 624.00,246.34 627.73,246.57 631.47,246.79 635.20,246.99 638.93,247.18 642.67,247.36 646.40,247.53 650.13,247.69 653.87,247.84 657.60,247.97 661.33,248.10 665.07,248.22 668.80,248.34 672.53,248.44 676.27,248.54 680.00,248.64 683.73,248.72 687.47,248.81 691.20,248.88 694.93,248.95 698.67,249.02 702.40,249.08 706.13,249.14 709.87,249.20 713.60,249.25 717.33,249.30 721.07,249.34 724.80,249.39 728.53,249.42 732.27,249.46 736.00,249.50" fill="none" stroke="#0e6b5e" stroke-width="3" stroke-linecap="round"/><text x="400.0" y="286" text-anchor="middle" font-size="14" fill="#405a56">(\epsilon-\mu)/kT</text><text x="16" y="138.0" transform="rotate(-90 16 138.0)" text-anchor="middle" font-size="14" fill="#405a56">f(\epsilon)</text><text x="64.0" y="269" text-anchor="middle" font-size="11" fill="#738a85">-6</text><text x="232.0" y="269" text-anchor="middle" font-size="11" fill="#738a85">-3</text><text x="400.0" y="269" text-anchor="middle" font-size="11" fill="#738a85">0</text><text x="568.0" y="269" text-anchor="middle" font-size="11" fill="#738a85">3</text><text x="736.0" y="269" text-anchor="middle" font-size="11" fill="#738a85">6</text><text x="56" y="254.0" text-anchor="end" font-size="11" fill="#738a85">0</text><text x="56" y="198.0" text-anchor="end" font-size="11" fill="#738a85">0.275</text><text x="56" y="142.0" text-anchor="end" font-size="11" fill="#738a85">0.55</text><text x="56" y="86.0" text-anchor="end" font-size="11" fill="#738a85">0.825</text><text x="56" y="30.0" text-anchor="end" font-size="11" fill="#738a85">1.1</text><line x1="78" y1="38" x2="105" y2="38" stroke="#a43c70" stroke-width="3" stroke-dasharray="6 5"/><text x="112" y="42" font-size="12" fill="#405a56">T=0</text><line x1="78" y1="58" x2="105" y2="58" stroke="#0e6b5e" stroke-width="3"/><text x="112" y="62" font-size="12" fill="#405a56">T&gt;0</text></svg><figcaption>费米分布：零温是台阶；温度升高后只在 \(\epsilon=\mu\) 附近 \(kT\) 范围内变圆。深层电子几乎不动，只有费米面附近的电子被热激发。</figcaption></figure>
+
+<h3>为什么金属电子热容很小？</h3>
+<p>因为 \(T\ll T_F\)，只有费米面附近约 \(kT\) 范围内的电子能吸收热量；绝大多数电子被泡利阻塞。经典均分定理预测每个电子贡献 \(\frac32k\)，与实际严重不符。</p>
+
+<div class="checkpoint"><b>检查点：8.4</b><ol><li>\(n\lambda^3\ll1\) 的物理意思是什么？</li><li>为什么低温金属电子热容远小于经典值？</li><li>弱简并展开的第一项对应哪种统计？</li><li>费米分布在 \(\epsilon=\mu\) 处等于多少？</li></ol></div>
+  </div>
+</section>
+
+  
+<section class="guide-sec" id="s85">
+  <div class="guide-head">
+    <span class="gnum">8.5</span>
+    <h2>玻色–爱因斯坦凝聚</h2>
+    <span class="gtag">第8章 · 玻色气体</span>
+  </div>
+  <div class="guide-body">
+    
+<p class="lead">玻色子在低温下可以大量挤进 \(\varepsilon=0\) 的基态，形成宏观占据——这就是玻色–爱因斯坦凝聚（BEC）。它不是“原子粘在一起”，而是量子统计造成的宏观量子态。</p>
+
+<h3>化学势为什么趋于零</h3>
+<p>玻色分布要求</p>
+\[
+e^{\alpha+\beta\varepsilon}>1
+\quad\Longrightarrow\quad
+\mu<\varepsilon_0.
+\]
+<p>取基态能量 \(\varepsilon_0=0\)，则 \(\mu\lt0\)。温度降低时，为保持总粒子数，\(\mu\) 升高，直到 \(\mu\to0^-\)。此时基态占据数发散，宏观粒子开始进入基态。</p>
+
+<h3>临界温度</h3>
+<p>由激发态能容纳的粒子数等于总粒子数，得到</p>
+\[
+n\lambda^3=2.612.
+\]
+<p>由此</p>
+\[
+\boxed{
+T_c=\frac{2\pi}{(2.612)^{2/3}}\frac{\hbar^2}{mk}n^{2/3}
+}
+\]
+<p>更常用的判据是 \(n\lambda^3\ge2.612\)。</p>
+
+<h3>凝聚体比例</h3>
+\[
+\boxed{
+\frac{N_0}{N}=1-\left(\frac{T}{T_c}\right)^{3/2}
+\qquad(T\lt T_c)
+}
+\]
+<p>\(T=0\) 时全部粒子在基态；\(T\to T_c\) 时凝聚体消失。</p>
+
+<figure class="figure"><svg viewBox="0 0 760 300" role="img" aria-label="Bose-Einstein condensation"><rect x="0" y="0" width="760" height="300" fill="#fff"/><line x1="64" y1="250.0" x2="736" y2="250.0" stroke="#edf3f1" stroke-width="1"/><line x1="64" y1="194.0" x2="736" y2="194.0" stroke="#edf3f1" stroke-width="1"/><line x1="64" y1="138.0" x2="736" y2="138.0" stroke="#edf3f1" stroke-width="1"/><line x1="64" y1="82.0" x2="736" y2="82.0" stroke="#edf3f1" stroke-width="1"/><line x1="64" y1="26.0" x2="736" y2="26.0" stroke="#edf3f1" stroke-width="1"/><line x1="64.0" y1="26" x2="64.0" y2="250" stroke="#edf3f1" stroke-width="1"/><line x1="232.0" y1="26" x2="232.0" y2="250" stroke="#edf3f1" stroke-width="1"/><line x1="400.0" y1="26" x2="400.0" y2="250" stroke="#edf3f1" stroke-width="1"/><line x1="568.0" y1="26" x2="568.0" y2="250" stroke="#edf3f1" stroke-width="1"/><line x1="736.0" y1="26" x2="736.0" y2="250" stroke="#edf3f1" stroke-width="1"/><line x1="64" y1="250" x2="736" y2="250" stroke="#405a56" stroke-width="1.6"/><line x1="64" y1="26" x2="64" y2="250" stroke="#405a56" stroke-width="1.6"/><polyline points="64.00,36.67 67.73,36.78 71.47,37.00 75.20,37.27 78.93,37.60 82.67,37.96 86.40,38.37 90.13,38.82 93.87,39.29 97.60,39.80 101.33,40.34 105.07,40.90 108.80,41.49 112.53,42.11 116.27,42.75 120.00,43.41 123.73,44.10 127.47,44.81 131.20,45.53 134.93,46.28 138.67,47.05 142.40,47.84 146.13,48.65 149.87,49.48 153.60,50.32 157.33,51.18 161.07,52.06 164.80,52.96 168.53,53.87 172.27,54.80 176.00,55.75 179.73,56.71 183.47,57.69 187.20,58.68 190.93,59.69 194.67,60.71 198.40,61.75 202.13,62.80 205.87,63.87 209.60,64.95 213.33,66.04 217.07,67.15 220.80,68.27 224.53,69.41 228.27,70.56 232.00,71.72 235.73,72.90 239.47,74.08 243.20,75.28 246.93,76.50 250.67,77.72 254.40,78.96 258.13,80.21 261.87,81.47 265.60,82.75 269.33,84.03 273.07,85.33 276.80,86.64 280.53,87.96 284.27,89.29 288.00,90.64 291.73,91.99 295.47,93.36 299.20,94.73 302.93,96.12 306.67,97.52 310.40,98.93 314.13,100.35 317.87,101.78 321.60,103.22 325.33,104.68 329.07,106.14 332.80,107.61 336.53,109.09 340.27,110.59 344.00,112.09 347.73,113.60 351.47,115.13 355.20,116.66 358.93,118.21 362.67,119.76 366.40,121.32 370.13,122.89 373.87,124.48 377.60,126.07 381.33,127.67 385.07,129.28 388.80,130.90 392.53,132.53 396.27,134.17 400.00,135.82 403.73,137.47 407.47,139.14 411.20,140.81 414.93,142.50 418.67,144.19 422.40,145.89 426.13,147.60 429.87,149.32 433.60,151.05 437.33,152.79 441.07,154.54 444.80,156.29 448.53,158.06 452.27,159.83 456.00,161.61 459.73,163.40 463.47,165.19 467.20,167.00 470.93,168.81 474.67,170.64 478.40,172.47 482.13,174.31 485.87,176.16 489.60,178.01 493.33,179.88 497.07,181.75 500.80,183.63 504.53,185.52 508.27,187.41 512.00,189.32 515.73,191.23 519.47,193.15 523.20,195.08 526.93,197.01 530.67,198.95 534.40,200.91 538.13,202.87 541.87,204.83 545.60,206.81 549.33,208.79 553.07,210.78 556.80,212.78 560.53,214.78 564.27,216.79 568.00,218.81 571.73,220.84 575.47,222.88 579.20,224.92 582.93,226.97 586.67,229.03 590.40,231.09 594.13,233.16 597.87,235.24 601.60,237.33 605.33,239.42 609.07,241.52 612.80,243.63 616.53,245.75 620.27,247.87 624.00,250.00 627.73,250.00 631.47,250.00 635.20,250.00 638.93,250.00 642.67,250.00 646.40,250.00 650.13,250.00 653.87,250.00 657.60,250.00 661.33,250.00 665.07,250.00 668.80,250.00 672.53,250.00 676.27,250.00 680.00,250.00 683.73,250.00 687.47,250.00 691.20,250.00 694.93,250.00 698.67,250.00 702.40,250.00 706.13,250.00 709.87,250.00 713.60,250.00 717.33,250.00 721.07,250.00 724.80,250.00 728.53,250.00 732.27,250.00 736.00,250.00" fill="none" stroke="#0e6b5e" stroke-width="3" stroke-linecap="round"/><text x="400.0" y="286" text-anchor="middle" font-size="14" fill="#405a56">T/T_c</text><text x="16" y="138.0" transform="rotate(-90 16 138.0)" text-anchor="middle" font-size="14" fill="#405a56">n_0/n</text><text x="64.0" y="269" text-anchor="middle" font-size="11" fill="#738a85">0</text><text x="232.0" y="269" text-anchor="middle" font-size="11" fill="#738a85">0.3</text><text x="400.0" y="269" text-anchor="middle" font-size="11" fill="#738a85">0.6</text><text x="568.0" y="269" text-anchor="middle" font-size="11" fill="#738a85">0.9</text><text x="736.0" y="269" text-anchor="middle" font-size="11" fill="#738a85">1.2</text><text x="56" y="254.0" text-anchor="end" font-size="11" fill="#738a85">0</text><text x="56" y="198.0" text-anchor="end" font-size="11" fill="#738a85">0.2625</text><text x="56" y="142.0" text-anchor="end" font-size="11" fill="#738a85">0.525</text><text x="56" y="86.0" text-anchor="end" font-size="11" fill="#738a85">0.7875</text><text x="56" y="30.0" text-anchor="end" font-size="11" fill="#738a85">1.05</text><line x1="78" y1="38" x2="105" y2="38" stroke="#0e6b5e" stroke-width="3"/><text x="112" y="42" font-size="12" fill="#405a56">凝聚体比例</text></svg><figcaption>理想玻色气体的凝聚体比例：\(T\lt T_c\) 时宏观粒子数进入 \(\epsilon=0\)；\(T\ge T_c\) 时为零。</figcaption></figure>
+
+<div class="callout pink">
+<b>易错：</b>BEC 不是“所有粒子都静止”的经典凝聚，而是宏观数量的粒子占据同一个量子态；粒子之间仍可有相互作用。理想气体只是最简单的模型。
+</div>
+
+<div class="checkpoint"><b>检查点：8.5</b><ol><li>玻色气体的化学势为什么必须小于基态能量？</li><li>BEC 的临界条件 \(n\lambda^3=2.612\) 是怎么来的？</li><li>\(T\lt T_c\) 时凝聚体比例如何随温度变化？</li><li>BEC 和“原子粘在一起”有什么区别？</li></ol></div>
+  </div>
+</section>
+
+  
+<section class="guide-sec" id="s86">
+  <div class="guide-head">
+    <span class="gnum">8.6</span>
+    <h2>光子气体：Planck 公式</h2>
+    <span class="gtag">第8章 · 玻色应用</span>
+  </div>
+  <div class="guide-body">
+    
+<p class="lead">光子是玻色子，但光子数不守恒，所以 \(\mu=0,\alpha=0\)。把玻色分布和光子态密度结合，就得到 Planck 公式。</p>
+
+<h3>光子态密度</h3>
+<p>光子 \(\varepsilon=\hbar\omega=cp\)，有两个偏振。态密度：</p>
+\[
+D(\omega)d\omega=\frac{V}{\pi^2c^3}\omega^2d\omega.
+\]
+<p>平均光子数：</p>
+\[
+\bar n(\omega)=\frac{1}{e^{\hbar\omega/kT}-1}.
+\]
+<p>所以能量密度：</p>
+\[
+\boxed{
+U(\omega,T)d\omega
+=\frac{V}{\pi^2c^3}
+\frac{\hbar\omega^3}{e^{\hbar\omega/kT}-1}d\omega
+}
+\]
+<p>这就是 Planck 谱。</p>
+
+<h3>总能量与压力</h3>
+<p>对 \(\omega\) 积分：</p>
+\[
+U=\frac{\pi^2k^4}{15c^3\hbar^3}VT^4
+\quad\Longrightarrow\quad
+U\propto VT^4.
+\]
+<p>辐射压力：</p>
+\[
+p=\frac{1}{3}\frac{U}{V}.
+\]
+<p>熵：</p>
+\[
+S=\frac{4}{3}\frac{U}{T}.
+\]
+<p>这些结果只靠统计物理和 \(\alpha=0\)，不需要额外假设。</p>
+
+<figure class="figure"><svg viewBox="0 0 760 300" role="img" aria-label="Planck spectrum"><rect x="0" y="0" width="760" height="300" fill="#fff"/><line x1="64" y1="250.0" x2="736" y2="250.0" stroke="#edf3f1" stroke-width="1"/><line x1="64" y1="194.0" x2="736" y2="194.0" stroke="#edf3f1" stroke-width="1"/><line x1="64" y1="138.0" x2="736" y2="138.0" stroke="#edf3f1" stroke-width="1"/><line x1="64" y1="82.0" x2="736" y2="82.0" stroke="#edf3f1" stroke-width="1"/><line x1="64" y1="26.0" x2="736" y2="26.0" stroke="#edf3f1" stroke-width="1"/><line x1="64.0" y1="26" x2="64.0" y2="250" stroke="#edf3f1" stroke-width="1"/><line x1="232.0" y1="26" x2="232.0" y2="250" stroke="#edf3f1" stroke-width="1"/><line x1="400.0" y1="26" x2="400.0" y2="250" stroke="#edf3f1" stroke-width="1"/><line x1="568.0" y1="26" x2="568.0" y2="250" stroke="#edf3f1" stroke-width="1"/><line x1="736.0" y1="26" x2="736.0" y2="250" stroke="#edf3f1" stroke-width="1"/><line x1="64" y1="250" x2="736" y2="250" stroke="#405a56" stroke-width="1.6"/><line x1="64" y1="26" x2="64" y2="250" stroke="#405a56" stroke-width="1.6"/><polyline points="64.00,250.00 67.73,249.55 71.47,248.25 75.20,246.16 78.93,243.37 82.67,239.94 86.40,235.94 90.13,231.41 93.87,226.43 97.60,221.05 101.33,215.32 105.07,209.30 108.80,203.03 112.53,196.56 116.27,189.92 120.00,183.17 123.73,176.34 127.47,169.46 131.20,162.57 134.93,155.69 138.67,148.87 142.40,142.11 146.13,135.46 149.87,128.92 153.60,122.53 157.33,116.29 161.07,110.24 164.80,104.37 168.53,98.71 172.27,93.26 176.00,88.04 179.73,83.06 183.47,78.32 187.20,73.82 190.93,69.59 194.67,65.61 198.40,61.88 202.13,58.43 205.87,55.23 209.60,52.30 213.33,49.62 217.07,47.21 220.80,45.05 224.53,43.15 228.27,41.49 232.00,40.08 235.73,38.91 239.47,37.97 243.20,37.27 246.93,36.78 250.67,36.51 254.40,36.46 258.13,36.60 261.87,36.94 265.60,37.47 269.33,38.17 273.07,39.05 276.80,40.10 280.53,41.31 284.27,42.66 288.00,44.16 291.73,45.79 295.47,47.55 299.20,49.43 302.93,51.43 306.67,53.53 310.40,55.72 314.13,58.02 317.87,60.39 321.60,62.84 325.33,65.37 329.07,67.96 332.80,70.61 336.53,73.31 340.27,76.06 344.00,78.86 347.73,81.69 351.47,84.55 355.20,87.43 358.93,90.34 362.67,93.27 366.40,96.21 370.13,99.16 373.87,102.11 377.60,105.06 381.33,108.01 385.07,110.95 388.80,113.89 392.53,116.81 396.27,119.72 400.00,122.61 403.73,125.48 407.47,128.32 411.20,131.14 414.93,133.93 418.67,136.70 422.40,139.43 426.13,142.13 429.87,144.80 433.60,147.43 437.33,150.03 441.07,152.58 444.80,155.10 448.53,157.58 452.27,160.02 456.00,162.42 459.73,164.78 463.47,167.09 467.20,169.36 470.93,171.59 474.67,173.78 478.40,175.92 482.13,178.02 485.87,180.08 489.60,182.09 493.33,184.06 497.07,185.99 500.80,187.88 504.53,189.72 508.27,191.52 512.00,193.28 515.73,194.99 519.47,196.67 523.20,198.30 526.93,199.90 530.67,201.45 534.40,202.97 538.13,204.44 541.87,205.88 545.60,207.28 549.33,208.64 553.07,209.97 556.80,211.26 560.53,212.52 564.27,213.74 568.00,214.93 571.73,216.08 575.47,217.20 579.20,218.29 582.93,219.35 586.67,220.37 590.40,221.37 594.13,222.34 597.87,223.28 601.60,224.19 605.33,225.07 609.07,225.93 612.80,226.76 616.53,227.56 620.27,228.34 624.00,229.10 627.73,229.83 631.47,230.54 635.20,231.22 638.93,231.89 642.67,232.53 646.40,233.15 650.13,233.76 653.87,234.34 657.60,234.90 661.33,235.45 665.07,235.97 668.80,236.48 672.53,236.97 676.27,237.45 680.00,237.91 683.73,238.35 687.47,238.78 691.20,239.20 694.93,239.60 698.67,239.98 702.40,240.36 706.13,240.72 709.87,241.07 713.60,241.40 717.33,241.72 721.07,242.04 724.80,242.34 728.53,242.63 732.27,242.91 736.00,243.18" fill="none" stroke="#0e6b5e" stroke-width="3" stroke-linecap="round"/><polyline points="64.00,250.00 67.73,249.82 71.47,249.30 75.20,248.45 78.93,247.30 82.67,245.85 86.40,244.14 90.13,242.16 93.87,239.94 97.60,237.50 101.33,234.85 105.07,232.00 108.80,228.98 112.53,225.78 116.27,222.43 120.00,218.94 123.73,215.32 127.47,211.59 131.20,207.76 134.93,203.83 138.67,199.82 142.40,195.74 146.13,191.60 149.87,187.40 153.60,183.17 157.33,178.91 161.07,174.62 164.80,170.32 168.53,166.01 172.27,161.71 176.00,157.41 179.73,153.13 183.47,148.87 187.20,144.64 190.93,140.44 194.67,136.28 198.40,132.17 202.13,128.12 205.87,124.11 209.60,120.17 213.33,116.29 217.07,112.49 220.80,108.75 224.53,105.09 228.27,101.51 232.00,98.01 235.73,94.60 239.47,91.28 243.20,88.04 246.93,84.90 250.67,81.85 254.40,78.90 258.13,76.04 261.87,73.28 265.60,70.62 269.33,68.06 273.07,65.61 276.80,63.25 280.53,61.00 284.27,58.84 288.00,56.80 291.73,54.85 295.47,53.00 299.20,51.26 302.93,49.62 306.67,48.08 310.40,46.65 314.13,45.31 317.87,44.07 321.60,42.93 325.33,41.88 329.07,40.93 332.80,40.08 336.53,39.32 340.27,38.65 344.00,38.08 347.73,37.59 351.47,37.19 355.20,36.88 358.93,36.66 362.67,36.51 366.40,36.45 370.13,36.47 373.87,36.57 377.60,36.74 381.33,36.99 385.07,37.32 388.80,37.71 392.53,38.17 396.27,38.70 400.00,39.30 403.73,39.96 407.47,40.68 411.20,41.47 414.93,42.31 418.67,43.21 422.40,44.16 426.13,45.16 429.87,46.22 433.60,47.32 437.33,48.48 441.07,49.68 444.80,50.92 448.53,52.20 452.27,53.53 456.00,54.89 459.73,56.29 463.47,57.72 467.20,59.19 470.93,60.69 474.67,62.22 478.40,63.78 482.13,65.37 485.87,66.98 489.60,68.62 493.33,70.27 497.07,71.95 500.80,73.65 504.53,75.37 508.27,77.11 512.00,78.86 515.73,80.62 519.47,82.40 523.20,84.19 526.93,85.99 530.67,87.80 534.40,89.61 538.13,91.44 541.87,93.27 545.60,95.10 549.33,96.94 553.07,98.79 556.80,100.63 560.53,102.48 564.27,104.32 568.00,106.17 571.73,108.01 575.47,109.85 579.20,111.69 582.93,113.52 586.67,115.35 590.40,117.18 594.13,118.99 597.87,120.80 601.60,122.61 605.33,124.40 609.07,126.19 612.80,127.97 616.53,129.73 620.27,131.49 624.00,133.24 627.73,134.97 631.47,136.70 635.20,138.41 638.93,140.11 642.67,141.80 646.40,143.47 650.13,145.13 653.87,146.78 657.60,148.41 661.33,150.03 665.07,151.63 668.80,153.22 672.53,154.79 676.27,156.35 680.00,157.89 683.73,159.41 687.47,160.92 691.20,162.42 694.93,163.90 698.67,165.36 702.40,166.80 706.13,168.23 709.87,169.64 713.60,171.04 717.33,172.42 721.07,173.78 724.80,175.12 728.53,176.45 732.27,177.76 736.00,179.06" fill="none" stroke="#a43c70" stroke-width="3" stroke-dasharray="6 5" stroke-linecap="round"/><text x="400.0" y="286" text-anchor="middle" font-size="14" fill="#405a56">x=\hbar\omega/kT</text><text x="16" y="138.0" transform="rotate(-90 16 138.0)" text-anchor="middle" font-size="14" fill="#405a56">U(x)/U_{\max}</text><text x="64.0" y="269" text-anchor="middle" font-size="11" fill="#738a85">0</text><text x="232.0" y="269" text-anchor="middle" font-size="11" fill="#738a85">2.5</text><text x="400.0" y="269" text-anchor="middle" font-size="11" fill="#738a85">5</text><text x="568.0" y="269" text-anchor="middle" font-size="11" fill="#738a85">7.5</text><text x="736.0" y="269" text-anchor="middle" font-size="11" fill="#738a85">10</text><text x="56" y="254.0" text-anchor="end" font-size="11" fill="#738a85">0</text><text x="56" y="198.0" text-anchor="end" font-size="11" fill="#738a85">0.2625</text><text x="56" y="142.0" text-anchor="end" font-size="11" fill="#738a85">0.525</text><text x="56" y="86.0" text-anchor="end" font-size="11" fill="#738a85">0.7875</text><text x="56" y="30.0" text-anchor="end" font-size="11" fill="#738a85">1.05</text><line x1="78" y1="38" x2="105" y2="38" stroke="#0e6b5e" stroke-width="3"/><text x="112" y="42" font-size="12" fill="#405a56">T</text><line x1="78" y1="58" x2="105" y2="58" stroke="#a43c70" stroke-width="3" stroke-dasharray="6 5"/><text x="112" y="62" font-size="12" fill="#405a56">1.6T</text></svg><figcaption>Planck 谱：不同温度下 \(x^3/(e^x-1)\) 的形状；温度升高，峰值向高频移动，总能量按 \(T^4\) 增长。</figcaption></figure>
+
+<div class="checkpoint"><b>检查点：8.6</b><ol><li>光子的化学势为什么为零？</li><li>光子态密度为什么正比于 \(\omega^2\)？</li><li>Planck 公式的低频和高频极限分别回到什么？</li><li>为什么光子气体 \(p=U/3V\)？</li></ol></div>
+  </div>
+</section>
+
+  
+<section class="guide-sec" id="s87">
+  <div class="guide-head">
+    <span class="gnum">8.7</span>
+    <h2>金属中的自由电子气体</h2>
+    <span class="gtag">第8章 · 费米应用</span>
+  </div>
+  <div class="guide-body">
+    
+<p class="lead">电子是费米子，强简并。零温下电子从最低能级一直填到费米能 \(E_F\)，形成费米球。这个图像解释了金属热容为什么小。</p>
+
+<h3>零温：费米球</h3>
+<p>电子数密度 \(n=N/V\)，自旋 \(g=2\)：</p>
+\[
+n=\frac{2}{(2\pi\hbar)^3}\frac43\pi p_F^3
+\quad\Longrightarrow\quad
+\boxed{p_F=\hbar(3\pi^2n)^{1/3}}.
+\]
+<p>费米能：</p>
+\[
+\boxed{E_F=\frac{p_F^2}{2m}=\frac{\hbar^2}{2m}(3\pi^2n)^{2/3}}.
+\]
+<p>费米温度 \(T_F=E_F/k\)。对金属，\(T_F\sim10^4\)–\(10^5\) K，远高于室温。</p>
+
+<h3>零温内能与压力</h3>
+\[
+U(0)=\frac35NE_F.
+\]
+\[
+p(0)=\frac23\frac{U(0)}{V}
+=\frac25nE_F.
+\]
+<p>零温仍有压力，叫简并压；它来自泡利原理，不是热运动。</p>
+
+<h3>有限温度：只有费米面附近活跃</h3>
+<p>热激发只影响 \(\epsilon\) 在 \(\mu\) 附近约 \(kT\) 的电子。Sommerfeld 展开给出</p>
+\[
+C_V\approx\frac{\pi^2}{2}Nk\frac{kT}{E_F}.
+\]
+<p>所以电子热容正比于 \(T\)，远小于经典值 \(\frac32Nk\)。</p>
+
+<div class="checkpoint"><b>检查点：8.7</b><ol><li>费米动量 \(p_F\) 为什么正比于 \(n^{1/3}\)？</li><li>零温电子气体为什么仍有压力？</li><li>为什么金属电子热容正比于 \(T\)，而不是常数？</li><li>费米温度高说明什么？</li></ol></div>
+  </div>
+</section>
+
+  
+<section class="guide-sec" id="s88">
+  <div class="guide-head">
+    <span class="gnum">8.8</span>
+    <h2>第 8 章解题模板</h2>
+    <span class="gtag">第8章 · 收口</span>
+  </div>
+  <div class="guide-body">
+    
+<p class="lead">第 8 章的题基本分四类：巨配分函数、弱简并、玻色气体（光子/BEC）、费米气体。套模板即可。</p>
+
+<h3>五步模板</h3>
+<ol class="steps">
+  <li><div class="step-title">判断统计</div><div class="step-body">玻色、费米、还是经典极限？光子 \(\alpha=0\)，电子 \(g=2\)。</div></li>
+  <li><div class="step-title">写 \(\ln\Xi\)</div><div class="step-body">求和或积分；注意 \(\omega_l\) 或 \(D(\varepsilon)\)。</div></li>
+  <li><div class="step-title">求 \(\bar N\)</div><div class="step-body">\(-\partial_\alpha\ln\Xi\)；需要时解出 \(\mu\)。</div></li>
+  <li><div class="step-title">求 \(U,p,S\)</div><div class="step-body">对 \(\beta,V\) 求导；用 \(S=k(\ln\Xi+\alpha N+\beta U)\)。</div></li>
+  <li><div class="step-title">取极限/化简</div><div class="step-body">高温经典、低温简并、\(\alpha=0\)、\(T\to0\)。</div></li>
+</ol>
+
+<h3>一张判断表</h3>
+<div class="table-wrap">
+<table>
+<thead><tr><th>题目特征</th><th>用什么</th><th>关键公式</th></tr></thead>
+<tbody>
+<tr><td>“巨配分函数”“粒子数可变”</td><td>巨正则</td><td>\(\ln\Xi\)，\(\bar N=-\partial_\alpha\ln\Xi\)</td></tr>
+<tr><td>“光子”“黑体辐射”</td><td>玻色，\(\alpha=0\)</td><td>Planck 谱，\(U\propto T^4\)，\(p=U/3V\)</td></tr>
+<tr><td>“金属电子”“费米能”</td><td>费米，\(T\ll T_F\)</td><td>\(p_F=\hbar(3\pi^2n)^{1/3}\)，\(U=3NE_F/5\)</td></tr>
+<tr><td>“玻色凝聚”“临界温度”</td><td>玻色，\(\mu\to0\)</td><td>\(n\lambda^3=2.612\)，\(N_0/N=1-(T/T_c)^{3/2}\)</td></tr>
+<tr><td>“高温稀薄气体”</td><td>经典极限</td><td>\(e^{-\alpha}\gg1\)，回到玻尔兹曼</td></tr>
+</tbody>
+</table>
+</div>
+
+<div class="callout pink">
+<b>第 8 章最常见的六个错误：</b>
+<ul>
+<li>把 \(\ln\Xi\) 的玻色/费米符号写反；</li>
+<li>求 \(\bar N\) 时对 \(\beta\) 而不是 \(\alpha\) 求导；</li>
+<li>光子忘记 \(\alpha=0\)；</li>
+<li>电子态密度漏掉自旋 \(g=2\)；</li>
+<li>把 \(T_F\) 当成“相变温度”；</li>
+<li>把 BEC 当成相互作用导致的凝聚。</li>
+</ul>
+</div>
+
+<div class="checkpoint"><b>检查点：8.8</b><ol><li>看到“巨配分函数”先写什么？</li><li>光子、电子、BEC 各自的特殊条件是什么？</li><li>为什么求 \(\bar N\) 要对 \(\alpha\) 求导？</li><li>第 8 章的极限通常有哪三类？</li></ol></div>
+  </div>
+</section>
+
+
+  
+<div class="part-head" id="map">
+  <p class="eyebrow">Part 4 · One Line</p>
+  <h2>把三章串成一条线</h2>
+  <p>公式地图、模型卡、常见极限。</p>
+</div>
+
+  
+<section class="guide-sec" id="map-sec">
+  <div class="guide-head">
+    <span class="gnum">9</span>
+    <h2>三章一条线：公式地图</h2>
+    <span class="gtag">总复习</span>
+  </div>
+  <div class="guide-body">
+    
+<p class="lead">把第 6、7、8 章压缩成一张图：状态数 → 分布 → 配分函数 → 热力学量 → 具体气体。</p>
+
+<div class="formula-map">
+  <div><b>第6章</b><span>\(\Omega\)、\(S=k\ln\Omega\)、\(a_l\)、\(D(\varepsilon)\)</span></div>
+  <div class="arrow">→</div>
+  <div><b>第7章</b><span>\(Z_1\)、\(Z=Z_1^N/N!\)、\(F=-kT\ln Z\)、\(U=-\partial_\beta\ln Z\)</span></div>
+  <div class="arrow">→</div>
+  <div><b>第8章</b><span>\(\Xi\)、\(\ln\Xi\)、\(\bar N,U,p,S,J\)、玻色/费米气体</span></div>
+</div>
+
+<h3>只记这 10 个公式</h3>
+<ol class="steps">
+  <li><b>\(\Omega=N!\prod \omega_l^{a_l}/a_l!\)</b>：经典计数。</li>
+  <li><b>\(a_l=\omega_l e^{-\alpha-\beta\varepsilon_l}\)</b>：玻尔兹曼分布。</li>
+  <li><b>\(D(\varepsilon)\propto\sqrt{\varepsilon}\)</b>：三维非相对论态密度。</li>
+  <li><b>\(Z_1=\sum\omega e^{-\beta\varepsilon}\)</b>：单粒子配分函数。</li>
+  <li><b>\(F=-kT\ln Z\)</b>：正则自由能。</li>
+  <li><b>\(U=-\partial_\beta\ln Z\)</b>：内能。</li>
+  <li><b>\(\ln\Xi=-\sum\omega\ln(1-e^{-\alpha-\beta\varepsilon})\)</b>：玻色巨配分函数。</li>
+  <li><b>\(\ln\Xi=+\sum\omega\ln(1+e^{-\alpha-\beta\varepsilon})\)</b>：费米巨配分函数。</li>
+  <li><b>\(\bar N=-\partial_\alpha\ln\Xi,\ U=-\partial_\beta\ln\Xi\)</b>：巨正则派生量。</li>
+  <li><b>\(p=U/3V\)</b>：光子/极端相对论气体。</li>
+</ol>
+
+<h3>六个模型，一张表</h3>
+<div class="table-wrap">
+<table>
+<thead><tr><th>模型</th><th>\(Z_1\) 或 \(\ln\Xi\)</th><th>代表结果</th></tr></thead>
+<tbody>
+<tr><td>理想气体</td><td>\(V(2\pi mkT)^{3/2}/h^3\)</td><td>\(U=3NkT/2\)，\(pV=NkT\)</td></tr>
+<tr><td>二能级</td><td>\(e^{-\beta\varepsilon_1}(1+e^{-\beta\Delta})\)</td><td>\(S\to Nk\ln2\)（高温）</td></tr>
+<tr><td>顺磁体</td><td>\(\sum_m e^{\beta\mu Bm}\)</td><td>弱场 \(M\propto B/T\)</td></tr>
+<tr><td>转子</td><td>\(2IkT/\hbar^2\)</td><td>\(S=Nk[\ln(T/\theta)+1]\)</td></tr>
+<tr><td>光子气体</td><td>\(\ln\Xi\propto VT^3\)</td><td>\(U\propto VT^4\)，\(p=U/3V\)</td></tr>
+<tr><td>电子气体</td><td>费米球</td><td>\(E_F\propto n^{2/3}\)，\(C_V\propto T\)</td></tr>
+</tbody>
+</table>
+</div>
+
+<div class="checkpoint"><b>检查点：地图</b><ol><li>第 6 章到第 7 章的桥是什么？</li><li>第 7 章到第 8 章的桥是什么？</li><li>光子气体和电子气体分别用哪种统计？</li><li>你能不看书画出“状态数 → 分布 → 配分函数 → 热力学量”吗？</li></ol></div>
+  </div>
+</section>
+
+  
+<section class="guide-sec" id="plan-sec">
+  <div class="guide-head">
+    <span class="gnum">10</span>
+    <h2>10 天跟课计划</h2>
+    <span class="gtag">执行方案</span>
+  </div>
+  <div class="guide-body">
+    
+<p class="lead">每天 60–90 分钟，优先当前第 8 章，同时用 20 分钟补第 6/7 章的工具。不要停课重学。</p>
+
+<div class="table-wrap">
+<table>
+<thead><tr><th>天数</th><th>主任务</th><th>最低完成量</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>工具箱：斯特林、拉格朗日、态密度</td><td>默写三维 \(D(\varepsilon)\)</td></tr>
+<tr><td>2</td><td>第6章：玻尔兹曼分布推导</td><td>白纸推一遍 \(a_l\)</td></tr>
+<tr><td>3</td><td>第6章：玻色/费米计数、经典极限</td><td>写出三种分布</td></tr>
+<tr><td>4</td><td>第7章：\(Z_1\)、\(F,U,S,p\)</td><td>默写五条公式</td></tr>
+<tr><td>5</td><td>第7章：理想气体 + 二能级</td><td>做 2 题</td></tr>
+<tr><td>6</td><td>第8章：巨配分函数、\(\ln\Xi\)</td><td>推单能级玻色/费米</td></tr>
+<tr><td>7</td><td>第8章：\(N,U,p,S\) 派生量</td><td>做 2 题</td></tr>
+<tr><td>8</td><td>第8章：弱简并、BEC、光子</td><td>每类 1 题</td></tr>
+<tr><td>9</td><td>第8章：电子气体 + 错题</td><td>2 题 + 错题</td></tr>
+<tr><td>10</td><td>综合：题库/往年题</td><td>限时 1 套，整理错题</td></tr>
+</tbody>
+</table>
+</div>
+
+<h3>每天 70 分钟模板</h3>
+<ul>
+<li><b>10 分钟</b>：默写昨天的主公式。</li>
+<li><b>25 分钟</b>：看一节本讲义，只看“图像 + 核心公式”。</li>
+<li><b>25 分钟</b>：做 2 道题，先自己写。</li>
+<li><b>10 分钟</b>：记错题：模型、卡点、正确公式。</li>
+</ul>
+
+<h3>如果只剩 3 天</h3>
+<ol>
+<li>第 1 天：第 8 章巨配分函数 + 单能级推导 + 五条派生公式。</li>
+<li>第 2 天：光子气体 + 电子气体 + 各 1 题。</li>
+<li>第 3 天：题库错题 + 第 6/7 章模型卡快速复习。</li>
+</ol>
+
+<div class="checkpoint"><b>检查点：计划</b><ol><li>你每天能不能保证 10 分钟闭卷默写？</li><li>当前第 8 章的内容有没有当天复述？</li><li>错题有没有写“卡在哪一步”？</li><li>第 6/7 章是否只补工具，而不是重读？</li></ol></div>
+  </div>
+</section>
+
+  
+<section class="guide-sec" id="selftest-sec">
+  <div class="guide-head">
+    <span class="gnum">11</span>
+    <h2>自测：10 个问题</h2>
+    <span class="gtag">检查理解</span>
+  </div>
+  <div class="guide-body">
+    
+<p class="lead">先合上资料回答，再点开答案。答不出来就回到对应小节，不要直接背答案。</p>
+
+<details class="qa"><summary>1. 为什么宏观系统的平衡态可以用最概然分布代替？</summary><div class="qa-body">因为 \(\Omega\) 在平衡分布附近极其尖锐地取极大；偏离它的分布数目相对小到可以忽略。宏观量由最概然分布主导。</div></details>
+<details class="qa"><summary>2. 三维非相对论自由粒子的态密度为什么是 \(\sqrt{\varepsilon}\)？</summary><div class="qa-body">\(dN\propto p^2dp\)，而 \(\varepsilon\propto p^2\)，\(dp\propto\varepsilon^{-1/2}d\varepsilon\)，所以 \(p^2dp\propto\varepsilon^{1/2}d\varepsilon\)。</div></details>
+<details class="qa"><summary>3. 玻尔兹曼分布里的 \(\alpha\) 和化学势是什么关系？</summary><div class="qa-body">\(\alpha=-\mu/(kT)\)。\(\mu\) 是化学势，控制粒子数增加的自由能代价。</div></details>
+<details class="qa"><summary>4. 为什么费米分布每个量子态最多一个粒子？</summary><div class="qa-body">费米子计数只允许 \(a_l=0,1\)，所以 \(\Omega_{\rm FD}\) 中 \(a_l\le\omega_l\)；分布分母 \(e^{\alpha+\beta\varepsilon}+1>1\)，占据数小于 1。</div></details>
+<details class="qa"><summary>5. 正则配分函数 \(Z\) 和巨配分函数 \(\Xi\) 的根本区别是什么？</summary><div class="qa-body">\(Z\) 固定粒子数 \(N\)；\(\Xi\) 对所有 \(N\) 求和，用 \(e^{-\alpha N}\) 加权，适合粒子数可变/光子/电子气。</div></details>
+<details class="qa"><summary>6. 为什么理想气体 \(Z_1\propto V\) 会给出 \(pV=NkT\)？</summary><div class="qa-body">\(p=(N/\beta)\partial_V\ln Z_1\)。\(\ln Z_1=\ln V+\cdots\)，对 \(V\) 求导得 \(1/V\)，所以 \(p=N/(\beta V)=NkT/V\)。</div></details>
+<details class="qa"><summary>7. 金属电子热容为什么远小于经典值？</summary><div class="qa-body">电子是强简并费米气体，只有费米面附近约 \(kT\) 的电子能被热激发；深层电子被泡利阻塞。\(C_V\propto T/T_F\)，远小于 \(\frac32Nk\)。</div></details>
+<details class="qa"><summary>8. 光子气体为什么 \(\alpha=0\)？</summary><div class="qa-body">光子数不守恒，器壁可以吸收/发射光子，没有固定 \(N\)，所以化学势 \(\mu=0\)，\(\alpha=-\mu/kT=0\)。</div></details>
+<details class="qa"><summary>9. BEC 的临界条件是什么？</summary><div class="qa-body">\(n\lambda^3=2.612\)，其中 \(\lambda=h/\sqrt{2\pi mkT}\)。低于临界温度后，宏观粒子数进入 \(\varepsilon=0\) 基态。</div></details>
+<details class="qa"><summary>10. 第 8 章求 \(\bar N,U,p\) 分别对什么求导？</summary><div class="qa-body">\(\bar N=-\partial_\alpha\ln\Xi\)，\(U=-\partial_\beta\ln\Xi\)，\(p=(1/\beta)\partial_V\ln\Xi\)。求导时其他变量固定。</div></details>
+
+<div class="checkpoint"><b>检查点：自测</b><ol><li>10 题中至少答对 7 题，再进入下一章。</li><li>答不出的题，回到对应小节的“为什么”框。</li><li>不要用背答案代替推导。</li></ol></div>
+  </div>
+</section>
+
+  
+<section class="guide-sec" id="pitfalls-sec">
+  <div class="guide-head">
+    <span class="gnum">12</span>
+    <h2>常见错误清单</h2>
+    <span class="gtag">考前检查</span>
+  </div>
+  <div class="guide-body">
+    
+<div class="callout pink">
+<ol>
+<li><b>\(\Omega\) 和 \(Z\) 混用：</b>\(\Omega\) 是微观状态数；\(Z\) 是配分函数。</li>
+<li><b>定域/非定域混用：</b>固体、顺磁离子用 \(Z_1^N\)；稀薄气体用 \(Z_1^N/N!\)。</li>
+<li><b>斯特林丢项：</b>\(\ln N!\approx N\ln N-N\)，不要只写 \(N\ln N\)。</li>
+<li><b>\(\alpha\) 和 \(\mu\) 符号：</b>\(\alpha=-\mu/kT\)。</li>
+<li><b>玻色/费米符号：</b>玻色分母 \(-1\)，费米 \(+1\)。</li>
+<li><b>电子漏自旋：</b>电子 \(g=2\)，光子两个偏振 \(g=2\)。</li>
+<li><b>光子忘 \(\alpha=0\)：</b>光子数不守恒，\(\mu=0\)。</li>
+<li><b>导数固定错变量：</b>\(U\) 对 \(\beta\)，\(p\) 对 \(V\)，\(N\) 对 \(\alpha\)。</li>
+<li><b>零温电子气当经典：</b>\(T=0\) 仍有费米能和简并压。</li>
+<li><b>BEC 当相互作用：</b>理想玻色气体就有 BEC，是量子统计效应。</li>
+<li><b>极限不检查：</b>高温应回到经典，低温熵应趋于零。</li>
+<li><b>只背结果：</b>题库一改条件就不会；要记模型和公式链。</li>
+</ol>
+</div>
+
+  </div>
+</section>
+
+
+</main>
+
+<footer class="foot">
+  <span>热力学·统计物理 · 第 6–8 章学习指南 · 教材第六版</span>
+  <span><a href="outline_thermo.html">返回热力学提纲</a> · <a href="index.html">打开阅读器</a></span>
+</footer>
+
+<script src="katex/katex.min.js"></script>
+<script src="katex/contrib/auto-render.min.js"></script>
+<script>
+(function () {
+  'use strict';
+
+  function renderMath() {
+    if (typeof window.renderMathInElement !== 'function') return;
+    window.renderMathInElement(document.body, {
+      delimiters: [
+        { left: '\\[', right: '\\]', display: true },
+        { left: '\\(', right: '\\)', display: false }
+      ],
+      throwOnError: false,
+      strict: false,
+      trust: false
+    });
+  }
+
+  function activeLink() {
+    var links = Array.prototype.slice.call(document.querySelectorAll('.qlink'));
+    var sections = links.map(function (a) {
+      var id = a.getAttribute('href');
+      return id && id.charAt(0) === '#' ? document.querySelector(id) : null;
+    }).filter(Boolean);
+    if (!sections.length) return;
+    var y = window.scrollY + 100;
+    var cur = sections[0];
+    sections.forEach(function (sec) {
+      if (sec.offsetTop <= y) cur = sec;
+    });
+    links.forEach(function (a) {
+      a.classList.toggle('active', a.getAttribute('href') === '#' + cur.id);
+    });
+  }
+
+  var ticking = false;
+  window.addEventListener('scroll', function () {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(function () {
+      activeLink();
+      ticking = false;
+    });
+  }, { passive: true });
+
+  document.getElementById('printBtn').addEventListener('click', function () {
+    window.print();
+  });
+
+  document.addEventListener('DOMContentLoaded', function () {
+    renderMath();
+    activeLink();
+    setTimeout(activeLink, 350);
+  });
+})();
+</script>
+</body>
+</html>
