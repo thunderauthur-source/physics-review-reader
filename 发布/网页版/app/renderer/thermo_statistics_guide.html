@@ -419,6 +419,9 @@
   .example-table td:first-child { color:var(--teal); font-weight:600; white-space:nowrap; }
   .example-table td { font-size:.83rem; }
 
+  .sym-table td:first-child { color:var(--teal); font-weight:700; white-space:nowrap; }
+  .sym-table td { font-size:.84rem; }
+
   @media (max-width:760px) {
     .model-grid { grid-template-columns:1fr; }
     .formula-map { flex-direction:column; }
@@ -459,6 +462,7 @@
 <nav class="quicknav" aria-label="学习指南快速导航">
   <div class="quicknav-in">
     <span class="qn-label">路线</span>
+    <a class="qlink" href="#symbols">符号表</a>
     <a class="qlink" href="#toolkit">工具箱</a>
     <a class="qlink" href="#ch6">第6章 数状态</a>
     <a class="qlink" href="#ch7">第7章 配分函数</a>
@@ -494,6 +498,113 @@
       <b>怎么用这份讲义：</b>第一遍只看“物理图像”和“结果”，知道每节在干什么；第二遍跟着“推导”自己写一遍；第三遍做检查点和课后题。不要第一遍就逐行背公式。
     </div>
   </section>
+
+  
+<section class="guide-sec" id="symbols">
+  <div class="guide-head">
+    <span class="gnum">0.0</span>
+    <h2>符号表：每个字母是什么意思</h2>
+    <span class="gtag">速查</span>
+  </div>
+  <div class="guide-body">
+    
+<p class="lead">统计物理的公式看起来吓人，很多时候只是字母不熟。先按“微观量 → 统计量 → 宏观量”记，不要孤立背。</p>
+
+<h3>微观状态和粒子</h3>
+<div class="table-wrap">
+<table class="sym-table">
+<thead><tr><th>符号</th><th>含义</th><th>怎么来的</th></tr></thead>
+<tbody>
+<tr><td>\(l\)</td><td>能级编号</td><td>把单粒子能级排成 \(\varepsilon_1,\varepsilon_2,\ldots\)，\(l\) 只是序号</td></tr>
+<tr><td>\(\varepsilon_l\)</td><td>第 \(l\) 个单粒子能级的能量</td><td>单粒子哈密顿量的本征值</td></tr>
+<tr><td>\(\omega_l\)</td><td>第 \(l\) 个能级的简并度</td><td>同一能量对应的独立量子态数</td></tr>
+<tr><td>\(a_l\)</td><td>第 \(l\) 个能级上的粒子数</td><td>由分布或统计平均得到，不是固定常数</td></tr>
+<tr><td>\(g\)</td><td>自旋/内部简并度</td><td>电子 \(g=2\)，光子两个偏振 \(g=2\)，无自旋 \(g=1\)</td></tr>
+<tr><td>\(N,N'\)</td><td>两类粒子的总数</td><td>撇号表示“另一类粒子”</td></tr>
+<tr><td>\(a'_l,\omega'_l,\varepsilon'_l\)</td><td>第二类粒子的对应量</td><td>同上，只是换了粒子种类</td></tr>
+</tbody>
+</table>
+</div>
+<div class="callout gold"><b>别混：</b>\(\omega_l\) 是小写 omega，表示一个能级的简并度；\(\Omega\) 是大写 Omega，表示整个系统的微观状态数。</div>
+
+<h3>统计量</h3>
+<div class="table-wrap">
+<table class="sym-table">
+<thead><tr><th>符号</th><th>含义</th><th>怎么来的</th></tr></thead>
+<tbody>
+<tr><td>\(\Omega\)</td><td>微观状态数</td><td>数排列组合得到；\(S=k\ln\Omega\)</td></tr>
+<tr><td>\(Z_1\)</td><td>单粒子配分函数</td><td>\(Z_1=\sum_l\omega_l e^{-\beta\varepsilon_l}\)，是玻尔兹曼权重之和</td></tr>
+<tr><td>\(Z\)（或 \(Z_N\)）</td><td>\(N\) 粒子正则配分函数</td><td>对整个系统求和；近独立时 \(Z=Z_1^N\) 或 \(Z_1^N/N!\)</td></tr>
+<tr><td>\(\Xi\)</td><td>巨配分函数</td><td>粒子数可变：\(\Xi=\sum_N e^{-\alpha N}Z_N\)</td></tr>
+<tr><td>\(\alpha\)</td><td>粒子数约束的拉格朗日乘子</td><td>由 \(\sum a_l=N\) 引入；物理上 \(\alpha=-\mu/(kT)\)</td></tr>
+<tr><td>\(\beta\)</td><td>逆温度</td><td>由能量约束引入；与热力学比较得 \(\beta=1/(kT)\)</td></tr>
+<tr><td>\(\mu\)</td><td>化学势</td><td>增加一个粒子所需的自由能代价；\(\mu=-kT\alpha\)</td></tr>
+<tr><td>\(k\)</td><td>玻尔兹曼常量</td><td>实验常数，把温度换算成能量</td></tr>
+<tr><td>\(T\)</td><td>绝对温度</td><td>热力学温度</td></tr>
+</tbody>
+</table>
+</div>
+
+<h3>宏观热力学量</h3>
+<div class="table-wrap">
+<table class="sym-table">
+<thead><tr><th>符号</th><th>含义</th><th>来源</th></tr></thead>
+<tbody>
+<tr><td>\(U\)</td><td>内能</td><td>\(U=\sum_l a_l\varepsilon_l\)，能量的统计平均</td></tr>
+<tr><td>\(S\)</td><td>熵</td><td>\(S=k\ln\Omega\)，或由 \(F,U,T\) 关系得到</td></tr>
+<tr><td>\(F\)</td><td>亥姆霍兹自由能</td><td>\(F=U-TS\)；正则系综 \(F=-kT\ln Z\)</td></tr>
+<tr><td>\(J\)</td><td>巨势</td><td>巨正则系综 \(J=-kT\ln\Xi=-pV\)</td></tr>
+<tr><td>\(p\)</td><td>压强</td><td>\(p=-(∂F/∂V)_T\) 或 \(p=(1/β)∂_V\ln\Xi\)</td></tr>
+<tr><td>\(V\)</td><td>体积</td><td>系统给定</td></tr>
+<tr><td>\(H\)</td><td>焓</td><td>\(H=U+pV\)</td></tr>
+<tr><td>\(G\)</td><td>吉布斯函数</td><td>\(G=F+pV\)</td></tr>
+</tbody>
+</table>
+</div>
+
+<h3>数学记号</h3>
+<div class="table-wrap">
+<table class="sym-table">
+<thead><tr><th>记号</th><th>含义</th></tr></thead>
+<tbody>
+<tr><td>\(\sum_l\)</td><td>对所有能级 \(l\) 求和</td></tr>
+<tr><td>\(\prod_l\)</td><td>对所有能级 \(l\) 连乘</td></tr>
+<tr><td>\(\delta\)</td><td>变分：让某个量取极值的小变化</td></tr>
+<tr><td>\(\partial\)</td><td>偏导数</td></tr>
+<tr><td>\(\propto\)</td><td>正比于</td></tr>
+<tr><td>\(\ll,\gg\)</td><td>远小于、远大于</td></tr>
+<tr><td>\('\)</td><td>撇号：另一类粒子或另一个变量</td></tr>
+</tbody>
+</table>
+</div>
+
+<h3>把两个核心公式读成人话</h3>
+\[
+a_l=\omega_l e^{-\alpha-\beta\varepsilon_l}
+\]
+<p>读作：第 \(l\) 个能级上的粒子数 = 该能级的量子态数 × 玻尔兹曼权重 × 总粒子数因子。</p>
+\[
+N=e^{-\alpha}Z_1
+\]
+<p>读作：总粒子数 = 粒子数因子 × 单粒子配分函数。</p>
+
+<h3>为什么 \(\beta=1/(kT)\)、\(\alpha=-\mu/(kT)\)？</h3>
+<p>\(\alpha,\beta\) 一开始只是拉格朗日乘子，用来固定 \(N,U\)。把统计结果与热力学关系</p>
+\[
+dS=\frac1T dU+\frac pT dV-\frac{\mu}{T}dN
+\]
+<p>对比，就能确定 \(\beta=1/(kT)\)、\(\alpha=-\mu/(kT)\)。所以它们不是随便定义的常数，而是与温度、化学势对接后的参数。</p>
+
+<h3>最容易混的四对</h3>
+<ul>
+<li><b>\(a_l\) vs \(\alpha\)：</b>前者是第 \(l\) 个能级的粒子数，后者是粒子数约束的乘子。</li>
+<li><b>\(\omega_l\) vs \(\Omega\)：</b>前者是一个能级的简并度，后者是整个系统的微观状态数。</li>
+<li><b>\(Z_1\) vs \(Z\)：</b>前者是单粒子配分函数，后者是 \(N\) 粒子系统配分函数。</li>
+<li><b>\(\varepsilon_l\) vs \(E\) vs \(U\)：</b>\(\varepsilon_l\) 是单粒子能级，\(E\) 是系统总能量，\(U\) 是内能（统计平均）。</li>
+</ul>
+<div class="checkpoint"><b>检查点：符号表</b><ol><li>\(a_l\) 和 \(\alpha\) 有什么区别？</li><li>\(\omega_l\) 和 \(\Omega\) 分别是什么？</li><li>\(\beta\) 和 \(T\) 是什么关系？</li><li>\(Z_1\)、\(Z\)、\(\Xi\) 各用于什么场景？</li></ol></div>
+  </div>
+</section>
 
   
 <div class="part-head" id="toolkit">
