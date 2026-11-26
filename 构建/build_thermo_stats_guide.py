@@ -1604,6 +1604,8 @@ content["SEC_SYMBOLS"] = sec(
 <tr><td>\(\alpha\)</td><td>粒子数约束的拉格朗日乘子</td><td>由 \(\sum a_l=N\) 引入；物理上 \(\alpha=-\mu/(kT)\)</td></tr>
 <tr><td>\(\beta\)</td><td>逆温度</td><td>由能量约束引入；与热力学比较得 \(\beta=1/(kT)\)</td></tr>
 <tr><td>\(\mu\)</td><td>化学势</td><td>增加一个粒子所需的自由能代价；\(\mu=-kT\alpha\)</td></tr>
+<tr><td>\(h\)</td><td>普朗克常量</td><td>\(h=6.626\times10^{-34}\ \mathrm{J\cdot s}\)；相空间每个量子态占 \(h^3\)，热波长 \(\lambda=h/\sqrt{2\pi mkT}\) 也用它</td></tr>
+<tr><td>\(\hbar\)</td><td>约化普朗克常量</td><td>\(\hbar=h/(2\pi)=1.055\times10^{-34}\ \mathrm{J\cdot s}\)；角频率 \(\omega\) 的能量用 \(\hbar\omega\)</td></tr>
 <tr><td>\(k\)</td><td>玻尔兹曼常量</td><td>实验常数，把温度换算成能量</td></tr>
 <tr><td>\(T\)</td><td>绝对温度</td><td>热力学温度</td></tr>
 </tbody>
@@ -1621,11 +1623,13 @@ content["SEC_SYMBOLS"] = sec(
 <tr><td>\(J\)</td><td>巨势</td><td>巨正则系综 \(J=-kT\ln\Xi=-pV\)</td></tr>
 <tr><td>\(p\)</td><td>压强</td><td>\(p=-(∂F/∂V)_T\) 或 \(p=(1/β)∂_V\ln\Xi\)</td></tr>
 <tr><td>\(V\)</td><td>体积</td><td>系统给定</td></tr>
-<tr><td>\(H\)</td><td>焓</td><td>\(H=U+pV\)</td></tr>
+<tr><td>\(H\)</td><td>焓（热力学）；也常表示哈密顿量</td><td>热力学 \(H=U+pV\)；量子力学 \(H\psi=E\psi\)</td></tr>
 <tr><td>\(G\)</td><td>吉布斯函数</td><td>\(G=F+pV\)</td></tr>
 </tbody>
 </table>
 </div>
+
+<div class="callout gold"><b>\(h\)、\(\hbar\)、\(H\) 不是一回事：</b>\(h\) 是普朗克常量；\(\hbar=h/(2\pi)\) 是约化普朗克常量；\(H\) 在热力学中是焓，在量子力学中是哈密顿量。看到 \(\hbar\omega\) 时不要把它当成 \(h\omega\)。</div>
 
 <h3>数学记号</h3>
 <div class="table-wrap">
