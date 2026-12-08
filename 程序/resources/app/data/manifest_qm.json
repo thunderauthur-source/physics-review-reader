@@ -307,6 +307,28 @@
       "pageDir": "docs/pages/deck-6-3",
       "pagePattern": "p%04d.webp",
       "imgWidth": 1050
+    },
+    {
+      "id": "deck-7-1",
+      "kind": "deck",
+      "title": "课件 7-1 · 非简并微扰论",
+      "file": "docs/decks/deck-7-1.pdf",
+      "pages": 9,
+      "offset": 0,
+      "pageDir": "docs/pages/deck-7-1",
+      "pagePattern": "p%04d.webp",
+      "imgWidth": 1050
+    },
+    {
+      "id": "deck-7-2",
+      "kind": "deck",
+      "title": "课件 7-2 · 简并微扰论",
+      "file": "docs/decks/deck-7-2.pdf",
+      "pages": 9,
+      "offset": 0,
+      "pageDir": "docs/pages/deck-7-2",
+      "pagePattern": "p%04d.webp",
+      "imgWidth": 1050
     }
   ],
   "cards": [
@@ -631,7 +653,10 @@
       "doc": "book",
       "start": 176,
       "end": 179,
-      "printed": "164–167"
+      "printed": "164–167",
+      "deck": "deck-7-1",
+      "deckStart": 2,
+      "deckEnd": 9
     },
     {
       "id": "s72",
@@ -639,7 +664,10 @@
       "doc": "book",
       "start": 180,
       "end": 185,
-      "printed": "168–173"
+      "printed": "168–173",
+      "deck": "deck-7-2",
+      "deckStart": 2,
+      "deckEnd": 9
     }
   ],
   "problems": {
