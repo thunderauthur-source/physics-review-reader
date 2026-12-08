@@ -624,6 +624,22 @@
       "deck": "deck-6-3",
       "deckStart": 1,
       "deckEnd": 7
+    },
+    {
+      "id": "s71",
+      "label": "§7.1 非简并微扰论",
+      "doc": "book",
+      "start": 176,
+      "end": 179,
+      "printed": "164–167"
+    },
+    {
+      "id": "s72",
+      "label": "§7.2 简并微扰论",
+      "doc": "book",
+      "start": 180,
+      "end": 185,
+      "printed": "168–173"
     }
   ],
   "problems": {

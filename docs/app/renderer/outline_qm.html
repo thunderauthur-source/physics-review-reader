@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="generator" content="量子力学复习提纲 构建脚本 build.py · 2026-10-23 16:15">
-<title>量子力学 · 复习提纲（第1–4章）</title>
+<title>量子力学 · 复习提纲（第1–5、7章）</title>
 <style>
   :root {
     --bg:#fbf5fb; --card:#fffdfe; --text:#3b3350; --muted:#8a7c9e;
@@ -291,6 +291,26 @@
   .ex-type .feat b { color:var(--text); font-weight:600; }
   .ex-type ul { margin:4px 0 0 18px; font-size:.91em; }
   .ex-type li { margin:2px 0; }
+
+  /* ============ NEW CHAPTER SELF-TEST ============ */
+  .qgroup {
+    margin:20px 0 8px; font-size:1.02em; font-weight:700; color:var(--q);
+    border-left:3px solid var(--q); padding-left:9px;
+  }
+  .q-card {
+    background:var(--card); border:1px solid var(--line); border-left:3px solid var(--q);
+    border-radius:9px; margin-bottom:8px; padding:0 15px;
+  }
+  .q-card > summary {
+    list-style:none; cursor:pointer; padding:12px 2px;
+    font-size:.92em; font-weight:600; line-height:1.55;
+  }
+  .q-card > summary::-webkit-details-marker { display:none; }
+  .q-card > summary::before { content:'▸'; color:var(--q); margin-right:7px; }
+  .q-card[open] > summary::before { content:'▾'; }
+  .q-card[open] > summary { border-bottom:1px dashed var(--line); }
+  .q-card .q-answer { padding:9px 2px 13px; font-size:.9em; color:var(--text); }
+  .q-card .q-answer p + p { margin-top:6px; }
 
   .note {
     background:var(--card); border:1px solid var(--line); border-radius:9px;
@@ -1393,13 +1413,13 @@ body.dark .b-full a.kp:hover { background: rgba(157, 131, 224, .18); }
 <div class="hero">
   <p class="kicker">Quantum Mechanics · Study Notes</p>
   <h1>量子力学 · 复习提纲</h1>
-  <p class="sub">专题：量子力学的诞生 &nbsp;·&nbsp; 概率论 &nbsp;·&nbsp; 第1章 波函数 &nbsp;·&nbsp; 第2章 定态薛定谔方程 &nbsp;·&nbsp; 第3章 形式理论 &nbsp;·&nbsp; 第4章 三维空间中的量子力学</p>
+  <p class="sub">专题：量子力学的诞生 &nbsp;·&nbsp; 概率论 &nbsp;·&nbsp; 第1章 波函数 &nbsp;·&nbsp; 第2章 定态薛定谔方程 &nbsp;·&nbsp; 第3章 形式理论 &nbsp;·&nbsp; 第4章 三维空间中的量子力学 &nbsp;·&nbsp; 第5章 全同粒子 &nbsp;·&nbsp; 第7章 微扰理论</p>
   <p class="info">
     Griffiths《Introduction to Quantum Mechanics》Second Edition 中文译本 · 机械工业出版社<br>
     按「物理图像 → 推导脉络 → 关键结论 → 易错点」组织 · 每节标注原书页码与对应课件
   </p>
   <a class="hw-entry" href="homework_solutions.html" target="_blank" rel="noopener">
-    📚 作业与题解 · 六份 <span class="arr">↗</span>
+    📚 作业与题解 · 十份 <span class="arr">↗</span>
   </a>
   <a class="hw-entry" href="hydrogen_clouds.html" target="_blank" rel="noopener">
     🌫 氢原子电子云 · 五种轨道 <span class="arr">↗</span>
@@ -1459,11 +1479,22 @@ body.dark .b-full a.kp:hover { background: rgba(157, 131, 224, .18); }
   <a href="#s41">4.1 球坐标系中的薛定谔方程</a>
   <a href="#s42">4.2 氢原子</a>
   <a href="#s43">4.3 角动量</a>
+  <a href="#s44a">4.4 自旋 1/2 与泡利矩阵</a>
+  <a href="#s44b">4.4 磁场、SG 与角动量合成</a>
+  <div class="side-h">CH.5 全同粒子</div>
+  <a href="#s51a">5.1 两体约化与质心</a>
+  <a href="#s51b">5.1 全同粒子与交换力</a>
+  <a href="#s52">5.2 原子</a>
+  <a href="#s53">5.3 固体</a>
+  <div class="side-h">CH.7 微扰理论</div>
+  <a href="#s71">7.1 非简并微扰</a>
+  <a href="#s72">7.2 简并微扰</a>
   <div class="side-h">速查 · 考点</div>
   <a href="#fx">公式速查表</a>
   <a href="#ex">考点与习题归类</a>
+  <a href="#quiz">新增章节自测</a>
   <div class="side-h">拓展 · 题解 / 图像</div>
-  <a href="homework_solutions.html" target="_blank" rel="noopener">📚 作业与题解 · 六份 ↗</a>
+  <a href="homework_solutions.html" target="_blank" rel="noopener">📚 作业与题解 · 十份 ↗</a>
   <a href="hydrogen_clouds.html" target="_blank" rel="noopener">🌫 氢原子电子云 · 五种轨道 ↗</a>
 </nav>
 
@@ -6852,7 +6883,7 @@ body.dark .b-full a.kp:hover { background: rgba(157, 131, 224, .18); }
 <!-- ══════════════ 第4章 ══════════════ -->
 <div class="chap chap4" id="ch4" style="background:linear-gradient(135deg,#edf9e8,#f8fdf5);color:#3d7d45">
   <span class="cn">CH.4</span> 三维空间中的量子力学
-  <span class="cm">3 节 · 球坐标、氢原子与角动量</span>
+  <span class="cm">5 节 · 球坐标、氢原子、角动量与自旋</span>
 </div>
 
 <!-- 4.1 -->
@@ -7567,7 +7598,7 @@ body.dark .b-full a.kp:hover { background: rgba(157, 131, 224, .18); }
   </div>
   <div class="cbody">
     <div class="meta">
-      <a class="loc" data-doc="book" data-page="118" data-end="128" data-printed="106–116" href="#" title="原书 §4.3，pp.106–116（PDF 第 118–128 页）">原书 §4.3，pp.106–116</a>
+      <a class="loc" data-doc="book" data-page="118" data-end="123" data-printed="106–111" href="#" title="原书 §4.3，pp.106–111（PDF 第 118–123 页）">原书 §4.3，pp.106–111</a>
       <span class="dot">·</span>
       <a class="loc" data-doc="deck-5-3" data-page="1" data-end="11" data-printed="1–11" href="#" title="课件 5-3（第 1–11 页）">课件 5-3（p01–p11）</a>
     </div>
@@ -7706,7 +7737,7 @@ body.dark .b-full a.kp:hover { background: rgba(157, 131, 224, .18); }
             <div class="step-body">
               <p>定义</p>
               \[ L_\pm=L_x\pm iL_y. \]
-              <p>注意 \(L_-\) 不是 \(L_+\) 的厄密共轭？实际上 \(L_+^\dagger=L_-\)，它们是互为伴随的。</p>
+              <p>注意：这一步只说明共轭关系。\(L_+\) 和 \(L_-\) 本身都不是厄密算符，但互为厄密共轭：\(L_+^\dagger=L_-\)，\(L_-^\dagger=L_+\)。下一步的 \([L_z,L_\pm]\) 才是对易关系。</p>
             </div>
           </li>
           <li class="step">
@@ -7894,6 +7925,882 @@ body.dark .b-full a.kp:hover { background: rgba(157, 131, 224, .18); }
 </article>
 
 
+<!-- ══════════════ §4.4 自旋 ══════════════ -->
+<article class="card c4" id="s44a">
+  <div class="chead" onclick="foldCard(event,this)">
+    <span class="secnum">§4.4</span>
+    <h3>自旋 1/2 与泡利矩阵 <span class="tag">课件 5-4</span></h3>
+    <div class="mark" onclick="markDone(event,this)">✓</div>
+    <span class="caret">▼</span>
+  </div>
+  <div class="cbody">
+    <div class="meta">
+      <a class="loc" data-doc="book" data-page="124" data-end="132" data-printed="112–120" href="#" title="原书 §4.4.1，pp.112–120（PDF 第 124–132 页）">原书 §4.4.1，pp.112–120</a>
+      <span class="dot">·</span>
+      <a class="loc" data-doc="deck-5-4" data-page="1" data-end="8" data-printed="1–8" href="#" title="课件 5-4（第 1–8 页）">课件 5-4（p01–p08）</a>
+    </div>
+
+    <div class="blk b-img">
+      <h4>物理图像</h4>
+      <p><b>自旋不是“电子小球在自转”</b>。它是粒子的一种内禀角动量：没有对应的空间波函数，不能用 \(r,\theta,\phi\) 写出，也不会因为粒子运动而改变。电子、质子、中子都是自旋 \(1/2\)；光子自旋 1；π 介子自旋 0。</p>
+      <p>自旋 \(1/2\) 的希尔伯特空间只有二维：两个基矢 \(\chi_+\)（自旋向上）和 \(\chi_-\)（自旋向下）。这使它成为量子力学里最简单的“非平庸”系统：所有测量、概率、矩阵、不确定性都能在一个 \(2\times2\) 矩阵里算清楚。</p>
+      <p>斯特恩-格拉赫实验是它的直接证据：银原子束穿过非均匀磁场后分成两束，而不是连续的一片。这说明自旋的 \(z\) 分量只有两个可能值，不是经典磁矩的连续取向。</p>
+    </div>
+
+    <div class="blk b-key">
+      <h4>先记住这套代数</h4>
+      <div class="concl">
+        <p>自旋算符满足与轨道角动量相同的对易关系：</p>
+        \[ [S_i,S_j]=i\hbar\varepsilon_{ijk}S_k,\qquad [S^2,S_i]=0. \]
+        <p>共同本征态记作 \(|s,m\rangle\)：</p>
+        \[ S^2|s,m\rangle=\hbar^2s(s+1)|s,m\rangle,\qquad S_z|s,m\rangle=\hbar m|s,m\rangle, \]
+        \[ m=-s,-s+1,\ldots,s-1,s. \]
+        <p>与轨道角动量不同，\(s\) 可以是半整数。电子 \(s=1/2\)，所以 \(m=\pm1/2\)。</p>
+      </div>
+    </div>
+
+    <details class="blk b-deriv" data-hint="先自己想一遍再展开">
+      <summary>推导脉络</summary>
+      <div class="dbody">
+        <ol>
+          <li><b>二维基</b>：取 \(\chi_+=(1,0)^T\)、\(\chi_-=(0,1)^T\)，任意态 \(\chi=(a,b)^T=a\chi_++b\chi_-\)。</li>
+          <li><b>归一化</b>：\(|a|^2+|b|^2=1\)；\(|a|^2\)、\(|b|^2\) 分别是测到 \(S_z=+\hbar/2\)、\(-\hbar/2\) 的概率。</li>
+          <li><b>\(S^2\)</b>：两个基态都有 \(S^2=(3/4)\hbar^2\)，所以 \(S^2=\frac{3\hbar^2}{4}I\)。</li>
+          <li><b>\(S_z\)</b>：在基底下是对角矩阵 \(\frac{\hbar}{2}\mathrm{diag}(1,-1)\)。</li>
+          <li><b>升降算符</b>：\(S_\pm=S_x\pm iS_y\)，满足 \(S_+\chi_-=\hbar\chi_+\)、\(S_-\chi_+=\hbar\chi_-\)、\(S_+\chi_+=S_-\chi_-=0\)。</li>
+          <li><b>从升降算符反推</b>：\(S_x=(S_++S_-)/2\)，\(S_y=(S_+-S_-)/(2i)\)，得到两个非对角矩阵。</li>
+          <li><b>泡利矩阵</b>：提出因子 \(\hbar/2\)，\(\mathbf S=(\hbar/2)\boldsymbol\sigma\)，三个 \(\sigma\) 就是泡利矩阵。</li>
+          <li><b>测量 \(S_x\)</b>：解 \(S_x\) 的本征方程，本征值仍是 \(\pm\hbar/2\)，本征矢是 \((1,\pm1)^T/\sqrt2\)。</li>
+          <li><b>概率</b>：把态按目标算符的本征矢展开，系数模平方就是概率；例如测 \(S_x\) 用 \(\chi_\pm^{(x)}\) 展开。</li>
+          <li><b>期望值</b>：\(\langle S_i\rangle=\chi^\dagger S_i\chi\)。矩阵元算完后，结果一定是实数。</li>
+        </ol>
+      </div>
+    </details>
+
+    <div class="blk b-key">
+      <h4>矩阵与泡利矩阵</h4>
+      <div class="concl">
+        \[ \chi=\begin{pmatrix}a\\b\end{pmatrix},\qquad \chi_+=\begin{pmatrix}1\\0\end{pmatrix},\qquad \chi_-=\begin{pmatrix}0\\1\end{pmatrix}. \]
+        \[ S^2=\frac{3\hbar^2}{4}I,\qquad S_z=\frac{\hbar}{2}\begin{pmatrix}1&0\\0&-1\end{pmatrix}, \]
+        \[ S_x=\frac{\hbar}{2}\begin{pmatrix}0&1\\1&0\end{pmatrix},\qquad S_y=\frac{\hbar}{2}\begin{pmatrix}0&-i\\i&0\end{pmatrix}. \]
+        \[ \sigma_x=\begin{pmatrix}0&1\\1&0\end{pmatrix},\quad \sigma_y=\begin{pmatrix}0&-i\\i&0\end{pmatrix},\quad \sigma_z=\begin{pmatrix}1&0\\0&-1\end{pmatrix}, \]
+        \[ \mathbf S=\frac{\hbar}{2}\boldsymbol\sigma,\qquad \sigma_i\sigma_j=\delta_{ij}I+i\varepsilon_{ijk}\sigma_k. \]
+        <p>最后一条是泡利矩阵的乘积规则；它也说明 \(\sigma_x^2=\sigma_y^2=\sigma_z^2=I\)，但任意两个不同方向的泡利矩阵不对易。</p>
+      </div>
+    </div>
+
+    <div class="blk b-img">
+      <h4>一个必须会算的例子</h4>
+      <p>设粒子处于</p>
+      \[ \chi=\frac{1}{\sqrt6}\begin{pmatrix}1+i\\2\end{pmatrix}. \]
+      <p>测 \(S_z\)：</p>
+      \[ P\left(S_z=+\frac{\hbar}{2}\right)=\frac{|1+i|^2}{6}=\frac13,\qquad P\left(S_z=-\frac{\hbar}{2}\right)=\frac{4}{6}=\frac23. \]
+      <p>测 \(S_x\)：先把 \(\chi\) 按 \(S_x\) 的本征矢 \(\chi_\pm^{(x)}=(1,\pm1)^T/\sqrt2\) 展开，得</p>
+      \[ P\left(S_x=+\frac{\hbar}{2}\right)=\frac56,\qquad P\left(S_x=-\frac{\hbar}{2}\right)=\frac16. \]
+      <p>期望值可以直接用矩阵算：</p>
+      \[ \langle S_x\rangle=\chi^\dagger S_x\chi=\frac{\hbar}{3}. \]
+    </div>
+
+    <div class="blk b-warn">
+      <h4>易错点</h4>
+      <ul>
+        <li><b>不要写“自旋向上/向下的波函数”</b>：\(\chi_\pm\) 是二维旋量，不是 \(\psi(x)\)。只有加上空间部分才写成 \(\psi(\mathbf r)\chi\)。</li>
+        <li><b>\(S^2\neq S_z^2\)</b>：\(S^2=(3/4)\hbar^2I\)，而 \(S_z^2=(\hbar^2/4)I\)。自旋长度平方与“沿 z 的分量平方”不是一回事。</li>
+        <li><b>\(S_x\) 的本征态不是 \(\chi_\pm\)</b>：测 \(S_x\) 前必须换到 \(S_x\) 基底；直接把 \(a,b\) 当 \(S_x\) 概率是常见错误。</li>
+        <li><b>概率要用模平方</b>：\(a,b\) 可以是复数；\(|a+b|^2\) 不能拆成 \(|a|^2+|b|^2\)。</li>
+        <li><b>矩阵乘法顺序</b>：\(\chi^\dagger S_i\chi\) 是 \(1\times2\)、\(2\times2\)、\(2\times1\) 的乘积，结果是数，不是矩阵。</li>
+      </ul>
+    </div>
+
+    <div class="blk b-key">
+      <h4>代表题</h4>
+      <ul>
+        <li><b>习题 4.26</b>：验证自旋矩阵满足角动量对易关系，并证明泡利矩阵乘积规则。</li>
+        <li><b>习题 4.27</b>：给 \(\chi=A(3i,4)^T\)，求归一化、\(\langle S_x\rangle,\langle S_y\rangle,\langle S_z\rangle\) 和不确定度。</li>
+        <li><b>习题 4.29</b>：求 \(S_y\) 的本征值、本征矢，以及一般态测 \(S_y\) 的概率。</li>
+        <li><b>习题 4.30</b>：求沿任意方向 \(\hat r\) 的自旋矩阵 \(S_r\) 的本征值与本征旋量。</li>
+      </ul>
+    </div>
+  </div>
+</article>
+
+<!-- ══════════════ §4.4 磁场、SG 与角动量合成 ══════════════ -->
+<article class="card c4" id="s44b">
+  <div class="chead" onclick="foldCard(event,this)">
+    <span class="secnum">§4.4</span>
+    <h3>磁场中的自旋、斯特恩-格拉赫与角动量合成 <span class="tag">课件 5-4</span></h3>
+    <div class="mark" onclick="markDone(event,this)">✓</div>
+    <span class="caret">▼</span>
+  </div>
+  <div class="cbody">
+    <div class="meta">
+      <a class="loc" data-doc="book" data-page="130" data-end="139" data-printed="118–127" href="#" title="原书 §4.4.2–4.4.5，pp.118–127（PDF 第 130–139 页）">原书 §4.4.2–4.4.5，pp.118–127</a>
+      <span class="dot">·</span>
+      <a class="loc" data-doc="deck-5-4" data-page="9" data-end="15" data-printed="9–15" href="#" title="课件 5-4（第 9–15 页）">课件 5-4（p09–p15）</a>
+    </div>
+
+    <div class="blk b-img">
+      <h4>物理图像</h4>
+      <p>带电粒子的自旋像一个磁偶极子：磁矩 \(\boldsymbol\mu=\gamma\mathbf S\)。放进磁场后，能量变成 \(H=-\boldsymbol\mu\cdot\mathbf B=-\gamma\mathbf S\cdot\mathbf B\)。自旋不是“被磁场拉着转”，而是它的量子态按这个哈密顿量演化，期望值做拉莫尔进动。</p>
+      <p>如果磁场不均匀，磁偶极子还会受到净力 \(\mathbf F=\nabla(\boldsymbol\mu\cdot\mathbf B)\)。斯特恩-格拉赫装置利用这个力把不同 \(S_z\) 的原子束分开；银原子分成两束，直接显示 \(s=1/2\) 的量子化。</p>
+    </div>
+
+    <figure class="qfig">
+      <img src="qm6/larmor.webp" alt="自旋期望值 S 绕 z 轴做拉莫尔进动的圆锥示意">
+      <figcaption>拉莫尔进动：\(\langle\mathbf S\rangle\) 与 \(z\) 轴夹角固定，绕磁场方向以 \(\omega=\gamma B_0\) 进动。</figcaption>
+    </figure>
+
+    <div class="blk b-key">
+      <h4>磁场中的自旋</h4>
+      <div class="concl">
+        <p>取 \(\mathbf B=B_0\hat k\)，则</p>
+        \[ H=-\gamma B_0S_z=-\frac{\gamma B_0\hbar}{2}\begin{pmatrix}1&0\\0&-1\end{pmatrix}. \]
+        <p>本征态仍是 \(\chi_\pm\)，能量为</p>
+        \[ E_\pm=\mp\frac{\gamma B_0\hbar}{2}. \]
+        <p>若初始态为 \(\chi(0)=(\cos(\alpha/2),\sin(\alpha/2))^T\)，则</p>
+        \[ \chi(t)=\begin{pmatrix}\cos(\alpha/2)e^{i\gamma B_0t/2}\\ \sin(\alpha/2)e^{-i\gamma B_0t/2}\end{pmatrix}, \]
+        \[ \langle S_x\rangle=\frac{\hbar}{2}\sin\alpha\cos(\gamma B_0t),\quad \langle S_y\rangle=-\frac{\hbar}{2}\sin\alpha\sin(\gamma B_0t),\quad \langle S_z\rangle=\frac{\hbar}{2}\cos\alpha. \]
+        <p>进动角频率 \(\omega=\gamma B_0\)；\(\alpha\) 是 \(\langle\mathbf S\rangle\) 与 \(z\) 轴的固定夹角。</p>
+      </div>
+    </div>
+
+    <details class="blk b-deriv" data-hint="先写哈密顿量，再解两能级方程">
+      <summary>推导脉络：从磁矩到进动</summary>
+      <div class="dbody">
+        <ol>
+          <li><b>磁矩</b>：\(\boldsymbol\mu=\gamma\mathbf S\)，\(\gamma\) 为旋磁比；电子 \(\gamma<0\)。</li>
+          <li><b>塞曼能量</b>：\(H=-\boldsymbol\mu\cdot\mathbf B=-\gamma\mathbf S\cdot\mathbf B\)。</li>
+          <li><b>沿 z 的均匀场</b>：\(H=-\gamma B_0S_z\)，与 \(S_z\) 对易，所以 \(\chi_\pm\) 是能量本征态。</li>
+          <li><b>能级</b>：\(E_\pm=\mp\gamma B_0\hbar/2\)。自旋平行/反平行于磁场时能量不同。</li>
+          <li><b>含时演化</b>：每个分量乘 \(e^{-iE_\pm t/\hbar}\)，得到两个相反相位的因子。</li>
+          <li><b>期望值</b>：代入 \(\chi(t)^\dagger S_i\chi(t)\)，得到 \(\sin\alpha\cos\omega t\)、\(-\sin\alpha\sin\omega t\)、\(\cos\alpha\)。</li>
+          <li><b>几何意义</b>：\(\langle\mathbf S\rangle\) 的长度不变，绕 \(z\) 轴转，夹角 \(\alpha\) 不变——经典陀螺式进动。</li>
+          <li><b>量子与经典的区别</b>：这里进动的是<b>期望值</b>；单次测量 \(S_x\) 仍只给 \(\pm\hbar/2\)。</li>
+        </ol>
+      </div>
+    </details>
+
+    <div class="blk b-img">
+      <h4>斯特恩-格拉赫：从力到两条束</h4>
+      <p>非均匀场取</p>
+      \[ \mathbf B(x,y,z)=-\alpha x\,\hat i+(B_0+\alpha z)\hat k. \]
+      <p>原子受到的净力为</p>
+      \[ \mathbf F=\gamma\alpha(-S_x\hat i+S_z\hat k). \]
+      <p>由于 \(S_x\) 绕 \(B_0\) 快速振荡、平均为零，净偏转沿 \(z\)：</p>
+      \[ F_z=\gamma\alpha S_z. \]
+      <p>所以 \(S_z\) 的两个本征值给出两条束；一般自旋 \(s\) 会分成 \(2s+1\) 条。</p>
+    </div>
+
+    <figure class="qfig">
+      <img src="qm6/stern_gerlach.webp" alt="斯特恩-格拉赫装置：银原子束经过非均匀磁场后分成自旋向上和向下两束">
+      <figcaption>斯特恩-格拉赫装置。经典磁矩应给出连续带，实验只看到两条分离的束，说明 \(S_z\) 量子化。</figcaption>
+    </figure>
+
+    <details class="blk b-deriv" data-hint="经典力和量子相位两种算法要能对应">
+      <summary>推导脉络：SG 的量子计算</summary>
+      <div class="dbody">
+        <ol>
+          <li><b>分段哈密顿量</b>：\(t<0\)、\(0\le t\le T\)、\(t>T\) 三段，只在磁场区 \(H=-\gamma(B_0+\alpha z)S_z\)。</li>
+          <li><b>初始态</b>：\(\chi(0)=a\chi_++b\chi_-\)。</li>
+          <li><b>演化</b>：在磁场区内，两个分量分别获得相位 \(e^{\mp i\gamma(B_0+\alpha z)t/2}\)。</li>
+          <li><b>动量踢</b>：相位对 \(z\) 的梯度给动量；自旋向上、向下获得相反动量 \(p_z=\pm\alpha\gamma T\hbar/2\)。</li>
+          <li><b>结果</b>：两支在空间上分开，位置分布对应 \(S_z\) 的两个本征值。</li>
+          <li><b>测量意义</b>：SG 既是“制备自旋态”的工具，也是“测量自旋分量”的模型；挡住一支就得到偏振态。</li>
+        </ol>
+      </div>
+    </details>
+
+    <div class="blk b-key">
+      <h4>两个自旋 1/2 的角动量合成</h4>
+      <div class="concl">
+        <p>总自旋 \(\mathbf S=\mathbf S_1+\mathbf S_2\)，总磁量子数 \(m=m_1+m_2\)。四个乘积态分成三重态和单态：</p>
+        \[ |1,1\rangle=|\uparrow\uparrow\rangle,\quad |1,0\rangle=\frac{1}{\sqrt2}(|\uparrow\downarrow\rangle+|\downarrow\uparrow\rangle),\quad |1,-1\rangle=|\downarrow\downarrow\rangle, \]
+        \[ |0,0\rangle=\frac{1}{\sqrt2}(|\uparrow\downarrow\rangle-|\downarrow\uparrow\rangle). \]
+        <p>总自旋平方的本征值：三重态 \(S^2=2\hbar^2\)（\(s=1\)），单态 \(S^2=0\)（\(s=0\)）。一般耦合写成</p>
+        \[ |s,m\rangle=\sum_{m_1+m_2=m}C^{s,m}_{s_1,m_1;s_2,m_2}|s_1,m_1\rangle|s_2,m_2\rangle. \]
+        <p>系数 \(C\) 就是 Clebsch-Gordan 系数；它们保证总角动量的本征值正确，并保持归一化。</p>
+      </div>
+    </div>
+
+    <div class="blk b-warn">
+      <h4>易错点</h4>
+      <ul>
+        <li><b>进动频率的符号</b>：\(\omega=\gamma B_0\)，电子的 \(\gamma<0\)，所以实际转向与正电荷相反；写大小的时候再取绝对值。</li>
+        <li><b>SG 测的是自旋分量，不是“自旋大小”</b>：它把 \(S_z=\pm\hbar/2\) 分开，不直接测 \(S^2\)。</li>
+        <li><b>“自旋向上”依赖坐标轴</b>：沿 \(z\) 的 \(\chi_+\) 沿 \(x\) 测量仍是一半一半。</li>
+        <li><b>三重态/单态的对称性</b>：三重态自旋对称，单态自旋反对称；与空间波函数的对称性要配合，不能只看自旋。</li>
+        <li><b>CG 系数不能漏项</b>：\(m=m_1+m_2\) 的每一项都要写；系数平方和必须为 1。</li>
+      </ul>
+    </div>
+
+    <div class="blk b-key">
+      <h4>代表题</h4>
+      <ul>
+        <li><b>习题 4.32–4.34</b>：磁场中的自旋演化、拉莫尔频率与期望值。</li>
+        <li><b>习题 4.35–4.37</b>：斯特恩-格拉赫装置中的相位、动量踢与束分裂。</li>
+        <li><b>习题 4.46–4.51</b>：两个自旋的耦合、三重态/单态与 CG 系数。</li>
+        <li><b>课件例题</b>：p09–p10 的进动推导、p11–p12 的 SG 量子计算、p13–p15 的角动量合成。</li>
+      </ul>
+    </div>
+  </div>
+</article>
+
+<!-- ══════════════ 第5章 全同粒子 ══════════════ -->
+<div class="chap" id="ch5" style="background:linear-gradient(135deg,#e8f3fb,#f6fbff);color:#315d8a">
+  <span class="cn">CH.5</span> 全同粒子
+  <span class="cm">3 节 · 双粒子、原子与固体</span>
+</div>
+
+<article class="card c4" id="s51a">
+  <div class="chead" onclick="foldCard(event,this)">
+    <span class="secnum">§5.1</span>
+    <h3>双粒子体系：质心、相对坐标与约化质量 <span class="tag">课件 6-1</span></h3>
+    <div class="mark" onclick="markDone(event,this)">✓</div>
+    <span class="caret">▼</span>
+  </div>
+  <div class="cbody">
+    <div class="meta">
+      <a class="loc" data-doc="book" data-page="144" data-end="147" data-printed="132–135" href="#" title="原书 §5.1 开头，pp.132–135（PDF 第 144–147 页）">原书 §5.1，pp.132–135</a>
+      <span class="dot">·</span>
+      <a class="loc" data-doc="deck-6-1" data-page="1" data-end="6" data-printed="1–6" href="#" title="课件 6-1（第 1–6 页）">课件 6-1（p01–p06）</a>
+    </div>
+
+    <div class="blk b-img">
+      <h4>物理图像</h4>
+      <p>两个粒子的波函数是 \(\Psi(\mathbf r_1,\mathbf r_2,t)\)，不是两个单粒子波函数的简单相加。哈密顿量包含两个动能项和相互作用 \(V(\mathbf r_1,\mathbf r_2)\)；只有相互作用只依赖相对距离 \(r=|\mathbf r_1-\mathbf r_2|\) 时，问题才能干净地拆成“质心运动 + 相对运动”。</p>
+      <p>质心像一个总质量为 \(M=m_1+m_2\) 的自由粒子；相对运动像一个质量为约化质量 \(\mu=m_1m_2/M\) 的粒子，在势 \(V(r)\) 中运动。两体问题因此化成一个等效的单体问题。</p>
+    </div>
+
+    <figure class="qfig">
+      <img src="qm6/two_body_coords.webp" alt="两粒子的位置 r1、r2，质心 R 与相对坐标 r=r1-r2">
+      <figcaption>质心坐标 \(\mathbf R\) 与相对坐标 \(\mathbf r=\mathbf r_1-\mathbf r_2\)。相互作用只依赖 \(r\) 时，质心部分与相对部分分离。</figcaption>
+    </figure>
+
+    <div class="blk b-key">
+      <h4>核心公式</h4>
+      <div class="concl">
+        \[ H=-\frac{\hbar^2}{2m_1}\nabla_1^2-\frac{\hbar^2}{2m_2}\nabla_2^2+V(\mathbf r_1,\mathbf r_2). \]
+        <p>定义总质量 \(M=m_1+m_2\)、质心 \(\mathbf R=(m_1\mathbf r_1+m_2\mathbf r_2)/M\)、相对坐标 \(\mathbf r=\mathbf r_1-\mathbf r_2\)，则</p>
+        \[ \mathbf r_1=\mathbf R+\frac{m_2}{M}\mathbf r,\qquad \mathbf r_2=\mathbf R-\frac{m_1}{M}\mathbf r, \]
+        \[ \mu=\frac{m_1m_2}{m_1+m_2},\qquad H=-\frac{\hbar^2}{2M}\nabla_R^2-\frac{\hbar^2}{2\mu}\nabla_r^2+V(\mathbf r). \]
+        <p>分离变量 \(\psi(\mathbf r_1,\mathbf r_2)=\psi_R(\mathbf R)\psi_r(\mathbf r)\)，总能量</p>
+        \[ E=E_R+E_r,\qquad -\frac{\hbar^2}{2\mu}\nabla_r^2\psi_r+V(r)\psi_r=E_r\psi_r. \]
+      </div>
+    </div>
+
+    <details class="blk b-deriv" data-hint="先做坐标变换，再看动能如何变">
+      <summary>推导脉络</summary>
+      <div class="dbody">
+        <ol>
+          <li><b>两体方程</b>：\(i\hbar\partial_t\Psi=H\Psi\)，归一化 \(\int|\Psi|^2d^3r_1d^3r_2=1\)。</li>
+          <li><b>定态</b>：势不显含时间时，\(\Psi=\psi(\mathbf r_1,\mathbf r_2)e^{-iEt/\hbar}\)。</li>
+          <li><b>坐标变换</b>：用 \(\mathbf R\) 和 \(\mathbf r\) 代替 \(\mathbf r_1,\mathbf r_2\)；这是线性变换，雅可比为 1。</li>
+          <li><b>梯度变换</b>：\(\nabla_1=(\mu/m_2)\nabla_R+\nabla_r\)，\(\nabla_2=(\mu/m_1)\nabla_R-\nabla_r\)。</li>
+          <li><b>动能合并</b>：两个动能项变成 \(-\hbar^2\nabla_R^2/(2M)-\hbar^2\nabla_r^2/(2\mu)\)。</li>
+          <li><b>分离变量</b>：若 \(V=V(r)\)，方程两边分别只依赖 \(R\) 和 \(r\)，分离常数就是 \(E_R\) 与 \(E_r\)。</li>
+          <li><b>质心部分</b>：自由粒子方程，解为平面波，能量 \(E_R=\hbar^2K^2/(2M)\)。</li>
+          <li><b>相对部分</b>：等效单体方程，质量换成 \(\mu\)，势仍是 \(V(r)\)。</li>
+          <li><b>氢原子修正</b>：把电子质量 \(m\) 换成 \(\mu=mM/(m+M)\)，结合能修正约 \(m/M\approx5.4\times10^{-4}\)（0.055%）。</li>
+        </ol>
+      </div>
+    </details>
+
+    <div class="blk b-warn">
+      <h4>易错点</h4>
+      <ul>
+        <li><b>约化质量不是 \(m_1+m_2\)</b>：\(\mu=m_1m_2/(m_1+m_2)\)，总质量才是 \(M=m_1+m_2\)。</li>
+        <li><b>质心坐标的权重</b>：\(\mathbf R\) 用质量加权；不要写成 \((\mathbf r_1+\mathbf r_2)/2\)（除非两质量相等）。</li>
+        <li><b>分离的条件</b>：只有 \(V\) 只依赖相对距离时才严格分离；外场会破坏质心自由运动。</li>
+        <li><b>归一化</b>：变换到 \(R,r\) 后雅可比为 1，但波函数仍是六维归一化，不要漏掉相对坐标的体积元。</li>
+        <li><b>约化质量修正很小</b>：氢原子中电子质量远小于质子，所以常用 \(m\) 代替 \(\mu\) 是很好的近似；但不能在精密光谱中忽略。</li>
+      </ul>
+    </div>
+
+    <div class="blk b-key">
+      <h4>代表题</h4>
+      <ul>
+        <li><b>习题 5.1</b>：证明质心/相对坐标变换，把两体方程化为质心自由运动加等效单体方程。</li>
+        <li><b>习题 5.2</b>：用约化质量修正氢原子结合能、红蓝线波长差、电子偶素和 μ 子氢。</li>
+        <li><b>习题 5.3</b>：用约化质量解释 HCl 同位素振动光谱的双线结构。</li>
+        <li><b>课件 6-1 p03–p06</b>：中心力两体问题的完整坐标变换与氢原子约化质量修正。</li>
+      </ul>
+    </div>
+  </div>
+</article>
+
+<article class="card c4" id="s51b">
+  <div class="chead" onclick="foldCard(event,this)">
+    <span class="secnum">§5.1</span>
+    <h3>全同粒子、交换力与自旋统计 <span class="tag">课件 6-1</span></h3>
+    <div class="mark" onclick="markDone(event,this)">✓</div>
+    <span class="caret">▼</span>
+  </div>
+  <div class="cbody">
+    <div class="meta">
+      <a class="loc" data-doc="book" data-page="146" data-end="150" data-printed="134–138" href="#" title="原书 §5.1.1–5.1.2，pp.134–138（PDF 第 146–150 页）">原书 §5.1.1–5.1.2，pp.134–138</a>
+      <span class="dot">·</span>
+      <a class="loc" data-doc="deck-6-1" data-page="7" data-end="17" data-printed="7–17" href="#" title="课件 6-1（第 7–17 页）">课件 6-1（p07–p17）</a>
+    </div>
+
+    <div class="blk b-img">
+      <h4>物理图像</h4>
+      <p>两个电子没有“1 号电子”和“2 号电子”的标签。交换两个粒子后，概率分布不能变；对波函数来说，只允许整体乘一个相位。交换两次回到原状态，所以这个相位只能是 \(+1\) 或 \(-1\)。</p>
+      <p>于是全同粒子分成两类：<b>玻色子</b>（整数自旋，交换对称）和<b>费米子</b>（半整数自旋，交换反对称）。费米子的反对称性直接给出泡利不相容原理；两个电子不能占据完全相同的单粒子态。</p>
+    </div>
+
+    <div class="blk b-key">
+      <h4>对称化波函数</h4>
+      <div class="concl">
+        <p>若粒子 1 在单粒子态 \(a\)，粒子 2 在 \(b\)，可分辨粒子的波函数是 \(\psi_a(\mathbf r_1)\psi_b(\mathbf r_2)\)。全同粒子必须对称化/反对称化：</p>
+        \[ \psi_\pm(\mathbf r_1,\mathbf r_2)=\frac{1}{\sqrt2}\left[\psi_a(\mathbf r_1)\psi_b(\mathbf r_2)\pm\psi_b(\mathbf r_1)\psi_a(\mathbf r_2)\right], \]
+        <p>\(+\) 为玻色子，\(-\) 为费米子。若 \(a=b\)，费米子波函数为零：</p>
+        \[ \psi_-(\mathbf r_1,\mathbf r_2)=0\quad\Longrightarrow\quad\text{泡利不相容}. \]
+      </div>
+    </div>
+
+    <details class="blk b-deriv" data-hint="交换算符是这一节的关键">
+      <summary>推导脉络：交换算符与交换力</summary>
+      <div class="dbody">
+        <ol>
+          <li><b>交换算符</b>：\(P f(\mathbf r_1,\mathbf r_2)=f(\mathbf r_2,\mathbf r_1)\)，显然 \(P^2=1\)。</li>
+          <li><b>本征值</b>：\(P^2=1\) 给出本征值 \(+1\) 或 \(-1\)；对应对称/反对称态。</li>
+          <li><b>与 H 对易</b>：全同粒子 \(m_1=m_2\)、\(V(\mathbf r_1,\mathbf r_2)=V(\mathbf r_2,\mathbf r_1)\)，所以 \([P,H]=0\)。</li>
+          <li><b>对称性守恒</b>：若初始态是 \(P\) 的本征态，演化后仍保持同一本征值；这就是“对称性要求”。</li>
+          <li><b>交换力</b>：计算 \(\langle(\mathbf r_1-\mathbf r_2)^2\rangle\)，对称化会多出交叉项 \(\pm2|\langle a|b\rangle|^2\)。</li>
+          <li><b>符号</b>：玻色子取 \(+\)，两粒子更靠近；费米子取 \(-\)，两粒子更远离。</li>
+          <li><b>自旋</b>：总波函数 = 空间部分 × 自旋部分。电子是费米子，总波函数反对称；自旋单态（反对称）配空间对称（成键），自旋三重态（对称）配空间反对称（反键）。</li>
+          <li><b>注意</b>：交换力不是新的基本相互作用，而是对称化要求带来的量子统计效应。</li>
+        </ol>
+      </div>
+    </details>
+
+    <figure class="qfig">
+      <img src="qm6/exchange_force.webp" alt="两个质子与两个电子的对称和反对称构型：对称构型表现为吸引，反对称构型表现为排斥">
+      <figcaption>交换力的示意图：对称空间构型（玻色子或自旋单态）使电子云在中间堆积，表现为吸引；反对称构型（自旋三重态）在中间出现节点，表现为排斥。</figcaption>
+    </figure>
+
+    <div class="blk b-key">
+      <h4>自旋单态与三重态</h4>
+      <div class="concl">
+        \[ |1,1\rangle=|\uparrow\uparrow\rangle,\quad |1,0\rangle=\frac{1}{\sqrt2}(|\uparrow\downarrow\rangle+|\downarrow\uparrow\rangle),\quad |1,-1\rangle=|\downarrow\downarrow\rangle, \]
+        \[ |0,0\rangle=\frac{1}{\sqrt2}(|\uparrow\downarrow\rangle-|\downarrow\uparrow\rangle). \]
+        <p>三重态自旋对称；单态自旋反对称。两个电子总波函数必须反对称，所以：</p>
+        <ul>
+          <li>自旋单态 → 空间波函数对称 → 电子云在中间增强 → 成键（共价键）。</li>
+          <li>自旋三重态 → 空间波函数反对称 → 中间有节点 → 反键。</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="blk b-warn">
+      <h4>易错点</h4>
+      <ul>
+        <li><b>“全同”不等于“可分辨”</b>：即使两个粒子质量、电荷相同，也不能给它们编号后直接写乘积态。</li>
+        <li><b>费米子不能占据同一个“完整单粒子态”</b>：若空间态相同，自旋必须相反（单态）；不是“任何两个电子都不能在同一空间轨道”。</li>
+        <li><b>交换力不是库仑力</b>：它是波函数对称性导致的期望值交叉项；数量级可以很大，但不是新增相互作用。</li>
+        <li><b>自旋统计联系</b>：整数自旋玻色子、半整数自旋费米子；这是相对论量子力学的结果，非相对论里作为公理使用。</li>
+        <li><b>对称化系数</b>：当 \(a\neq b\) 时用 \(1/\sqrt2\)；当 \(a=b\) 时玻色子的归一化系数要改成 1，不能照抄 \(1/\sqrt2\)。</li>
+      </ul>
+    </div>
+
+    <div class="blk b-key">
+      <h4>代表题</h4>
+      <ul>
+        <li><b>习题 5.4–5.5</b>：对称化波函数的归一化常数；两个无相互作用全同粒子在无限深势阱中的能级与波函数。</li>
+        <li><b>习题 5.6–5.7</b>：交换力的期望值、玻色/费米构型的空间关联。</li>
+        <li><b>课件 6-1 p07–p17</b>：交换算符、交换力、自旋单态/三重态与成键/反键。</li>
+        <li><b>复习题</b>：解释“两个电子基态为什么不能都放在 1s 且自旋平行”。</li>
+      </ul>
+    </div>
+  </div>
+</article>
+
+<article class="card c4" id="s52">
+  <div class="chead" onclick="foldCard(event,this)">
+    <span class="secnum">§5.2</span>
+    <h3>原子：多电子哈密顿量与氦原子 <span class="tag">课件 6-2</span></h3>
+    <div class="mark" onclick="markDone(event,this)">✓</div>
+    <span class="caret">▼</span>
+  </div>
+  <div class="cbody">
+    <div class="meta">
+      <a class="loc" data-doc="book" data-page="151" data-end="156" data-printed="139–144" href="#" title="原书 §5.2，pp.139–144（PDF 第 151–156 页）">原书 §5.2，pp.139–144</a>
+      <span class="dot">·</span>
+      <a class="loc" data-doc="deck-6-2" data-page="1" data-end="5" data-printed="1–5" href="#" title="课件 6-2（第 1–5 页）">课件 6-2（p01–p05）</a>
+    </div>
+
+    <div class="blk b-img">
+      <h4>物理图像</h4>
+      <p>原子序数 \(Z\) 的中性原子由一个电荷 \(Ze\) 的核和 \(Z\) 个电子组成。哈密顿量里除了每个电子与核的库仑吸引，还有电子之间的库仑排斥；正是这一项让 \(Z\ge2\) 的原子没有精确解析解。</p>
+      <p>最简单的近似是<b>独立粒子模型</b>：暂时忽略电子之间的排斥，让每个电子在核电荷 \(Ze\) 的类氢势中运动。对氦（\(Z=2\)），两个电子都放在 \(1s\)，得到 \(E=-109\) eV；实验是 \(-78.975\) eV。差别来自电子-电子排斥，它把能量抬高（负得少一些）。</p>
+    </div>
+
+    <div class="blk b-key">
+      <h4>多电子原子与氦原子</h4>
+      <div class="concl">
+        \[ H=\sum_{j=1}^{Z}\left[-\frac{\hbar^2}{2m}\nabla_j^2-\frac{1}{4\pi\epsilon_0}\frac{Ze^2}{r_j}\right]+\frac{1}{2}\frac{1}{4\pi\epsilon_0}\sum_{j\ne k}\frac{e^2}{|\mathbf r_j-\mathbf r_k|}. \]
+        <p>对氦（\(Z=2\)），独立粒子近似下</p>
+        \[ H\approx\left[-\frac{\hbar^2}{2m}\nabla_1^2-\frac{2e^2}{4\pi\epsilon_0r_1}\right]+\left[-\frac{\hbar^2}{2m}\nabla_2^2-\frac{2e^2}{4\pi\epsilon_0r_2}\right], \]
+        \[ \psi(\mathbf r_1,\mathbf r_2)=\psi_{100}(\mathbf r_1)\psi_{100}(\mathbf r_2),\qquad E=2E_1=2(-54.4\ \text{eV})=-108.8\ \text{eV}. \]
+        <p>实验值 \(-78.975\) eV；排斥能使基态能量升高约 30 eV。这个差距说明独立粒子模型只能作为起点，后面要用微扰/变分修正。</p>
+      </div>
+    </div>
+
+    <figure class="qfig">
+      <img src="qm6/helium_levels.webp" alt="氦原子基态能量：独立粒子模型为 -109 eV，实验为 -78.975 eV，电子排斥把能级抬高">
+      <figcaption>氦基态：独立粒子模型给出 \(-109\) eV，实验 \(-78.975\) eV；电子-电子排斥把能量抬高。</figcaption>
+    </figure>
+
+    <details class="blk b-deriv" data-hint="先写哈密顿量，再说明为什么只能近似">
+      <summary>推导脉络</summary>
+      <div class="dbody">
+        <ol>
+          <li><b>多电子哈密顿量</b>：每个电子有动能和核吸引；第二项是电子对之间的排斥，求和前的 \(1/2\) 避免重复计数。</li>
+          <li><b>费米子约束</b>：总波函数（空间 × 自旋）对任意两个电子交换必须反对称；不是所有独立粒子解都允许。</li>
+          <li><b>为什么不能精确解</b>：电子-电子项耦合了所有坐标，不能分离变量；只有 \(Z=1\) 的氢原子能精确分离。</li>
+          <li><b>独立粒子近似</b>：忽略 \(e^2/|\mathbf r_1-\mathbf r_2|\)，每个电子在 \(Z=2\) 的类氢轨道中运动。</li>
+          <li><b>能量标度</b>：类氢能级 \(E_n=-Z^2(13.6\ \text{eV})/n^2\)；氦 \(Z=2\)、\(n=1\)，每个电子 \(-54.4\) eV，两个电子 \(-108.8\) eV。</li>
+          <li><b>波函数</b>：基态空间部分 \(\psi_{100}(r_1)\psi_{100}(r_2)\) 是对称的；电子是费米子，所以自旋部分必须反对称（单态）。</li>
+          <li><b>实验比较</b>：独立模型 \(-109\) eV，实验 \(-78.975\) eV；排斥能使能量升高，说明模型“绑得太紧”。</li>
+          <li><b>修正方向</b>：微扰论一阶修正给出正的能量移动；变分法用有效核电荷（屏蔽）可以得到更接近的结果。</li>
+        </ol>
+      </div>
+    </details>
+
+    <div class="blk b-key">
+      <h4>CG 系数：把两个角动量耦合成总角动量</h4>
+      <div class="concl">
+        <p>两个角动量 \(j_1,j_2\) 耦合时，总角动量量子数只能取</p>
+        \[ j=|j_1-j_2|,|j_1-j_2|+1,\ldots,j_1+j_2, \]
+        <p>且 \(m=m_1+m_2\)。耦合态是乘积态的线性组合：</p>
+        \[ |j,m\rangle=\sum_{m_1+m_2=m}C^{j,m}_{j_1,m_1;j_2,m_2}|j_1,m_1\rangle|j_2,m_2\rangle. \]
+        <p>CG 系数负责保证 \(|j,m\rangle\) 是 \(J^2,J_z\) 的本征态。两个自旋 \(1/2\) 的例子就是三重态/单态；更一般的情况查表或递推。</p>
+      </div>
+    </div>
+
+    <div class="blk b-warn">
+      <h4>易错点</h4>
+      <ul>
+        <li><b>独立粒子模型不是“电子之间没有相互作用”</b>：只是把排斥暂时忽略；它给出的是零阶近似，不能拿 \(-109\) eV 当精确值。</li>
+        <li><b>不要把 \(Z^2\) 漏掉</b>：类氢能量按 \(Z^2\) 缩放；氦的每个电子是 \(-54.4\) eV，不是 \(-13.6\) eV。</li>
+        <li><b>总波函数反对称</b>：氦基态空间对称，自旋必须单态；不能随意选择三重态。</li>
+        <li><b>CG 的 \(m\) 相加</b>：只组合 \(m_1+m_2=m\) 的项；不要把所有 \(m_1,m_2\) 都混进来。</li>
+        <li><b>能级高低</b>：电子排斥是正的能量移动，所以实验基态比独立粒子模型高（负得少），不要写成“更低”。</li>
+      </ul>
+    </div>
+
+    <div class="blk b-key">
+      <h4>代表题</h4>
+      <ul>
+        <li><b>教材 §5.2 节末</b>：写出多电子哈密顿量，说明电子-电子项为什么不能分离。</li>
+        <li><b>氦原子</b>：用独立粒子模型算基态能量，并与实验值比较，解释偏差方向。</li>
+        <li><b>反对称化</b>：给两个电子在 \(1s\)、\(2s\) 的乘积态，构造总波函数并判断自旋单态/三重态。</li>
+        <li><b>CG 练习</b>：把两个自旋 \(1/2\) 耦合成 \(|1,1\rangle,|1,0\rangle,|1,-1\rangle,|0,0\rangle\)，验证 \(S^2\) 本征值。</li>
+      </ul>
+    </div>
+  </div>
+</article>
+
+<article class="card c4" id="s53">
+  <div class="chead" onclick="foldCard(event,this)">
+    <span class="secnum">§5.3</span>
+    <h3>固体：自由电子气体与费米面 <span class="tag">课件 6-3</span></h3>
+    <div class="mark" onclick="markDone(event,this)">✓</div>
+    <span class="caret">▼</span>
+  </div>
+  <div class="cbody">
+    <div class="meta">
+      <a class="loc" data-doc="book" data-page="156" data-end="161" data-printed="144–149" href="#" title="原书 §5.3，pp.144–149（PDF 第 156–161 页）">原书 §5.3，pp.144–149</a>
+      <span class="dot">·</span>
+      <a class="loc" data-doc="deck-6-3" data-page="1" data-end="7" data-printed="1–7" href="#" title="课件 6-3（第 1–7 页）">课件 6-3（p01–p07）</a>
+    </div>
+
+    <div class="blk b-img">
+      <h4>物理图像</h4>
+      <p>固体里最外层电子不再束缚在单个原子上，而是在整个晶体中运动。Sommerfeld 模型把它简化成“盒子里的自由电子气”：电子在金属内部势能为零，到边界外势能无穷大。Bloch 模型则进一步引入周期性势场；本课件只展开自由电子气这一半。</p>
+      <p>自由电子气虽然忽略库仑排斥，却已经能解释金属的热容、电导和泡利顺磁性的定性特征。关键不是“电子像经典气体”，而是<b>费米统计 + 泡利原理</b>：零温下电子填满到费米能，而不是全部挤在最低能级。</p>
+    </div>
+
+    <div class="blk b-key">
+      <h4>三维自由电子气</h4>
+      <div class="concl">
+        <p>边长为 \(L_x,L_y,L_z\)、体积 \(V=L_xL_yL_z\) 的盒子，内部 \(V=0\)、外部 \(V=\infty\)。分离变量得</p>
+        \[ \psi_{n_xn_yn_z}=\sqrt{\frac{8}{V}}\sin\left(\frac{n_x\pi x}{L_x}\right)\sin\left(\frac{n_y\pi y}{L_y}\right)\sin\left(\frac{n_z\pi z}{L_z}\right), \]
+        \[ E_{n_xn_yn_z}=\frac{\hbar^2\pi^2}{2m}\left(\frac{n_x^2}{L_x^2}+\frac{n_y^2}{L_y^2}+\frac{n_z^2}{L_z^2}\right)=\frac{\hbar^2k^2}{2m}, \]
+        \[ k_x=\frac{n_x\pi}{L_x},\quad k_y=\frac{n_y\pi}{L_y},\quad k_z=\frac{n_z\pi}{L_z},\quad n_i=1,2,3,\ldots \]
+        <p>每个 \(k\) 态在 \(k\) 空间占据体积 \(\pi^3/V\)。</p>
+      </div>
+    </div>
+
+    <figure class="qfig">
+      <img src="qm6/fermi_surface.webp" alt="k 空间中的网格、费米球和每个状态占据的小体积">
+      <figcaption>\(k\) 空间：每个网格交点是一个定态，每个态占据 \(\pi^3/V\)；零温下占据态填成费米球，球面就是费米面。</figcaption>
+    </figure>
+
+    <details class="blk b-deriv" data-hint="注意自旋简并因子 2 和八分之一球">
+      <summary>推导脉络：从 k 空间到费米能</summary>
+      <div class="dbody">
+        <ol>
+          <li><b>盒子边界条件</b>：波函数在六个面上为零，所以 \(k_iL_i=n_i\pi\)，\(n_i\) 为正整数。</li>
+          <li><b>k 空间网格</b>：相邻 \(k_x\) 间隔 \(\pi/L_x\)，每个态占体积 \((\pi/L_x)(\pi/L_y)(\pi/L_z)=\pi^3/V\)。</li>
+          <li><b>电子数</b>：样品有 \(N\) 个原子，每个原子贡献 \(q\) 个自由电子；总电子数 \(Nq\)。</li>
+          <li><b>自旋</b>：每个 \(k\) 态可放两个自旋相反的电子，所以占据态数为 \(Nq/2\)。</li>
+          <li><b>费米球体积</b>：\(k\le k_F\) 的八分之一球体积为 \(\frac18\cdot\frac43\pi k_F^3\)；除以每个态体积 \(\pi^3/V\)，等于 \(Nq/2\)。</li>
+          <li><b>解出 \(k_F\)</b>：\(\frac18\frac43\pi k_F^3=(Nq/2)(\pi^3/V)\)，得 \(k_F=(3\pi^2Nq/V)^{1/3}\)。</li>
+          <li><b>费米能</b>：\(E_F=\hbar^2k_F^2/(2m)=\frac{\hbar^2}{2m}(3\pi^2\rho)^{2/3}\)，其中 \(\rho=Nq/V\)。</li>
+          <li><b>总能量</b>：对 \(k\) 空间积分，\(E_{\rm tot}=\frac35NE_F\)。</li>
+          <li><b>简并压</b>：\(P=-\partial E_{\rm tot}/\partial V=\frac23E_{\rm tot}/V=\frac25\rho E_F\)；零温也不为零，来自泡利原理。</li>
+        </ol>
+      </div>
+    </details>
+
+    <div class="blk b-key">
+      <h4>费米面、费米能与简并压</h4>
+      <div class="concl">
+        \[ k_F=(3\pi^2\rho)^{1/3},\qquad \rho=\frac{Nq}{V}, \]
+        \[ E_F=\frac{\hbar^2k_F^2}{2m}=\frac{\hbar^2}{2m}(3\pi^2\rho)^{2/3}, \]
+        \[ E_{\rm tot}=\frac35NE_F,\qquad P=\frac23\frac{E_{\rm tot}}{V}=\frac25\rho E_F. \]
+        <p>费米面是 \(k\) 空间中占据态与未占据态的分界；费米能是零温下最高占据单粒子能量。金属的费米温度通常远高于室温，所以热激发只影响费米面附近很窄的一层。</p>
+      </div>
+    </div>
+
+    <div class="blk b-warn">
+      <h4>易错点</h4>
+      <ul>
+        <li><b>漏掉自旋因子 2</b>：每个 \(k\) 态容纳两个自旋；否则 \(k_F\) 会差 \(2^{1/3}\)。</li>
+        <li><b>八分之一球</b>：\(n_i\) 为正，所以只取 \(k\) 空间的一个卦限；不要用整个球体积直接除以 \(\pi^3/V\)。</li>
+        <li><b>\(k_F\) 与 \(E_F\) 的区别</b>：\(k_F\) 是波矢，\(E_F\) 是能量；两者差 \(\hbar^2k_F^2/2m\)。</li>
+        <li><b>密度 \(\rho\) 的电子数</b>：\(\rho=Nq/V\)，不是原子数密度 \(N/V\)；多价金属要乘 \(q\)。</li>
+        <li><b>简并压不是热压</b>：零温下仍有压力，来自费米子不能全部占据最低态；不要用 \(P=nk_BT\) 解释。</li>
+        <li><b>Bloch 能带不在本卡范围</b>：课件只讲到自由电子气；周期势、能带和绝缘体/半导体要另开一节。</li>
+      </ul>
+    </div>
+
+    <div class="blk b-key">
+      <h4>代表题</h4>
+      <ul>
+        <li><b>教材 §5.3 节末</b>：推导三维盒子中的态密度与 \(k_F\)。</li>
+        <li><b>费米能</b>：给电子密度，求 \(E_F\)、费米温度 \(T_F=E_F/k_B\)。</li>
+        <li><b>总能量与压力</b>：证明 \(E_{\rm tot}=3NE_F/5\)、\(P=2E_{\rm tot}/3V\)。</li>
+        <li><b>概念题</b>：为什么零温自由电子气仍有压力？与经典理想气体有何不同？</li>
+      </ul>
+    </div>
+  </div>
+</article>
+
+<!-- ══════════════ 第7章 微扰理论 ══════════════ -->
+<div class="chap" id="ch7" style="background:linear-gradient(135deg,#eef8ff,#f8fcff);color:#315d8a">
+  <span class="cn">CH.7</span> 微扰理论
+  <span class="cm">2 节 · 非简并与简并微扰</span>
+</div>
+
+<article class="card c4" id="s71">
+  <div class="chead" onclick="foldCard(event,this)">
+    <span class="secnum">§7.1</span>
+    <h3>非简并微扰论：一阶与二阶 <span class="tag">课件 7-1</span></h3>
+    <div class="mark" onclick="markDone(event,this)">✓</div>
+    <span class="caret">▼</span>
+  </div>
+  <div class="cbody">
+    <div class="meta">
+      <a class="loc" data-doc="book" data-page="176" data-end="179" data-printed="164–167" href="#" title="原书 §6.1，pp.164–167（PDF 第 176–179 页）">原书 §6.1，pp.164–167</a>
+      <span class="dot">·</span>
+      <span class="src">课件 7-1（p02–p09）</span>
+    </div>
+
+    <div class="blk b-img">
+      <h4>物理图像</h4>
+      <p>系统原来的哈密顿量 \(H^0\) 已经解出，能级 \(E_n^0\)、波函数 \(|n^0\rangle\) 都知道；现在加一个很小的微扰 \(\lambda H'\)。微扰论不是“重新解一遍”，而是把原解当作起点，逐级修正：能量先修正一阶，再修正二阶；波函数也逐级混入别的态。</p>
+      <p>适用前提是<b>非简并</b>：要修正的那个能级 \(E_n^0\) 不能和别的能级重合，否则分母 \(E_n^0-E_m^0\) 会出现零，必须改用简并微扰（§7.2）。</p>
+    </div>
+
+    <div class="blk b-key">
+      <h4>三条主公式</h4>
+      <div class="concl">
+        <p>把微扰写成 \(\lambda H'\)，按 \(\lambda\) 的幂次展开：</p>
+        \[
+          H=H^0+\lambda H',\qquad
+          E_n=E_n^0+\lambda E_n^1+\lambda^2E_n^2+\cdots,\qquad
+          |n\rangle=|n^0\rangle+\lambda|n^1\rangle+\cdots
+        \]
+        <p>一阶能量：</p>
+        \[
+          \boxed{E_n^1=\langle n^0|H'|n^0\rangle}
+        \]
+        <p>一阶波函数：</p>
+        \[
+          |n^1\rangle=\sum_{m\ne n}
+          \frac{\langle m^0|H'|n^0\rangle}{E_n^0-E_m^0}|m^0\rangle
+        \]
+        <p>二阶能量：</p>
+        \[
+          \boxed{
+          E_n^2=\sum_{m\ne n}
+          \frac{|\langle m^0|H'|n^0\rangle|^2}{E_n^0-E_m^0}
+          }
+        \]
+      </div>
+    </div>
+
+    <details class="blk b-deriv" data-hint="先展开，再按 λ 的阶数比较">
+      <summary>推导脉络：三条公式是怎么来的</summary>
+      <div class="dbody">
+        <ol>
+          <li><b>代入并展开</b>：把 \(H=H^0+\lambda H'\)、\(E_n\)、\(|n\rangle\) 的级数代入 \(H|n\rangle=E_n|n\rangle\)。</li>
+          <li><b>零阶</b>：得到原来的方程 \(H^0|n^0\rangle=E_n^0|n^0\rangle\)，自动满足。</li>
+          <li><b>一阶</b>：
+            \[
+              H^0|n^1\rangle+H'|n^0\rangle
+              =E_n^0|n^1\rangle+E_n^1|n^0\rangle.
+            \]
+            两边左乘 \(\langle n^0|\)，利用 \(\langle n^0|H^0=\langle n^0|E_n^0\) 和归一化 \(\langle n^0|n^0\rangle=1\)，得到
+            \[
+              E_n^1=\langle n^0|H'|n^0\rangle.
+            \]
+          </li>
+          <li><b>求一阶波函数</b>：把 \(|n^1\rangle\) 在 \(\{|m^0\rangle\}\) 上展开，左乘 \(\langle m^0|\)（\(m\ne n\)），得到
+            \[
+              (E_n^0-E_m^0)\langle m^0|n^1\rangle
+              =\langle m^0|H'|n^0\rangle,
+            \]
+            所以系数就是上面的分式。</li>
+          <li><b>二阶能量</b>：比较 \(\lambda^2\) 阶，左乘 \(\langle n^0|\)，会得到
+            \[
+              E_n^2=\langle n^0|H'|n^1\rangle.
+            \]
+            代入一阶波函数即得二阶公式。这里用到 \(\langle n^0|n^1\rangle=0\)（可选相位使一阶修正与零阶态正交）。</li>
+        </ol>
+      </div>
+    </details>
+
+    <div class="blk b-key">
+      <h4>课件里的两个方势阱例子</h4>
+      <div class="concl">
+        <p>一维无限深势阱 \(0\lt x\lt a\)：</p>
+        \[
+          \psi_n^0(x)=\sqrt{\frac2a}\sin\frac{n\pi x}{a},
+          \qquad
+          E_n^0=\frac{n^2\pi^2\hbar^2}{2ma^2}.
+        \]
+        <p><b>例 1：整个势阱底部抬高 \(V_0\)。</b> 微扰 \(H'=V_0\) 在阱内处处相同，所以</p>
+        \[
+          E_n^1=\langle n|V_0|n\rangle
+          =V_0\langle n|n\rangle=V_0.
+        \]
+        <p>所有能级整体平移 \(V_0\)，能级差不变；波函数也不变。</p>
+        <p><b>例 2：只把左半边 \(0\lt x\lt a/2\) 抬高 \(V_0\)。</b></p>
+        \[
+          E_n^1
+          =V_0\int_0^{a/2}|\psi_n^0(x)|^2dx
+          =V_0\cdot\frac12
+          =\frac{V_0}{2}.
+        \]
+        <p>因为 \(\sin^2(n\pi x/a)\) 在任意半个周期上的积分都等于 \(a/4\)，乘 \(2/a\) 得 \(1/2\)，与 \(n\) 无关。</p>
+      </div>
+    </div>
+
+    <div class="blk b-warn">
+      <h4>易错点</h4>
+      <ul>
+        <li><b>一阶能量只取对角元</b>：\(E_n^1=\langle n|H'|n\rangle\)，不是 \(\langle n|H'|m\rangle\)；后者进入波函数修正和二阶能量。</li>
+        <li><b>分母不能为零</b>：如果 \(E_m^0=E_n^0\)，非简并公式失效，必须用简并微扰。</li>
+        <li><b>一阶波函数不归一化</b>：\(|n^1\rangle\) 是修正量，不是新的归一化态；通常取 \(\langle n^0|n^1\rangle=0\)。</li>
+        <li><b>二阶能量的符号</b>：基态 \(E_0^0-E_m^0\lt0\)，而分子为正，所以基态二阶修正一般为负；不要漏掉分母的负号。</li>
+        <li><b>常数平移不改变物理</b>：整体加常数只改能量零点，不改能级差和波函数。</li>
+      </ul>
+    </div>
+
+    <div class="blk b-key">
+      <h4>代表题</h4>
+      <ul>
+        <li>给 \(H'\) 和 \(H^0\) 的本征态，求 \(E_n^1\)、\(|n^1\rangle\)、\(E_n^2\)。</li>
+        <li>无限深势阱：整体抬高 / 半边上抬 / 局部势，求一级修正。</li>
+        <li>谐振子加 \(x\)、\(x^2\) 或 \(x^3\) 微扰，判断哪些矩阵元为零。</li>
+        <li>配套作业：<a href="qm_perturbation_hw_solutions.html">微扰作业 4 题详解 ↗</a>（第 1、4 题）。</li>
+      </ul>
+    </div>
+  </div>
+</article>
+
+<article class="card c4" id="s72">
+  <div class="chead" onclick="foldCard(event,this)">
+    <span class="secnum">§7.2</span>
+    <h3>简并微扰论：W 矩阵与好态 <span class="tag">课件 7-2</span></h3>
+    <div class="mark" onclick="markDone(event,this)">✓</div>
+    <span class="caret">▼</span>
+  </div>
+  <div class="cbody">
+    <div class="meta">
+      <a class="loc" data-doc="book" data-page="180" data-end="185" data-printed="168–173" href="#" title="原书 §6.2，pp.168–173（PDF 第 180–185 页）">原书 §6.2，pp.168–173</a>
+      <span class="dot">·</span>
+      <span class="src">课件 7-2（p02–p09）</span>
+    </div>
+
+    <div class="blk b-img">
+      <h4>物理图像</h4>
+      <p>若 \(E_a^0=E_b^0\)，非简并公式的分母 \(E_n^0-E_m^0\) 为零，微扰会强烈混合这两个态。正确的做法不是直接套公式，而是<b>只在简并子空间里</b>先把微扰矩阵 \(W\) 写出来，对角化它；得到的本征值就是一级修正，本征矢就是“好”的零级波函数。</p>
+      <p>简并微扰的核心问题是：<b>在简并子空间里，哪一组基才是微扰真正喜欢的那一组？</b></p>
+    </div>
+
+    <div class="blk b-key">
+      <h4>W 矩阵与久期方程</h4>
+      <div class="concl">
+        <p>设简并子空间的基为 \(|i^0\rangle\)，定义</p>
+        \[
+          W_{ij}=\langle i^0|H'|j^0\rangle.
+        \]
+        <p>把一阶修正态写成 \(|\psi\rangle=\sum_i c_i|i^0\rangle\)，代入一阶方程，得到</p>
+        \[
+          W\mathbf c=E^1\mathbf c,
+          \qquad
+          \boxed{\det(W-E^1 I)=0}.
+        \]
+        <p>这就是久期方程；本征值 \(E^1\) 是一级能量修正，本征矢给出好态。</p>
+        <p>二重简并时：</p>
+        \[
+          W=
+          \begin{pmatrix}
+            W_{aa}&W_{ab}\\
+            W_{ba}&W_{bb}
+          \end{pmatrix},
+          \qquad
+          \boxed{
+          E_\pm^1=\frac12\left[
+          W_{aa}+W_{bb}
+          \pm\sqrt{(W_{aa}-W_{bb})^2+4|W_{ab}|^2}
+          \right]
+          }
+        \]
+      </div>
+    </div>
+
+    <details class="blk b-deriv" data-hint="先看 W 是否已经对角，再决定是否要解久期方程">
+      <summary>推导脉络：从两个简并态到 W 矩阵</summary>
+      <div class="dbody">
+        <ol>
+          <li><b>写试探态</b>：\(|\psi^0\rangle=\alpha|a^0\rangle+\beta|b^0\rangle\)。</li>
+          <li><b>一阶方程</b>：
+            \[
+              H^0|\psi^1\rangle+H'|\psi^0\rangle
+              =E^0|\psi^1\rangle+E^1|\psi^0\rangle.
+            \]
+          </li>
+          <li><b>左乘 \(\langle a^0|,\langle b^0|\)</b>：
+            \[
+              \alpha W_{aa}+\beta W_{ab}=\alpha E^1,
+            \]
+            \[
+              \alpha W_{ba}+\beta W_{bb}=\beta E^1.
+            \]
+            写成矩阵就是 \(W\mathbf c=E^1\mathbf c\)。</li>
+          <li><b>有非零解的条件</b>：系数行列式为零，\(\det(W-E^1I)=0\)。</li>
+          <li><b>解出本征值</b>：二重简并时解二次方程，得到上面的 \(E_\pm^1\)；把本征值代回，得到 \(\alpha,\beta\)，即好态。</li>
+        </ol>
+      </div>
+    </details>
+
+    <div class="blk b-key">
+      <h4>好态定理：什么时候 \(W_{ab}=0\)？</h4>
+      <div class="concl">
+        <p>若存在一个厄密算符 \(A\)，同时与 \(H^0,H'\) 对易，并且</p>
+        \[
+          A|a^0\rangle=\mu|a^0\rangle,\qquad
+          A|b^0\rangle=\nu|b^0\rangle,\qquad
+          \mu\ne\nu,
+        \]
+        <p>则</p>
+        \[
+          \boxed{W_{ab}=0}.
+        \]
+        <p>也就是说，\(|a^0\rangle,|b^0\rangle\) 已经是“好”的零级基，简并微扰矩阵自动对角，不需要再解久期方程。</p>
+        <p><b>证明</b>：由 \([A,H']=0\)，</p>
+        \[
+          0=\langle a^0|[A,H']|b^0\rangle
+          =(\mu-\nu)\langle a^0|H'|b^0\rangle
+          =(\mu-\nu)W_{ab}.
+        \]
+        <p>因为 \(\mu\ne\nu\)，所以 \(W_{ab}=0\)。</p>
+      </div>
+    </div>
+
+    <div class="blk b-key">
+      <h4>课件例子：三维立方势阱的三重简并</h4>
+      <div class="concl">
+        <p>边长 \(a\) 的三维无限深立方势阱：</p>
+        \[
+          \psi_{n_xn_yn_z}^0
+          =\left(\frac2a\right)^{3/2}
+          \sin\frac{n_x\pi x}{a}
+          \sin\frac{n_y\pi y}{a}
+          \sin\frac{n_z\pi z}{a},
+        \]
+        \[
+          E_{n_xn_yn_z}^0
+          =\frac{\pi^2\hbar^2}{2ma^2}
+          (n_x^2+n_y^2+n_z^2).
+        \]
+        <p>第一激发态 \((211),(121),(112)\) 三重简并。设微扰</p>
+        \[
+          H'=
+          \begin{cases}
+            V_0,&0\lt x\lt a/2,\ 0\lt y\lt a/2,\\
+            0,&\text{其他区域},
+          \end{cases}
+        \]
+        <p>即只把 \(xy\) 平面左前四分之一柱体抬高，\(z\) 方向不受影响。</p>
+        <p>取基 \(|a\rangle=\psi_{112},|b\rangle=\psi_{121},|c\rangle=\psi_{211}\)。计算得到</p>
+        \[
+          W=\frac{V_0}{4}
+          \begin{pmatrix}
+            1&0&0\\
+            0&1&\kappa\\
+            0&\kappa&1
+          \end{pmatrix},
+          \qquad
+          \kappa=\left(\frac{8}{3\pi}\right)^2\approx0.7205.
+        \]
+        <p>本征值：</p>
+        \[
+          E^1=\frac{V_0}{4},\quad
+          \frac{V_0}{4}(1+\kappa),\quad
+          \frac{V_0}{4}(1-\kappa).
+        \]
+        <p>好态：</p>
+        \[
+          \psi_a^0=\psi_{112},\qquad
+          \psi_\pm^0=\frac{1}{\sqrt2}(\psi_{121}\pm\psi_{211}).
+        \]
+        <p>基态 \(111\) 非简并，一级修正为</p>
+        \[
+          E_{111}^1=\frac{V_0}{4}.
+        \]
+      </div>
+    </div>
+
+    <div class="blk b-warn">
+      <h4>易错点</h4>
+      <ul>
+        <li><b>不能只取 \(W\) 的对角元</b>：简并子空间里非对角元 \(W_{ab}\) 可能很大，必须对角化整个 \(W\)。</li>
+        <li><b>简并可能只被部分解除</b>：三重简并可能分成二重 + 一重，甚至完全不 split；要看 \(W\) 的本征值。</li>
+        <li><b>“好态”不是随便选的</b>：要选使 \(W\) 对角的那组基；若 \(W\) 已经对角，原基就是好态。</li>
+        <li><b>\(W\) 必须厄密</b>：\(W_{ij}=\langle i|H'|j\rangle\)，所以 \(W_{ji}=W_{ij}^*\)；不要漏共轭。</li>
+        <li><b>一阶波函数要小心</b>：简并子空间内的混合已由好态处理；子空间外的一阶修正才用非简并公式。</li>
+        <li><b>例子的 \(\kappa\) 因子</b>：\(W_{bc}=\frac{V_0}{4}\kappa\)，\(\kappa=(8/3\pi)^2\)；不要把它和 \(16/(9\pi^2)\) 混成同一个数。</li>
+      </ul>
+    </div>
+
+    <div class="blk b-key">
+      <h4>代表题</h4>
+      <ul>
+        <li>给二重简并的 \(W_{aa},W_{bb},W_{ab}\)，求 \(E_\pm^1\) 和好态。</li>
+        <li>三维立方势阱：第一激发态三重简并，写 \(W\) 并求一级修正。</li>
+        <li>利用对称性/好量子数证明某些 \(W_{ij}=0\)。</li>
+        <li>配套作业：<a href="qm_perturbation_hw_solutions.html">微扰作业 4 题详解 ↗</a>（第 1、2 题）。</li>
+      </ul>
+    </div>
+  </div>
+</article>
+
 <!-- ══════════════ 公式速查 ══════════════ -->
 <div class="chap chapfx" id="fx" style="background:var(--key-bg); color:var(--key)">
   <span class="cn">FX</span> 公式速查表
@@ -7990,7 +8897,7 @@ body.dark .b-full a.kp:hover { background: rgba(157, 131, 224, .18); }
 </div>
 
 <div class="fsheet">
-  <h4 class="fgroup-h c4">第4章 三维空间中的量子力学（pp.88–116）</h4>
+  <h4 class="fgroup-h c4">第4章 三维空间中的量子力学（pp.88–127）</h4>
   <table class="tab">
     <thead><tr><th style="width:18%">名称</th><th style="width:52%">公式</th><th>要点 / 定位</th></tr></thead>
     <tbody>
@@ -8015,7 +8922,54 @@ body.dark .b-full a.kp:hover { background: rgba(157, 131, 224, .18); }
       <tr class="frow" data-ch="4"><td class="fname">L² 与分量对易</td><td class="fml">[L²,L<sub>i</sub>] = 0</td><td class="fnote">§4.3，p.107；可选 L²,L<sub>z</sub> 共同本征态</td></tr>
       <tr class="frow" data-ch="4"><td class="fname">角动量本征值</td><td class="fml">L²|ℓ,m⟩=ħ²ℓ(ℓ+1)|ℓ,m⟩，L<sub>z</sub>|ℓ,m⟩=ħm|ℓ,m⟩</td><td class="fnote">§4.3，p.108；m=−ℓ,…,ℓ</td></tr>
       <tr class="frow" data-ch="4"><td class="fname">升降算符</td><td class="fml">L<sub>±</sub>=L<sub>x</sub>±iL<sub>y</sub>，[L<sub>z</sub>,L<sub>±</sub>]=±ħL<sub>±</sub></td><td class="fnote">§4.3，p.108；m→m±1</td></tr>
-      <tr class="frow" data-ch="4"><td class="fname">球谐本征方程</td><td class="fml">L²Y<sub>ℓ</sub><sup>m</sup>=ħ²ℓ(ℓ+1)Y<sub>ℓ</sub><sup>m</sup>，L<sub>z</sub>Y<sub>ℓ</sub><sup>m</sup>=ħmY<sub>ℓ</sub><sup>m</sup></td><td class="fnote">§4.3，p.110；中心势的角度基</td></tr>
+      <tr class="frow" data-ch="4"><td class="fname">自旋对易关系</td><td class="fml">[S<sub>i</sub>,S<sub>j</sub>] = iħε<sub>ijk</sub>S<sub>k</sub>，[S²,S<sub>i</sub>]=0</td><td class="fnote">§4.4，p.112；与轨道角动量同代数</td></tr>
+      <tr class="frow" data-ch="4"><td class="fname">自旋本征值</td><td class="fml">S²|s,m⟩=ħ²s(s+1)|s,m⟩，S<sub>z</sub>|s,m⟩=ħm|s,m⟩</td><td class="fnote">§4.4，p.112；m=−s,…,s，s 可半整数</td></tr>
+      <tr class="frow" data-ch="4"><td class="fname">自旋 1/2 矩阵</td><td class="fml">S<sub>z</sub>=(ħ/2)diag(1,−1)，S<sub>x</sub>=(ħ/2)σ<sub>x</sub>，S<sub>y</sub>=(ħ/2)σ<sub>y</sub></td><td class="fnote">§4.4.1，p.114；χ<sub>+</sub>=(1,0)，χ<sub>−</sub>=(0,1)</td></tr>
+      <tr class="frow" data-ch="4"><td class="fname">泡利矩阵</td><td class="fml">σ<sub>x</sub>=(0 1;1 0)，σ<sub>y</sub>=(0 −i;i 0)，σ<sub>z</sub>=(1 0;0 −1)</td><td class="fnote">§4.4.1，p.115；σ<sub>i</sub>σ<sub>j</sub>=δ<sub>ij</sub>I+iε<sub>ijk</sub>σ<sub>k</sub></td></tr>
+      <tr class="frow" data-ch="4"><td class="fname">自旋测量概率</td><td class="fml">P(S<sub>z</sub>=±ħ/2)=|χ<sub>±</sub><sup>†</sup>χ|²，⟨S<sub>i</sub>⟩=χ<sup>†</sup>S<sub>i</sub>χ</td><td class="fnote">§4.4.1，p.115；例 4.2 的 (1+i,2)/√6</td></tr>
+      <tr class="frow" data-ch="4"><td class="fname">磁矩与塞曼能</td><td class="fml">μ=γS，H=−μ·B=−γS·B</td><td class="fnote">§4.4.2，p.117；电子 γ&lt;0</td></tr>
+      <tr class="frow" data-ch="4"><td class="fname">拉莫尔频率</td><td class="fml">ω=γB<sub>0</sub>，⟨S⟩ 绕 B 进动</td><td class="fnote">§4.4.2，p.119；B=B<sub>0</sub>k̂</td></tr>
+      <tr class="frow" data-ch="4"><td class="fname">SG 净力</td><td class="fml">F<sub>z</sub>=γαS<sub>z</sub>，束数=2s+1</td><td class="fnote">§4.4.3，p.119；非均匀场 B=−αx î+(B<sub>0</sub>+αz)k̂</td></tr>
+      <tr class="frow" data-ch="4"><td class="fname">角动量合成</td><td class="fml">S=S<sub>1</sub>+S<sub>2</sub>，m=m<sub>1</sub>+m<sub>2</sub>，|s,m⟩=ΣC|s<sub>1</sub>,m<sub>1</sub>⟩|s<sub>2</sub>,m<sub>2</sub>⟩</td><td class="fnote">§4.4.5，p.125；两个自旋 1/2 给三重态+单态</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="fsheet">
+  <h4 class="fgroup-h c4">第5章 全同粒子（pp.132–149）</h4>
+  <table class="tab">
+    <thead><tr><th style="width:18%">名称</th><th style="width:52%">公式</th><th>要点 / 定位</th></tr></thead>
+    <tbody>
+      <tr class="frow" data-ch="5"><td class="fname">两体哈密顿量</td><td class="fml">H=−(ħ²/2m<sub>1</sub>)∇<sub>1</sub>²−(ħ²/2m<sub>2</sub>)∇<sub>2</sub>²+V(r<sub>1</sub>,r<sub>2</sub>)</td><td class="fnote">§5.1，p.132；两粒子波函数 Ψ(r<sub>1</sub>,r<sub>2</sub>,t)</td></tr>
+      <tr class="frow" data-ch="5"><td class="fname">质心与相对坐标</td><td class="fml">R=(m<sub>1</sub>r<sub>1</sub>+m<sub>2</sub>r<sub>2</sub>)/M，r=r<sub>1</sub>−r<sub>2</sub>，M=m<sub>1</sub>+m<sub>2</sub></td><td class="fnote">§5.1，p.132；V 只依赖 r 时可分离</td></tr>
+      <tr class="frow" data-ch="5"><td class="fname">约化质量</td><td class="fml">μ=m<sub>1</sub>m<sub>2</sub>/(m<sub>1</sub>+m<sub>2</sub>)，E=E<sub>R</sub>+E<sub>r</sub></td><td class="fnote">§5.1，p.133；相对部分用 μ</td></tr>
+      <tr class="frow" data-ch="5"><td class="fname">对称化波函数</td><td class="fml">ψ<sub>±</sub>=(1/√2)[ψ<sub>a</sub>(r<sub>1</sub>)ψ<sub>b</sub>(r<sub>2</sub>)±ψ<sub>b</sub>(r<sub>1</sub>)ψ<sub>a</sub>(r<sub>2</sub>)]</td><td class="fnote">§5.1.1，p.134；+ 玻色子，− 费米子</td></tr>
+      <tr class="frow" data-ch="5"><td class="fname">交换算符</td><td class="fml">Pf(r<sub>1</sub>,r<sub>2</sub>)=f(r<sub>2</sub>,r<sub>1</sub>)，P²=1，[P,H]=0</td><td class="fnote">§5.1.1，p.134；本征值 ±1</td></tr>
+      <tr class="frow" data-ch="5"><td class="fname">交换力</td><td class="fml">⟨(Δx)²⟩<sub>±</sub>=⟨(Δx)²⟩<sub>d</sub>±2|⟨x⟩<sub>ab</sub>|²</td><td class="fnote">§5.1.2，p.137；玻色近、费米远</td></tr>
+      <tr class="frow" data-ch="5"><td class="fname">双自旋态</td><td class="fml">|1,1⟩=↑↑，|1,0⟩=(↑↓+↓↑)/√2，|0,0⟩=(↑↓−↓↑)/√2</td><td class="fnote">§5.1.2，p.138；三重态 s=1、单态 s=0</td></tr>
+      <tr class="frow" data-ch="5"><td class="fname">氦原子独立粒子能</td><td class="fml">E=2×(−Z²·13.6 eV)=−108.8 eV（Z=2）</td><td class="fnote">§5.2.1，p.139；实验 −78.975 eV</td></tr>
+      <tr class="frow" data-ch="5"><td class="fname">CG 展开</td><td class="fml">|j,m⟩=Σ<sub>m<sub>1</sub>+m<sub>2</sub>=m</sub>C<sup>j,m</sup><sub>j<sub>1</sub>,m<sub>1</sub>;j<sub>2</sub>,m<sub>2</sub></sub>|j<sub>1</sub>,m<sub>1</sub>⟩|j<sub>2</sub>,m<sub>2</sub>⟩</td><td class="fnote">§5.2，p.141；j=|j<sub>1</sub>−j<sub>2</sub>|…j<sub>1</sub>+j<sub>2</sub></td></tr>
+      <tr class="frow" data-ch="5"><td class="fname">三维盒中态</td><td class="fml">k<sub>i</sub>=n<sub>i</sub>π/L<sub>i</sub>，E=ħ²k²/2m，每态占 π³/V</td><td class="fnote">§5.3.1，p.145；n<sub>i</sub>=1,2,…</td></tr>
+      <tr class="frow" data-ch="5"><td class="fname">费米波矢</td><td class="fml">k<sub>F</sub>=(3π²ρ)<sup>1/3</sup>，ρ=Nq/V</td><td class="fnote">§5.3.1，p.146；自旋因子 2</td></tr>
+      <tr class="frow" data-ch="5"><td class="fname">费米能</td><td class="fml">E<sub>F</sub>=ħ²k<sub>F</sub>²/2m=(ħ²/2m)(3π²ρ)<sup>2/3</sup></td><td class="fnote">§5.3.1，p.147；零温最高占据能</td></tr>
+      <tr class="frow" data-ch="5"><td class="fname">总能量与简并压</td><td class="fml">E<sub>tot</sub>=3NE<sub>F</sub>/5，P=2E<sub>tot</sub>/3V=(2/5)ρE<sub>F</sub></td><td class="fnote">§5.3.1，p.148；零温压力来自泡利原理</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="fsheet">
+  <h4 class="fgroup-h c4">第7章 微扰理论（教材 Ch.6，pp.164–173）</h4>
+  <table class="tab">
+    <thead><tr><th style="width:18%">名称</th><th style="width:52%">公式</th><th>要点 / 定位</th></tr></thead>
+    <tbody>
+      <tr class="frow" data-ch="7"><td class="fname">微扰展开</td><td class="fml">H=H⁰+λH′，E<sub>n</sub>=E<sub>n</sub>⁰+λE<sub>n</sub>¹+λ²E<sub>n</sub>²+…，|n⟩=|n⁰⟩+λ|n¹⟩+…</td><td class="fnote">§6.1，p.164；λ 只是记账参数</td></tr>
+      <tr class="frow" data-ch="7"><td class="fname">一阶能量</td><td class="fml">E<sub>n</sub>¹=⟨n⁰|H′|n⁰⟩</td><td class="fnote">§6.1，p.165；非简并</td></tr>
+      <tr class="frow" data-ch="7"><td class="fname">一阶波函数</td><td class="fml">|n¹⟩=Σ<sub>m≠n</sub>⟨m⁰|H′|n⁰⟩/(E<sub>n</sub>⁰−E<sub>m</sub>⁰)·|m⁰⟩</td><td class="fnote">§6.1，p.166；分母不能为零</td></tr>
+      <tr class="frow" data-ch="7"><td class="fname">二阶能量</td><td class="fml">E<sub>n</sub>²=Σ<sub>m≠n</sub>|⟨m⁰|H′|n⁰⟩|²/(E<sub>n</sub>⁰−E<sub>m</sub>⁰)</td><td class="fnote">§6.1，p.167；基态二阶修正通常为负</td></tr>
+      <tr class="frow" data-ch="7"><td class="fname">简并 W 矩阵</td><td class="fml">W<sub>ij</sub>=⟨i⁰|H′|j⁰⟩，Wc=E¹c，det(W−E¹I)=0</td><td class="fnote">§6.2，p.168；只在简并子空间内</td></tr>
+      <tr class="frow" data-ch="7"><td class="fname">二重简并</td><td class="fml">E<sub>±</sub>¹=½[W<sub>aa</sub>+W<sub>bb</sub>±√((W<sub>aa</sub>−W<sub>bb</sub>)²+4|W<sub>ab</sub>|²)]</td><td class="fnote">§6.2，p.169；本征矢给好态</td></tr>
+      <tr class="frow" data-ch="7"><td class="fname">好态定理</td><td class="fml">[A,H⁰]=[A,H′]=0，A|a⟩=μ|a⟩，A|b⟩=ν|b⟩，μ≠ν ⇒ W<sub>ab</sub>=0</td><td class="fnote">§6.2，p.170；对称性可预先对角化</td></tr>
+      <tr class="frow" data-ch="7"><td class="fname">立方势例子</td><td class="fml">W=(V<sub>0</sub>/4)[[1,0,0],[0,1,κ],[0,κ,1]]，κ=(8/3π)²≈0.7205</td><td class="fnote">§6.2，p.172；三重简并部分解除</td></tr>
     </tbody>
   </table>
 </div>
@@ -8030,7 +8984,7 @@ body.dark .b-full a.kp:hover { background: rgba(157, 131, 224, .18); }
 <div class="note">
   <b>使用说明</b>：下面按「解法范式」归类，而不是按题号。每类给出识别特征、套路、易错点，并标注对应的课后习题
   （中译本编号为「习题 1.x / 2.x / 3.x / 4.x」）。习题页码：第 1 章 pp.14–15；第 2 章散布于各节末，章末补充题 2.29–2.56 在 pp.54–61；
-  第 3 章 3.1–3.38 在正文各节末，3.39–3.40 在 p.87；第 4 章 4.1–4.31 在 pp.93–116。
+  第 3 章 3.1–3.38 在正文各节末，3.39–3.40 在 p.87；第 4 章 4.1–4.61（含自旋补充题）在 pp.93–131；第 5 章 5.1–5.3 在 pp.132–149。
 </div>
 
 <div class="ex-type">
@@ -8206,7 +9160,7 @@ body.dark .b-full a.kp:hover { background: rgba(157, 131, 224, .18); }
   <ul>
     <li>代数主线：\([L_i,L_j]=i\hbar\epsilon_{ijk}L_k\) → \([L²,L_i]=0\) → 选 \(L²,L_z\) 共同本征态 → \(L_\pm\) 升降 \(m\) → 最高/最低态定 \(\ell\)。</li>
     <li>结果：\(L²\to\hbar²\ell(\ell+1)\)，\(L_z\to\hbar m\)，\(m=-\ell,\dots,\ell\)；轨道 \(\ell\) 整数，一般角动量可半整数。</li>
-    <li>代表题：<a class="loc" data-doc="book" data-page="118" data-end="128" data-printed="106–116" href="#" title="原书 §4.3 及习题，pp.106–116">§4.3 习题</a>；课件 5-3 p02–p11。</li>
+    <li>代表题：<a class="loc" data-doc="book" data-page="118" data-end="123" data-printed="106–111" href="#" title="原书 §4.3 及习题，pp.106–116">§4.3 习题</a>；课件 5-3 p02–p11。</li>
     <li><b>易错</b>：三个分量不能同时确定；\(L²\) 本征值不是 \(\hbar²m²\)；\(m\) 的范围与步长；升降算符系数；矢量模型只是半经典示意。</li>
   </ul>
 </div>
@@ -8221,13 +9175,275 @@ body.dark .b-full a.kp:hover { background: rgba(157, 131, 224, .18); }
   角动量：<span class="m">[L<sub>i</sub>,L<sub>j</sub>]=iħε<sub>ijk</sub>L<sub>k</sub></span>、<span class="m">L²,L<sub>z</sub></span> 本征值与升降算符。
 </div>
 <div class="empty" id="empty">没有匹配的内容，换个关键词试试<br><span style="font-size:.9em;opacity:.7">支持搜索概念、公式符号、章节号，例如「定态」「不确定原理」「狄拉克」</span></div>
+<!-- ══════════════ 新增考点与习题 ══════════════ -->
+<div class="ex-type">
+  <h4>类型 S1：自旋 1/2 的矩阵与测量 <span class="tag key">新增</span></h4>
+  <div class="feat">识别特征：给旋量 \(\chi=(a,b)^T\)，问测 \(S_z,S_x,S_y\) 的概率、期望值、不确定度，或验证泡利矩阵代数。</div>
+  <ul>
+    <li>先归一化；测 \(S_z\) 直接用 \(|a|^2,|b|^2\)；测 \(S_x,S_y\) 先换到对应本征基底。</li>
+    <li>期望值用 \(\chi^\dagger S_i\chi\)；不确定度 \(\sigma_{S_i}^2=\langle S_i^2\rangle-\langle S_i\rangle^2\)。</li>
+    <li>代表题：习题 4.26–4.31；课件 5-4 p03–p08。</li>
+    <li><b>易错</b>：把 \(S^2\) 当 \(S_z^2\)；把 \(S_x\) 的本征态当 \(\chi_\pm\)；复数概率不取模平方。</li>
+  </ul>
+</div>
+
+<div class="ex-type">
+  <h4>类型 S2：磁场、拉莫尔进动与 SG <span class="tag key">新增</span></h4>
+  <div class="feat">识别特征：给 \(\mathbf B=B_0\hat k\) 或非均匀场，问能级、进动频率、期望值随时间变化、束分裂。</div>
+  <ul>
+    <li>写 \(H=-\gamma\mathbf B\cdot\mathbf S\)；沿 \(z\) 时 \(H=-\gamma B_0S_z\)，本征态仍是 \(\chi_\pm\)。</li>
+    <li>含时演化给两个相反相位；期望值做进动，频率 \(\omega=\gamma B_0\)。</li>
+    <li>SG：净力 \(F_z=\gamma\alpha S_z\)；束数 \(2s+1\)；量子计算看相位梯度和动量踢。</li>
+    <li>代表题：习题 4.32–4.37；课件 5-4 p09–p12。</li>
+    <li><b>易错</b>：电子 \(\gamma<0\) 的转向；把进动当成单次测量结果；SG 测的是分量不是大小。</li>
+  </ul>
+</div>
+
+<div class="ex-type">
+  <h4>类型 P1：两体约化与全同粒子 <span class="tag key">新增</span></h4>
+  <div class="feat">识别特征：两粒子相互作用只依赖相对距离；或两个全同粒子处于两个单粒子态，问对称化波函数、能级、交换力。</div>
+  <ul>
+    <li>两体：换到 \(\mathbf R,\mathbf r\)，质量换成 \(M,\mu\)；质心自由，相对部分用 \(\mu\)。</li>
+    <li>全同：先写乘积态，再对称化/反对称化；费米子反对称，玻色子对称。</li>
+    <li>交换力：\(\langle(\Delta x)^2\rangle_\pm=\langle(\Delta x)^2\rangle_d\pm2|\langle a|b\rangle|^2\)；玻色近、费米远。</li>
+    <li>代表题：习题 5.1–5.7；课件 6-1 p03–p17。</li>
+    <li><b>易错</b>：约化质量写成总质量；对称化系数在 \(a=b\) 时仍用 \(1/\sqrt2\)；把交换力当库仑力。</li>
+  </ul>
+</div>
+
+<div class="ex-type">
+  <h4>类型 P2：氦原子与自由电子气 <span class="tag key">新增</span></h4>
+  <div class="feat">识别特征：多电子原子独立粒子近似、氦基态能量偏差；或三维自由电子气求 \(k_F,E_F,E_{\rm tot},P\)。</div>
+  <ul>
+    <li>氦：每个电子按 \(Z=2\) 类氢算，\(E=2\times(-54.4)=-108.8\) eV；排斥能使能量升高。</li>
+    <li>自由电子气：先写 \(k_i=n_i\pi/L_i\)，再数 \(k\) 空间态；自旋因子 2、八分之一球。</li>
+    <li>结果链：\(k_F\to E_F\to E_{\rm tot}=3NE_F/5\to P=2E_{\rm tot}/3V\)。</li>
+    <li>代表题：教材 §5.2、§5.3 节末；课件 6-2 p02–p04、6-3 p03–p07。</li>
+    <li><b>易错</b>：氦的 \(Z^2\) 漏掉；电子密度 \(\rho\) 忘乘 \(q\)；费米球用整球；零温压力当零。</li>
+  </ul>
+</div>
+
+
+
+
+<div class="ex-type">
+  <h4>类型 Q1：非简并微扰 <span class="tag key">新增</span></h4>
+  <div class="feat">识别特征：给 \(H^0\) 的能级/本征态和一个小的 \(H'\)，能级不简并；求和求一级、二级能量或一阶波函数。</div>
+  <ul>
+    <li>标准步骤：确认非简并 → 算 \(E_n^1=\langle n|H'|n\rangle\) → 需要时算 \(|n^1\rangle\) → 再算 \(E_n^2\)。</li>
+    <li>关键分母：\(E_n^0-E_m^0\)；只要出现零分母，就说明这里不能用非简并公式。</li>
+    <li>代表题：教材 §6.1 节末；课件 7-1 p04–p09；<a href="qm_perturbation_hw_solutions.html">微扰作业 4 题详解</a>第 1、4 题。</li>
+    <li><b>易错</b>：把 \(H'\) 的矩阵元全算成对角；忘记 \(m\ne n\)；二阶能量漏绝对值平方；常数平移误以为会改变能级差。</li>
+  </ul>
+</div>
+
+<div class="ex-type">
+  <h4>类型 Q2：简并微扰与好态 <span class="tag key">新增</span></h4>
+  <div class="feat">识别特征：能级简并；给微扰后问“一级修正”“能级如何分裂”“好态是什么”。</div>
+  <ul>
+    <li>标准步骤：圈定简并子空间 → 写全 \(W_{ij}\) → 解 \(\det(W-E^1I)=0\) → 本征矢给好态。</li>
+    <li>对称性捷径：找与 \(H^0,H'\) 都对易的厄密算符 \(A\)；若两个态 \(A\) 的本征值不同，则 \(W_{ab}=0\)。</li>
+    <li>代表题：教材 §6.2 节末；课件 7-2 p03–p09；<a href="qm_perturbation_hw_solutions.html">微扰作业 4 题详解</a>第 1、2 题。</li>
+    <li><b>易错</b>：只取对角元；忘记非对角元；把“简并解除”当成一定完全解除；好态不归一化。</li>
+  </ul>
+</div>
+
+<!-- ══════════════ 新增章节自测 ══════════════ -->
+<div class="chap chapq" id="quiz" style="background:linear-gradient(135deg,#f6efff,#fbf8ff);color:#6b4b93">
+  <span class="cn">QUIZ</span> 新增章节自测
+  <span class="cm">5 组 · 20 题 · 先做再展开答案</span>
+</div>
+
+<div class="note">
+  <b>用法</b>：先遮住答案自己写，再点开对照。题目覆盖这次新增的 §4.4、第 5 章与第 7 章微扰；计算题以“会列式、会判断符号”为主，不追求复杂数值。
+</div>
+
+<h4 class="qgroup">一、自旋 1/2（§4.4）</h4>
+
+<details class="q-card">
+  <summary>Q1　\(\chi=(1/\sqrt5,\ 2/\sqrt5)^T\)，测 \(S_z\)、\(S_x\) 的概率各是多少？\(\langle S_x\rangle\) 是多少？</summary>
+  <div class="q-answer">
+    <p>\(P(S_z=+\hbar/2)=1/5\)，\(P(S_z=-\hbar/2)=4/5\)。</p>
+    <p>对 \(S_x\)：\(P(S_x=\pm\hbar/2)=\frac12|a\pm b|^2\)，所以 \(P(+)=9/10\)、\(P(-)=1/10\)。</p>
+    <p>\(\langle S_x\rangle=\frac{\hbar}{2}(a^*b+ab^*)=\frac{2\hbar}{5}\)。</p>
+  </div>
+</details>
+
+<details class="q-card">
+  <summary>Q2　证明 \(\sigma_x^2=I\)，并计算 \([\sigma_x,\sigma_y]\)。</summary>
+  <div class="q-answer">
+    <p>直接乘：</p>
+    \[ \sigma_x^2=\begin{pmatrix}0&1\\1&0\end{pmatrix}^2=I, \]
+    \[ [\sigma_x,\sigma_y]=\sigma_x\sigma_y-\sigma_y\sigma_x=2i\sigma_z. \]
+    <p>一般地 \(\sigma_i\sigma_j=\delta_{ij}I+i\varepsilon_{ijk}\sigma_k\)。</p>
+  </div>
+</details>
+
+<details class="q-card">
+  <summary>Q3　\(\mathbf B=B_0\hat k\)，初始态 \(\chi(0)=(1,1)^T/\sqrt2\)。写出 \(\chi(t)\) 与 \(\langle S_x\rangle,\langle S_y\rangle,\langle S_z\rangle\)。</summary>
+  <div class="q-answer">
+    <p>这里 \(\alpha=\pi/2\)：</p>
+    \[ \chi(t)=\frac{1}{\sqrt2}\begin{pmatrix}e^{i\omega t/2}\\ e^{-i\omega t/2}\end{pmatrix},\qquad \omega=\gamma B_0. \]
+    \[ \langle S_x\rangle=\frac{\hbar}{2}\cos\omega t,\quad \langle S_y\rangle=-\frac{\hbar}{2}\sin\omega t,\quad \langle S_z\rangle=0. \]
+    <p>期望值在 \(xy\) 平面内绕 \(z\) 轴进动，长度恒为 \(\hbar/2\)。</p>
+  </div>
+</details>
+
+<details class="q-card">
+  <summary>Q4　SG 装置先测 \(S_z\) 得 \(+\hbar/2\)，再测 \(S_x\)，概率是多少？测完 \(S_x=+\hbar/2\) 后再测 \(S_z\)，概率又是多少？</summary>
+  <div class="q-answer">
+    <p>测 \(S_x\)：\(P(\pm)=1/2\)。得到 \(S_x=+\hbar/2\) 后，态是 \(\chi_+^{(x)}=(1,1)^T/\sqrt2\)；再测 \(S_z\)，仍是 \(P(\pm)=1/2\)。</p>
+    <p>这说明 \(S_x,S_z\) 不对易，测量顺序会改变态；不是“原来的 \(S_z\) 还藏着”。</p>
+  </div>
+</details>
+
+<h4 class="qgroup">二、双粒子与全同粒子（§5.1）</h4>
+
+<details class="q-card">
+  <summary>Q1　电子-质子体系的约化质量是多少？用 \(m\) 代替 \(\mu\) 计算氢原子能级的相对误差是多少？</summary>
+  <div class="q-answer">
+    \[ \mu=\frac{mM}{m+M}=m\frac{1}{1+m/M}\approx m\left(1-\frac{m}{M}\right). \]
+    <p>相对误差约 \(m/M=1/1836\approx5.4\times10^{-4}\)，即 0.055%。</p>
+  </div>
+</details>
+
+<details class="q-card">
+  <summary>Q2　两个全同玻色子放在一维无限深势阱中，分别处于 \(n=1,2\)。写出对称波函数、能量和归一化系数。</summary>
+  <div class="q-answer">
+    \[ \psi_+(x_1,x_2)=\frac{1}{\sqrt2}\left[\phi_1(x_1)\phi_2(x_2)+\phi_2(x_1)\phi_1(x_2)\right], \]
+    <p>其中 \(\phi_n=\sqrt{2/a}\sin(n\pi x/a)\)。能量 \(E=K(1^2+2^2)=5K\)，\(K=\pi^2\hbar^2/(2ma^2)\)。</p>
+  </div>
+</details>
+
+<details class="q-card">
+  <summary>Q3　两个全同费米子同样处于 \(n=1,2\)，波函数和能量是什么？基态能级与玻色子有何不同？</summary>
+  <div class="q-answer">
+    \[ \psi_-(x_1,x_2)=\frac{1}{\sqrt2}\left[\phi_1(x_1)\phi_2(x_2)-\phi_2(x_1)\phi_1(x_2)\right],\qquad E=5K. \]
+    <p>费米子不能都占 \(n=1\)，所以基态不能再是 \(2K\)；最低可占 \(n=1,2\)，能量为 \(5K\)。玻色子可以把两个都放 \(n=1\)，基态 \(2K\)。</p>
+  </div>
+</details>
+
+<details class="q-card">
+  <summary>Q4　交换力的符号如何随玻色/费米统计变化？为什么自旋单态对应成键、三重态对应反键？</summary>
+  <div class="q-answer">
+    <p>\(\langle(\Delta x)^2\rangle_\pm=\langle(\Delta x)^2\rangle_d\pm2|\langle a|b\rangle|^2\)：玻色子取 \(+\)，更靠近；费米子取 \(-\)，更远离。</p>
+    <p>电子是费米子，总波函数反对称。自旋单态反对称，空间部分必须对称，电子云在中间增强，表现为成键；自旋三重态对称，空间部分反对称，中间有节点，表现为反键。</p>
+  </div>
+</details>
+
+<h4 class="qgroup">三、原子（§5.2）</h4>
+
+<details class="q-card">
+  <summary>Q1　氦原子独立粒子模型为什么给出 \(-109\) eV？实验值为什么是 \(-78.975\) eV？</summary>
+  <div class="q-answer">
+    <p>忽略电子-电子排斥，每个电子在 \(Z=2\) 的类氢 \(1s\) 轨道，能量 \(-Z^2(13.6)=-54.4\) eV；两个电子 \(-108.8\approx-109\) eV。</p>
+    <p>电子-电子排斥是正的能量项，把能级抬高，所以实验值负得少（\(-78.975\) eV）。</p>
+  </div>
+</details>
+
+<details class="q-card">
+  <summary>Q2　两个电子分别在 \(1s\) 和 \(2s\)，如何构造总波函数？单态和三重态的空间部分哪个对称？</summary>
+  <div class="q-answer">
+    <p>空间部分对称/反对称：</p>
+    \[ \psi_\pm(\mathbf r_1,\mathbf r_2)=\frac{1}{\sqrt2}\left[\psi_{1s}(\mathbf r_1)\psi_{2s}(\mathbf r_2)\pm\psi_{2s}(\mathbf r_1)\psi_{1s}(\mathbf r_2)\right]. \]
+    <p>总波函数反对称：空间对称（\(+\)）配自旋单态；空间反对称（\(-\)）配自旋三重态。</p>
+  </div>
+</details>
+
+<details class="q-card">
+  <summary>Q3　两个自旋 \(1/2\) 耦合，写出 \(s=1\) 和 \(s=0\) 的四个态，并说明 \(S^2\) 的本征值。</summary>
+  <div class="q-answer">
+    \[ |1,1\rangle=|\uparrow\uparrow\rangle,\quad |1,0\rangle=\frac{1}{\sqrt2}(|\uparrow\downarrow\rangle+|\downarrow\uparrow\rangle),\quad |1,-1\rangle=|\downarrow\downarrow\rangle, \]
+    \[ |0,0\rangle=\frac{1}{\sqrt2}(|\uparrow\downarrow\rangle-|\downarrow\uparrow\rangle). \]
+    <p>三重态 \(S^2=2\hbar^2\)；单态 \(S^2=0\)。</p>
+  </div>
+</details>
+
+<details class="q-card">
+  <summary>Q4　氦基态为什么自旋一定是单态？如果两个电子自旋平行，空间部分会怎样？</summary>
+  <div class="q-answer">
+    <p>基态空间部分 \(\psi_{100}(r_1)\psi_{100}(r_2)\) 对称。电子是费米子，总波函数必须反对称，所以自旋部分必须反对称，即单态。</p>
+    <p>若自旋平行（三重态，对称），空间部分必须反对称；但两个电子都在 \(1s\) 时空间乘积对称，无法构造非零的反对称组合，所以不成立。</p>
+  </div>
+</details>
+
+<h4 class="qgroup">四、固体（§5.3）</h4>
+
+<details class="q-card">
+  <summary>Q1　推导 \(k_F=(3\pi^2\rho)^{1/3}\)，说明自旋因子 2 和八分之一球各出现在哪里。</summary>
+  <div class="q-answer">
+    <p>占据态数 \(Nq/2\)；八分之一费米球体积 \(\frac18\cdot\frac43\pi k_F^3\)；每个态占 \(\pi^3/V\)。于是</p>
+    \[ \frac16\pi k_F^3=\frac{Nq}{2}\frac{\pi^3}{V}\ \Longrightarrow\ k_F=(3\pi^2Nq/V)^{1/3}. \]
+    <p>自旋因子给分母 2；八分之一球给左边的 \(1/6\)（而不是 \(4\pi/3\)）。</p>
+  </div>
+</details>
+
+<details class="q-card">
+  <summary>Q2　写出 \(E_F\)、总能量 \(E_{\rm tot}\) 和简并压 \(P\) 的表达式。</summary>
+  <div class="q-answer">
+    \[ E_F=\frac{\hbar^2}{2m}(3\pi^2\rho)^{2/3},\qquad E_{\rm tot}=\frac35NE_F, \]
+    \[ P=\frac23\frac{E_{\rm tot}}{V}=\frac25\rho E_F. \]
+    <p>其中 \(\rho=Nq/V\) 是电子数密度。</p>
+  </div>
+</details>
+
+<details class="q-card">
+  <summary>Q3　为什么零温自由电子气仍有压力？经典理想气体在 \(T=0\) 时压力是多少？</summary>
+  <div class="q-answer">
+    <p>费米子不能全部占据最低能级；零温下电子仍填到 \(E_F\)，总能量随体积减小而增大，所以 \(P=-\partial E_{\rm tot}/\partial V>0\)。这是泡利原理导致的“简并压”。</p>
+    <p>经典理想气体 \(P=nk_BT\)，\(T=0\) 时为零；简并压不是热运动，不能套这个公式。</p>
+  </div>
+</details>
+
+<details class="q-card">
+  <summary>Q4　金属的费米温度通常远高于室温，这对热容意味着什么？</summary>
+  <div class="q-answer">
+    <p>只有费米面附近约 \(k_BT\) 范围内的电子能被热激发，绝大多数深层电子被泡利阻塞。因此电子热容比经典 equipartition 预期小得多，近似按 \(T/T_F\) 压低。</p>
+  </div>
+</details>
+
+<h4 class="qgroup">五、微扰理论（第7章）</h4>
+
+<details class="q-card">
+  <summary>Q1　非简并微扰的一阶能量公式是什么？为什么简并时不能直接套？</summary>
+  <div class="q-answer">
+    <p>\[ E_n^1=\langle n^0|H'|n^0\rangle. \]</p>
+    <p>简并时，微扰会把简并子空间内的态混合；非简并公式中的分母 \(E_n^0-E_m^0\) 出现零，必须改为在简并子空间内对角化 \(W_{ij}=\langle i|H'|j\rangle\)。</p>
+  </div>
+</details>
+
+<details class="q-card">
+  <summary>Q2　二重简并，\(W_{aa}=W_{bb}=0\)，\(W_{ab}=V\)。一级修正和好态是什么？</summary>
+  <div class="q-answer">
+    <p>\[ W=\begin{pmatrix}0&V\\V&0\end{pmatrix},\qquad E_\pm^1=\pm V. \]</p>
+    <p>好态：\[ |\pm\rangle=\frac{1}{\sqrt2}(|a\rangle\pm|b\rangle). \]</p>
+    <p>简并被完全解除，分裂宽度 \(2|V|\)。</p>
+  </div>
+</details>
+
+<details class="q-card">
+  <summary>Q3　三维立方势阱第一激发态三重简并，微扰只加在 \(0\lt x\lt a/2,0\lt y\lt a/2\)。为什么不能只取 \(W\) 的对角元？</summary>
+  <div class="q-answer">
+    <p>因为三个波函数在微扰区域内有非零重叠，\(W_{bc}\ne0\)。只取对角元会漏掉混合；必须对角化整个 \(W\)。</p>
+    <p>本题 \(W=\frac{V_0}{4}\begin{pmatrix}1&0&0\\0&1&\kappa\\0&\kappa&1\end{pmatrix}\)，本征值为 \(\frac{V_0}{4},\frac{V_0}{4}(1+\kappa),\frac{V_0}{4}(1-\kappa)\)。</p>
+  </div>
+</details>
+
+<details class="q-card">
+  <summary>Q4　二阶能量公式的分母是什么？为什么基态的二阶修正通常是负的？</summary>
+  <div class="q-answer">
+    <p>\[ E_n^2=\sum_{m\ne n}\frac{|\langle m|H'|n\rangle|^2}{E_n^0-E_m^0}. \]</p>
+    <p>对基态，\(E_n^0\lt E_m^0\)，分母为负，分子非负，所以每一项都 \(\le0\)，总和为负。物理上，微扰使基态“避开”激发态，能量被压低。</p>
+  </div>
+</details>
+
 </main>
 </div>
 
 <button class="to-top" id="toTop" onclick="window.scrollTo({top:0,behavior:'smooth'})" title="回到顶部">↑</button>
 
 <footer>
-  Griffiths《量子力学概论》第二版（中译本）· 课件范围：绪论、概率论与第 1–4 章<br>
+  Griffiths《量子力学概论》第二版（中译本）· 课件范围：绪论、概率论与第 1–5、7 章<br>
   按「物理图像 — 推导脉络 — 关键结论 — 易错点」组织 · 每节标注原书页码与对应课件 · 供上课同步与考前复习使用<br>
   <span style="opacity:.7">公式排版：新内容用本地 KaTeX（无需联网），旧内容为 HTML 排版；打印时推导块会自动展开</span>
 </footer>
