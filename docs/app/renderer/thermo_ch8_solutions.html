@@ -366,6 +366,23 @@
 
   .qcard { scroll-margin-top: 78px; }
   .qhead .tag { white-space: nowrap; }
+  .basisbox {
+    margin:6px 0 10px; padding:10px 13px; border-radius:9px;
+    background:#eef5ff; border:1px solid #cfe0f4; color:#2f4f6f;
+    font-size:.86rem; line-height:1.65;
+  }
+  .flow {
+    margin:10px 0 12px; border:1px solid #d8e5f2; border-radius:10px;
+    overflow:hidden; background:#fbfdff;
+  }
+  .flow-h { padding:7px 12px; background:#eaf3fc; color:#315d8a; font-weight:700; font-size:.86rem; }
+  .flow-wrap { overflow-x:auto; }
+  .flow table { width:100%; border-collapse:collapse; font-size:.78rem; line-height:1.55; }
+  .flow th { text-align:left; padding:6px 8px; background:#f2f8fe; color:#315d8a; border-bottom:1px solid #d8e5f2; white-space:nowrap; }
+  .flow td { padding:6px 8px; border-bottom:1px solid #edf3f9; vertical-align:top; }
+  .flow td.fs { white-space:nowrap; color:#315d8a; font-weight:700; width:5%; }
+  .flow td.src { color:#6b7f92; font-size:.74rem; width:34%; }
+  @media(max-width:700px){ .flow table{font-size:.72rem} .flow td.src{width:38%} }
 </style>
 </head>
 
@@ -439,7 +456,15 @@
   </div>
   <div class="qbody">
     <div class="problem"><span class="problem-label">题目</span><p>求弱简并理想费米气体和玻色气体的压强与熵。</p></div>
+    <div class="basisbox"><b>本题依据：</b>巨配分函数与弱简并展开：§8.1 的 \(\ln\Xi\)、\(N=-\partial_\alpha\ln\Xi\)、\(pV=kT\ln\Xi\)，以及 §8.2 的 \(z=e^{-\alpha}\ll1\) 展开。</div>
     <div class="callout gold"><b>思路：</b>用巨配分函数按逸度 \(z=e^{-\alpha}\) 展开。弱简并意味着 \(z\ll1\)，也就是 \(x=n\lambda^3/g\ll1\)；保留到 \(x\) 的一次项。</div>
+    <div class="flow">
+  <div class="flow-h">作答流程与依据</div>
+  <div class="flow-wrap"><table>
+    <thead><tr><th>步骤</th><th>做什么</th><th>依据 / 来源</th></tr></thead>
+    <tbody><tr><td class="fs">①</td><td>定义热波长 \(\lambda=h/\sqrt{2\pi mkT}\)、\(x=n\lambda^3/g\)，确认 \(x\ll1\)。</td><td class="src">弱简并条件；§8.2</td></tr><tr><td class="fs">②</td><td>把 \(\ln\Xi\) 按 \(z=e^{-\alpha}\) 展开到 \(z^2\)。</td><td class="src">§8.1 巨配分函数；§8.2 逸度展开</td></tr><tr><td class="fs">③</td><td>用 \(N=z\partial_z\ln\Xi\) 得 \(N(z)\)，反解 \(z=x\pm x^2/2^{3/2}\)。</td><td class="src">粒子数公式 \(N=-\partial_\alpha\ln\Xi\)</td></tr><tr><td class="fs">④</td><td>用 \(pV=kT\ln\Xi\) 得压强修正。</td><td class="src">巨势 \(J=-pV=-kT\ln\Xi\)</td></tr><tr><td class="fs">⑤</td><td>用 \(S=(U+pV-\mu N)/T\)，并取 \(U=\frac32pV\)、\(\mu=kT\ln z\)。</td><td class="src">热力学关系；非相对论 \(U=\frac32pV\)</td></tr></tbody>
+  </table></div>
+</div>
     <ol class="steps"><li><div class="step-title">定义热波长和简并参数</div><div class="step-body"><p>\[
           \lambda=\frac{h}{\sqrt{2\pi mkT}},
           \qquad
@@ -515,7 +540,15 @@
   </div>
   <div class="qbody">
     <div class="problem"><span class="problem-label">题目</span><p>证明：在热力学极限下，均匀的二维理想玻色气体不会发生玻色–爱因斯坦凝聚。</p></div>
+    <div class="basisbox"><b>本题依据：</b>二维自由粒子态密度为常数；玻色分布与 BEC 判据见 §8.3。关键是 \(\mu\to0\) 时激发态积分是否收敛。</div>
     <div class="callout gold"><b>思路：</b>二维自由粒子的态密度是常数，不会随能量趋于零而消失。于是低能激发态的容量在 \(\mu\to0\) 时对数发散，可以把任意多的粒子装进激发态，不需要宏观占据基态。</div>
+    <div class="flow">
+  <div class="flow-h">作答流程与依据</div>
+  <div class="flow-wrap"><table>
+    <thead><tr><th>步骤</th><th>做什么</th><th>依据 / 来源</th></tr></thead>
+    <tbody><tr><td class="fs">①</td><td>写二维自由粒子态密度 \(D(\varepsilon)=g_sAm/(2\pi\hbar^2)\)（常数）。</td><td class="src">二维 \(k\) 空间态数；自旋简并度 \(g_s\)</td></tr><tr><td class="fs">②</td><td>写激发态粒子数 \(N_{\rm ex}=\int D/(e^{(\varepsilon-\mu)/kT}-1)d\varepsilon\)。</td><td class="src">玻色分布；§8.3</td></tr><tr><td class="fs">③</td><td>令 \(\mu\to0^-\)，看积分是否收敛。</td><td class="src">BEC 判据：激发态能否容纳全部 \(N\)</td></tr><tr><td class="fs">④</td><td>积分在低能端像 \(\int d\varepsilon/\varepsilon\) 对数发散，故对任意 \(T>0\) 都能取 \(\mu<0\) 容纳 \(N\)。</td><td class="src">二维常数态密度的特殊性质</td></tr></tbody>
+  </table></div>
+</div>
     <ol class="steps"><li><div class="step-title">二维态密度</div><div class="step-body"><p>面积 \(A\)、自旋简并度 \(g_s\) 的二维自由气体：</p>
         \[
           D(\varepsilon)=\frac{g_sAm}{2\pi\hbar^2}
@@ -527,11 +560,18 @@
           \frac{D(\varepsilon)\,d\varepsilon}
           {e^{(\varepsilon-\mu)/(kT)}-1}.
         \]</p>
-        <p>当 \(\mu\to0^-\) 时，这个积分在 \(\varepsilon\to0\) 处像</p>
+        <p>对常数 \(D\)，这个积分可以先算出来：</p>
         \[
-          \int_0\frac{d\varepsilon}{\varepsilon}
+          N_{\rm ex}
+          =DkT\int_{\mu/kT}^{\infty}\frac{dx}{e^x-1}
+          =-DkT\ln\left(1-e^{\mu/kT}\right).
         \]
-        <p>一样对数发散，而不是收敛到有限值。</p></div></li><li><div class="step-title">结论</div><div class="step-body"><p>对任意有限温度 \(T>0\)，总可以取一个负的 \(\mu\)，使 \(N_{\rm ex}=N\)。因此不需要让 \(\mu\to0\)，也就不需要宏观占据 \(\varepsilon=0\) 的基态。</p>
+        <p>当 \(\mu\to0^-\) 时，</p>
+        \[
+          -DkT\ln\left(1-e^{\mu/kT}\right)
+          \sim-DkT\ln\left(-\frac{\mu}{kT}\right)\to+\infty.
+        \]
+        <p>低能端像 \(\int d\varepsilon/\varepsilon\) 一样对数发散，而不是收敛到有限值。</p></div></li><li><div class="step-title">结论</div><div class="step-body"><p>对任意有限温度 \(T>0\)，总可以取一个负的 \(\mu\)，使 \(N_{\rm ex}=N\)。因此不需要让 \(\mu\to0\)，也就不需要宏观占据 \(\varepsilon=0\) 的基态。</p>
         <p>二维玻色气体只在 \(T=0\) 时全部粒子落在基态；在有限温度没有 BEC。</p></div></li></ol>
     <div class="result"><span class="result-label">结果</span><p>均匀二维理想玻色气体在 \(T>0\) 不发生 BEC；临界温度 \(T_c=0\)。</p>
     <p>对比：三维态密度 \(D(\varepsilon)\propto\varepsilon^{1/2}\)，低能处趋于零，积分在 \(\mu\to0\) 时有限，所以才有 \(T_c>0\)。</p></div>
@@ -563,7 +603,15 @@
       \bar\omega=(\omega_1\omega_2\omega_3)^{1/3}.
     \]
     <p>并证明 \(N_0/N=1-(T/T_c)^3\)。</p></div>
+    <div class="basisbox"><b>本题依据：</b>三维谐振子能级、态数 \(\mathcal N(E)\)、BEC 条件 \(\mu\to\varepsilon_0\)；方法同 §8.3 的三维自由气体，只是态密度换成 \(g(E)\propto E^2\)。</div>
     <div class="callout gold"><b>思路：</b>把三维谐振子能级当成“量子态”，用态密度积分算激发态能容纳多少粒子。令 \(\mu\to\varepsilon_0\)，激发态容量达到最大值；这个最大值随 \(T^3\) 增长，于是存在临界温度。</div>
+    <div class="flow">
+  <div class="flow-h">作答流程与依据</div>
+  <div class="flow-wrap"><table>
+    <thead><tr><th>步骤</th><th>做什么</th><th>依据 / 来源</th></tr></thead>
+    <tbody><tr><td class="fs">①</td><td>写谐振子能级 \(\varepsilon=\varepsilon_0+\hbar\omega_1n_1+\hbar\omega_2n_2+\hbar\omega_3n_3\)。</td><td class="src">三维各向异性谐振子</td></tr><tr><td class="fs">②</td><td>数 \(n_1,n_2,n_3\ge0\) 且激发能 \(\le E\) 的态数，得到四面体体积 \(\mathcal N(E)\)。</td><td class="src">正整数点计数；\(n_i\) 从 0 起</td></tr><tr><td class="fs">③</td><td>对 \(E\) 求导得 \(g(E)=E^2/[2(\hbar\bar\omega)^3]\)。</td><td class="src">态密度定义 \(g=d\mathcal N/dE\)</td></tr><tr><td class="fs">④</td><td>令 \(\mu\to\varepsilon_0\)，积分 \(N_{\rm ex}=\int g/(e^{E/kT}-1)dE\)。</td><td class="src">BEC 条件；玻色分布</td></tr><tr><td class="fs">⑤</td><td>用 \(\int x^2/(e^x-1)dx=2\zeta(3)\) 得 \(N_{\rm ex}=1.202(kT/\hbar\bar\omega)^3\)。</td><td class="src">Gamma/zeta 积分</td></tr><tr><td class="fs">⑥</td><td>令 \(N_{\rm ex}=N\) 得 \(T_c\)；\(T\lt T_c\) 时剩余粒子在基态。</td><td class="src">粒子数守恒；宏观占据</td></tr></tbody>
+  </table></div>
+</div>
     <ol class="steps"><li><div class="step-title">写单粒子能级</div><div class="step-body"><p>\[
           \varepsilon_{n_1n_2n_3}
           =\varepsilon_0+\hbar\omega_1n_1+\hbar\omega_2n_2
@@ -641,7 +689,15 @@
     <div class="problem"><span class="problem-label">题目</span><p>计算温度为 \(T\) 时，体积 \(V\) 内光子气体的平均总光子数，并估算：</p>
     <p>(a) \(T=1000\,\mathrm K\) 的平衡辐射；</p>
     <p>(b) \(T=3\,\mathrm K\) 的宇宙背景辐射中的光子数密度。</p></div>
+    <div class="basisbox"><b>本题依据：</b>光子气体 §8.4：光子态密度、Planck 分布 \(\bar n=1/(e^{\hbar\omega/kT}-1)\)，以及 \(\int_0^\infty x^2/(e^x-1)dx=2\zeta(3)\)。</div>
     <div class="callout gold"><b>思路：</b>光子数不是守恒量，\(\mu=0\)。用 Planck 分布 \(\bar n=1/(e^{\hbar\omega/kT}-1)\) 乘光子态密度积分；积分给出 \(\zeta(3)\)。</div>
+    <div class="flow">
+  <div class="flow-h">作答流程与依据</div>
+  <div class="flow-wrap"><table>
+    <thead><tr><th>步骤</th><th>做什么</th><th>依据 / 来源</th></tr></thead>
+    <tbody><tr><td class="fs">①</td><td>写光子态密度 \(g(\omega)d\omega=V\omega^2/(\pi^2c^3)d\omega\)（两个偏振）。</td><td class="src">\(k\) 空间态数；\(\omega=ck\)</td></tr><tr><td class="fs">②</td><td>乘 Planck 平均光子数 \(\bar n=1/(e^{\hbar\omega/kT}-1)\) 并对 \(\omega\) 积分。</td><td class="src">光子气体 §8.4；\(\mu=0\)</td></tr><tr><td class="fs">③</td><td>换 \(x=\hbar\omega/kT\)，用 \(\int x^2/(e^x-1)dx=2\zeta(3)\)。</td><td class="src">标准积分</td></tr><tr><td class="fs">④</td><td>代入 \(T=1000\) K、\(3\) K 得数密度。</td><td class="src">数值代入</td></tr></tbody>
+  </table></div>
+</div>
     <ol class="steps"><li><div class="step-title">光子态密度</div><div class="step-body"><p>两个偏振：</p>
         \[
           g(\omega)d\omega=\frac{V\omega^2}{\pi^2c^3}d\omega.
@@ -693,7 +749,15 @@
   </div>
   <div class="qbody">
     <div class="problem"><span class="problem-label">题目</span><p>太阳辐射能的极大值在 \(\lambda\approx480\,\mathrm{nm}\) 处。假设太阳是黑体，求太阳表面温度。</p></div>
+    <div class="basisbox"><b>本题依据：</b>Wien 位移律 §8.4：\(\lambda_{\max}T=hc/(4.965k)\)；常数 4.965 来自黑体谱极大值方程。</div>
     <div class="callout gold"><b>思路：</b>用 Wien 位移律 \(\lambda_{\max}T=b\)，其中 \(b=hc/(4.965k)=2.898\times10^{-3}\,\mathrm{m\cdot K}\)。</div>
+    <div class="flow">
+  <div class="flow-h">作答流程与依据</div>
+  <div class="flow-wrap"><table>
+    <thead><tr><th>步骤</th><th>做什么</th><th>依据 / 来源</th></tr></thead>
+    <tbody><tr><td class="fs">①</td><td>把太阳看成黑体，谱极大满足 Wien 位移律。</td><td class="src">§8.4；黑体辐射</td></tr><tr><td class="fs">②</td><td>写 \(\lambda_{\max}T=hc/(4.965k)=2.898\times10^{-3}\) m·K。</td><td class="src">Wien 位移律；\(x=4.965\)</td></tr><tr><td class="fs">③</td><td>代入 \(\lambda_{\max}=480\) nm 求 \(T\)。</td><td class="src">单位换算</td></tr></tbody>
+  </table></div>
+</div>
     <ol class="steps"><li><div class="step-title">Wien 位移律</div><div class="step-body"><p>\[
           \lambda_{\max}T
           =\frac{hc}{4.965k}
@@ -719,7 +783,15 @@
   </div>
   <div class="qbody">
     <div class="problem"><span class="problem-label">题目</span><p>银的电子数密度为 \(n=5.9\times10^{28}\,\mathrm{m^{-3}}\)。试求 0 K 时电子的费米能级、费米速率和简并压。</p></div>
+    <div class="basisbox"><b>本题依据：</b>金属自由电子气 §8.5：三维费米球、自旋简并度 2、\(E_F=\hbar^2k_F^2/(2m)\)、\(p=2U/3V\)。</div>
     <div class="callout gold"><b>思路：</b>自由电子自旋 2，三维费米球：\(k_F=(3\pi^2n)^{1/3}\)，\(E_F=\hbar^2k_F^2/(2m)\)，\(v_F=\hbar k_F/m\)，\(p=2nE_F/5\)。</div>
+    <div class="flow">
+  <div class="flow-h">作答流程与依据</div>
+  <div class="flow-wrap"><table>
+    <thead><tr><th>步骤</th><th>做什么</th><th>依据 / 来源</th></tr></thead>
+    <tbody><tr><td class="fs">①</td><td>由 \(n\) 和自旋 2 定 \(k_F=(3\pi^2n)^{1/3}\)。</td><td class="src">三维费米球；§8.5</td></tr><tr><td class="fs">②</td><td>算 \(E_F=\hbar^2k_F^2/(2m)\)。</td><td class="src">自由电子色散</td></tr><tr><td class="fs">③</td><td>算 \(v_F=\hbar k_F/m\)。</td><td class="src">费米速度定义</td></tr><tr><td class="fs">④</td><td>用 \(p=2nE_F/5\) 算简并压。</td><td class="src">\(p=2U/3V\)，\(U=3NE_F/5\)</td></tr></tbody>
+  </table></div>
+</div>
     <ol class="steps"><li><div class="step-title">费米波矢</div><div class="step-body"><p>\[
           k_F=(3\pi^2n)^{1/3}
           =(3\pi^2\times5.9\times10^{28})^{1/3}
@@ -766,7 +838,15 @@
     \[
       a=\frac{v_F}{\sqrt3}.
     \]</div>
+    <div class="basisbox"><b>本题依据：</b>§8.5 费米气体状态方程 \(p=2nE_F/5\)；声速定义 \(a^2=(\partial p/\partial\rho)_S\)，0 K 沿等熵线。</div>
     <div class="callout gold"><b>思路：</b>0 K 时 \(p=\frac25nE_F\)，而 \(E_F\propto n^{2/3}\)，所以 \(p\propto n^{5/3}\)。求导后把结果写成 \(v_F^2/3\)。</div>
+    <div class="flow">
+  <div class="flow-h">作答流程与依据</div>
+  <div class="flow-wrap"><table>
+    <thead><tr><th>步骤</th><th>做什么</th><th>依据 / 来源</th></tr></thead>
+    <tbody><tr><td class="fs">①</td><td>写 \(p=2nE_F/5\)，\(E_F\propto n^{2/3}\)。</td><td class="src">§8.5 状态方程</td></tr><tr><td class="fs">②</td><td>对 \(n\) 求导，得 \(dp/dn=2E_F/3\)。</td><td class="src">幂函数求导</td></tr><tr><td class="fs">③</td><td>把质量密度写成 \(\rho=mn\)，用 \(a^2=(1/m)dp/dn\)。</td><td class="src">声速定义；等熵</td></tr><tr><td class="fs">④</td><td>用 \(E_F=\frac12mv_F^2\) 得 \(a^2=v_F^2/3\)。</td><td class="src">费米速度定义</td></tr></tbody>
+  </table></div>
+</div>
     <ol class="steps"><li><div class="step-title">写状态方程</div><div class="step-body"><p>\[
           p=\frac25nE_F,
           \qquad
@@ -800,7 +880,15 @@
   </div>
   <div class="qbody">
     <div class="problem"><span class="problem-label">题目</span><p>假设自由电子在二维平面上运动，面密度为 \(n\)。试求 0 K 时二维电子气体的费米能级、内能和简并压。</p></div>
+    <div class="basisbox"><b>本题依据：</b>二维自由电子气：二维态密度为常数；费米球、\(U=\int\varepsilon D(\varepsilon)d\varepsilon\)；二维压强 \(p=U/A\)。</div>
     <div class="callout gold"><b>思路：</b>二维自由电子态密度是常数；先由 \(n=k_F^2/(2\pi)\) 定 \(k_F\)，再积分求内能，最后用 \(p=U/A\)。</div>
+    <div class="flow">
+  <div class="flow-h">作答流程与依据</div>
+  <div class="flow-wrap"><table>
+    <thead><tr><th>步骤</th><th>做什么</th><th>依据 / 来源</th></tr></thead>
+    <tbody><tr><td class="fs">①</td><td>二维费米面：\(n=k_F^2/(2\pi)\)（自旋 2）。</td><td class="src">二维 \(k\) 空间态数</td></tr><tr><td class="fs">②</td><td>得 \(k_F=\sqrt{2\pi n}\)、\(E_F=\pi\hbar^2n/m\)。</td><td class="src">自由电子色散</td></tr><tr><td class="fs">③</td><td>二维态密度 \(D(\varepsilon)=Am/(\pi\hbar^2)\)，积分得 \(U/A=\pi\hbar^2n^2/(2m)\)。</td><td class="src">态密度；费米积分</td></tr><tr><td class="fs">④</td><td>二维 \(p=U/A\)，得 \(p=nE_F/2\)。</td><td class="src">二维热力学关系</td></tr></tbody>
+  </table></div>
+</div>
     <ol class="steps"><li><div class="step-title">二维费米波矢</div><div class="step-body"><p>自旋 2，二维 \(k\) 空间面积元：</p>
         \[
           n=\frac{N}{A}=\frac{k_F^2}{2\pi}.
@@ -855,7 +943,15 @@
       +\frac{m}{2}(\omega^2x^2+\omega^2y^2+\lambda^2\omega^2z^2).
     \]
     <p>求 0 K 时费米气体的化学势和粒子的平均能量。设 \(N=10^5,\omega=3800\,\mathrm{s^{-1}},\lambda=2\)，求数值结果。</p></div>
+    <div class="basisbox"><b>本题依据：</b>三维各向异性谐振子能级；费米分布 T=0 极限；态数 \(\mathcal N(E)\) 的四面体体积近似；自旋极化 \(g_s=1\)。</div>
     <div class="callout gold"><b>思路：</b>自旋极化 → 每个态只放一个粒子。把能级看成三维谐振子，求 \(E\le E_F\) 的态数，得到 \(N\propto E_F^3\)；平均能量用 \(\int E g(E)dE\)。</div>
+    <div class="flow">
+  <div class="flow-h">作答流程与依据</div>
+  <div class="flow-wrap"><table>
+    <thead><tr><th>步骤</th><th>做什么</th><th>依据 / 来源</th></tr></thead>
+    <tbody><tr><td class="fs">①</td><td>写各向异性谐振子能级和零点能。</td><td class="src">谐振子；\(g_s=1\)</td></tr><tr><td class="fs">②</td><td>数 \(n_x+n_y+\lambda n_z\le E/(\hbar\omega)\) 的态数，得 \(\mathcal N(E)\)。</td><td class="src">四面体体积；自旋极化</td></tr><tr><td class="fs">③</td><td>求导得 \(g(E)=E^2/[2\lambda(\hbar\omega)^3]\)。</td><td class="src">态密度</td></tr><tr><td class="fs">④</td><td>积分到 \(E_F\) 得 \(E_F=(6\lambda N)^{1/3}\hbar\omega\)。</td><td class="src">\(N=\int g dE\)</td></tr><tr><td class="fs">⑤</td><td>算平均能量 \(U/N=3E_F/4\)。</td><td class="src">\(\int E g dE/N\)</td></tr><tr><td class="fs">⑥</td><td>数值代入；说明相对基态/绝对零点。</td><td class="src">\(N=10^5,\omega=3800,\lambda=2\)</td></tr></tbody>
+  </table></div>
+</div>
     <ol class="steps"><li><div class="step-title">单粒子能级</div><div class="step-body"><p>令</p>
         \[
           \varepsilon=\varepsilon_0+\hbar\omega n_x+\hbar\omega n_y
@@ -932,7 +1028,15 @@
       R=(1.3\times10^{-15}\ \mathrm m)A^{1/3}.
     \]
     <p>设质子数与中子数相等，均为 \(A/2\)。把核内质子和中子看作简并费米气体，求核内密度 \(n\)、二者的 \(\mu(0)\) 以及核内核子的平均动能。核子质量取 \(m=1.67\times10^{-27}\,\mathrm{kg}\)。</p></div>
+    <div class="basisbox"><b>本题依据：</b>核物质费米气体 §8.5：核半径 \(R=r_0A^{1/3}\)、每种核子密度 \(n/2\)、自旋 1/2 的费米球。</div>
     <div class="callout gold"><b>思路：</b>核体积 \(V=\frac43\pi R^3\propto A\)，所以核密度与 \(A\) 无关。质子和中子各占一半密度，各自用自旋 1/2 的费米气体公式。</div>
+    <div class="flow">
+  <div class="flow-h">作答流程与依据</div>
+  <div class="flow-wrap"><table>
+    <thead><tr><th>步骤</th><th>做什么</th><th>依据 / 来源</th></tr></thead>
+    <tbody><tr><td class="fs">①</td><td>由 \(R=r_0A^{1/3}\) 算体积和总核子密度 \(n=A/V\)。</td><td class="src">核半径经验公式</td></tr><tr><td class="fs">②</td><td>质子、中子各 \(A/2\)，所以 \(n_p=n_n=n/2\)。</td><td class="src">电荷/质量数分配</td></tr><tr><td class="fs">③</td><td>各自用 \(p_F=\hbar(3\pi^2n_i)^{1/3}\)。</td><td class="src">自旋 1/2 费米球</td></tr><tr><td class="fs">④</td><td>算 \(E_F=p_F^2/(2m)\)，即 \(\mu_p(0)=\mu_n(0)\)。</td><td class="src">自由核子色散；不计静止质量</td></tr><tr><td class="fs">⑤</td><td>平均动能 \(3E_F/5\)。</td><td class="src">费米气体 \(U=3NE_F/5\)</td></tr></tbody>
+  </table></div>
+</div>
     <ol class="steps"><li><div class="step-title">核密度</div><div class="step-body"><p>\[
           V=\frac43\pi R^3
           =\frac43\pi(1.3\times10^{-15})^3A.

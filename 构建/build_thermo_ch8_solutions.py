@@ -30,6 +30,22 @@ def card(num, title, tag, problem, idea, steps, result, pitfall):
         f'<li><div class="step-title">{t}</div><div class="step-body">{b}</div></li>'
         for t, b in steps
     )
+    basis_html = ""
+    if BASIS.get(num):
+        basis_html = f'<div class="basisbox"><b>本题依据：</b>{BASIS[num]}</div>'
+    flow_html = ""
+    if FLOW.get(num):
+        rows = "".join(
+            f'<tr><td class="fs">{a}</td><td>{b}</td><td class="src">{c}</td></tr>'
+            for a, b, c in FLOW[num]
+        )
+        flow_html = f'''<div class="flow">
+  <div class="flow-h">作答流程与依据</div>
+  <div class="flow-wrap"><table>
+    <thead><tr><th>步骤</th><th>做什么</th><th>依据 / 来源</th></tr></thead>
+    <tbody>{rows}</tbody>
+  </table></div>
+</div>'''
     return f'''
 <article class="qcard" id="q{num.replace('.', '_')}">
   <div class="qhead">
@@ -39,7 +55,9 @@ def card(num, title, tag, problem, idea, steps, result, pitfall):
   </div>
   <div class="qbody">
     <div class="problem"><span class="problem-label">题目</span>{problem}</div>
+    {basis_html}
     <div class="callout gold"><b>思路：</b>{idea}</div>
+    {flow_html}
     <ol class="steps">{step_html}</ol>
     <div class="result"><span class="result-label">结果</span>{result}</div>
     <div class="callout pink"><b>易错点：</b>{pitfall}</div>
@@ -47,6 +65,88 @@ def card(num, title, tag, problem, idea, steps, result, pitfall):
 </article>
 '''
 
+
+
+BASIS = {
+ "8.3": r"巨配分函数与弱简并展开：§8.1 的 \(\ln\Xi\)、\(N=-\partial_\alpha\ln\Xi\)、\(pV=kT\ln\Xi\)，以及 §8.2 的 \(z=e^{-\alpha}\ll1\) 展开。",
+ "8.4": r"二维自由粒子态密度为常数；玻色分布与 BEC 判据见 §8.3。关键是 \(\mu\to0\) 时激发态积分是否收敛。",
+ "8.5": r"三维谐振子能级、态数 \(\mathcal N(E)\)、BEC 条件 \(\mu\to\varepsilon_0\)；方法同 §8.3 的三维自由气体，只是态密度换成 \(g(E)\propto E^2\)。",
+ "8.7": r"光子气体 §8.4：光子态密度、Planck 分布 \(\bar n=1/(e^{\hbar\omega/kT}-1)\)，以及 \(\int_0^\infty x^2/(e^x-1)dx=2\zeta(3)\)。",
+ "8.9": r"Wien 位移律 §8.4：\(\lambda_{\max}T=hc/(4.965k)\)；常数 4.965 来自黑体谱极大值方程。",
+ "8.13": r"金属自由电子气 §8.5：三维费米球、自旋简并度 2、\(E_F=\hbar^2k_F^2/(2m)\)、\(p=2U/3V\)。",
+ "8.16": r"§8.5 费米气体状态方程 \(p=2nE_F/5\)；声速定义 \(a^2=(\partial p/\partial\rho)_S\)，0 K 沿等熵线。",
+ "8.19": r"二维自由电子气：二维态密度为常数；费米球、\(U=\int\varepsilon D(\varepsilon)d\varepsilon\)；二维压强 \(p=U/A\)。",
+ "8.22": r"三维各向异性谐振子能级；费米分布 T=0 极限；态数 \(\mathcal N(E)\) 的四面体体积近似；自旋极化 \(g_s=1\)。",
+ "8.24": r"核物质费米气体 §8.5：核半径 \(R=r_0A^{1/3}\)、每种核子密度 \(n/2\)、自旋 1/2 的费米球。",
+}
+
+FLOW = {
+ "8.3": [
+  ("①", r"定义热波长 \(\lambda=h/\sqrt{2\pi mkT}\)、\(x=n\lambda^3/g\)，确认 \(x\ll1\)。", r"弱简并条件；§8.2"),
+  ("②", r"把 \(\ln\Xi\) 按 \(z=e^{-\alpha}\) 展开到 \(z^2\)。", r"§8.1 巨配分函数；§8.2 逸度展开"),
+  ("③", r"用 \(N=z\partial_z\ln\Xi\) 得 \(N(z)\)，反解 \(z=x\pm x^2/2^{3/2}\)。", r"粒子数公式 \(N=-\partial_\alpha\ln\Xi\)"),
+  ("④", r"用 \(pV=kT\ln\Xi\) 得压强修正。", r"巨势 \(J=-pV=-kT\ln\Xi\)"),
+  ("⑤", r"用 \(S=(U+pV-\mu N)/T\)，并取 \(U=\frac32pV\)、\(\mu=kT\ln z\)。", r"热力学关系；非相对论 \(U=\frac32pV\)"),
+ ],
+ "8.4": [
+  ("①", r"写二维自由粒子态密度 \(D(\varepsilon)=g_sAm/(2\pi\hbar^2)\)（常数）。", r"二维 \(k\) 空间态数；自旋简并度 \(g_s\)"),
+  ("②", r"写激发态粒子数 \(N_{\rm ex}=\int D/(e^{(\varepsilon-\mu)/kT}-1)d\varepsilon\)。", r"玻色分布；§8.3"),
+  ("③", r"令 \(\mu\to0^-\)，看积分是否收敛。", r"BEC 判据：激发态能否容纳全部 \(N\)"),
+  ("④", r"积分在低能端像 \(\int d\varepsilon/\varepsilon\) 对数发散，故对任意 \(T>0\) 都能取 \(\mu<0\) 容纳 \(N\)。", r"二维常数态密度的特殊性质"),
+ ],
+ "8.5": [
+  ("①", r"写谐振子能级 \(\varepsilon=\varepsilon_0+\hbar\omega_1n_1+\hbar\omega_2n_2+\hbar\omega_3n_3\)。", r"三维各向异性谐振子"),
+  ("②", r"数 \(n_1,n_2,n_3\ge0\) 且激发能 \(\le E\) 的态数，得到四面体体积 \(\mathcal N(E)\)。", r"正整数点计数；\(n_i\) 从 0 起"),
+  ("③", r"对 \(E\) 求导得 \(g(E)=E^2/[2(\hbar\bar\omega)^3]\)。", r"态密度定义 \(g=d\mathcal N/dE\)"),
+  ("④", r"令 \(\mu\to\varepsilon_0\)，积分 \(N_{\rm ex}=\int g/(e^{E/kT}-1)dE\)。", r"BEC 条件；玻色分布"),
+  ("⑤", r"用 \(\int x^2/(e^x-1)dx=2\zeta(3)\) 得 \(N_{\rm ex}=1.202(kT/\hbar\bar\omega)^3\)。", r"Gamma/zeta 积分"),
+  ("⑥", r"令 \(N_{\rm ex}=N\) 得 \(T_c\)；\(T\lt T_c\) 时剩余粒子在基态。", r"粒子数守恒；宏观占据"),
+ ],
+ "8.7": [
+  ("①", r"写光子态密度 \(g(\omega)d\omega=V\omega^2/(\pi^2c^3)d\omega\)（两个偏振）。", r"\(k\) 空间态数；\(\omega=ck\)"),
+  ("②", r"乘 Planck 平均光子数 \(\bar n=1/(e^{\hbar\omega/kT}-1)\) 并对 \(\omega\) 积分。", r"光子气体 §8.4；\(\mu=0\)"),
+  ("③", r"换 \(x=\hbar\omega/kT\)，用 \(\int x^2/(e^x-1)dx=2\zeta(3)\)。", r"标准积分"),
+  ("④", r"代入 \(T=1000\) K、\(3\) K 得数密度。", r"数值代入"),
+ ],
+ "8.9": [
+  ("①", r"把太阳看成黑体，谱极大满足 Wien 位移律。", r"§8.4；黑体辐射"),
+  ("②", r"写 \(\lambda_{\max}T=hc/(4.965k)=2.898\times10^{-3}\) m·K。", r"Wien 位移律；\(x=4.965\)"),
+  ("③", r"代入 \(\lambda_{\max}=480\) nm 求 \(T\)。", r"单位换算"),
+ ],
+ "8.13": [
+  ("①", r"由 \(n\) 和自旋 2 定 \(k_F=(3\pi^2n)^{1/3}\)。", r"三维费米球；§8.5"),
+  ("②", r"算 \(E_F=\hbar^2k_F^2/(2m)\)。", r"自由电子色散"),
+  ("③", r"算 \(v_F=\hbar k_F/m\)。", r"费米速度定义"),
+  ("④", r"用 \(p=2nE_F/5\) 算简并压。", r"\(p=2U/3V\)，\(U=3NE_F/5\)"),
+ ],
+ "8.16": [
+  ("①", r"写 \(p=2nE_F/5\)，\(E_F\propto n^{2/3}\)。", r"§8.5 状态方程"),
+  ("②", r"对 \(n\) 求导，得 \(dp/dn=2E_F/3\)。", r"幂函数求导"),
+  ("③", r"把质量密度写成 \(\rho=mn\)，用 \(a^2=(1/m)dp/dn\)。", r"声速定义；等熵"),
+  ("④", r"用 \(E_F=\frac12mv_F^2\) 得 \(a^2=v_F^2/3\)。", r"费米速度定义"),
+ ],
+ "8.19": [
+  ("①", r"二维费米面：\(n=k_F^2/(2\pi)\)（自旋 2）。", r"二维 \(k\) 空间态数"),
+  ("②", r"得 \(k_F=\sqrt{2\pi n}\)、\(E_F=\pi\hbar^2n/m\)。", r"自由电子色散"),
+  ("③", r"二维态密度 \(D(\varepsilon)=Am/(\pi\hbar^2)\)，积分得 \(U/A=\pi\hbar^2n^2/(2m)\)。", r"态密度；费米积分"),
+  ("④", r"二维 \(p=U/A\)，得 \(p=nE_F/2\)。", r"二维热力学关系"),
+ ],
+ "8.22": [
+  ("①", r"写各向异性谐振子能级和零点能。", r"谐振子；\(g_s=1\)"),
+  ("②", r"数 \(n_x+n_y+\lambda n_z\le E/(\hbar\omega)\) 的态数，得 \(\mathcal N(E)\)。", r"四面体体积；自旋极化"),
+  ("③", r"求导得 \(g(E)=E^2/[2\lambda(\hbar\omega)^3]\)。", r"态密度"),
+  ("④", r"积分到 \(E_F\) 得 \(E_F=(6\lambda N)^{1/3}\hbar\omega\)。", r"\(N=\int g dE\)"),
+  ("⑤", r"算平均能量 \(U/N=3E_F/4\)。", r"\(\int E g dE/N\)"),
+  ("⑥", r"数值代入；说明相对基态/绝对零点。", r"\(N=10^5,\omega=3800,\lambda=2\)"),
+ ],
+ "8.24": [
+  ("①", r"由 \(R=r_0A^{1/3}\) 算体积和总核子密度 \(n=A/V\)。", r"核半径经验公式"),
+  ("②", r"质子、中子各 \(A/2\)，所以 \(n_p=n_n=n/2\)。", r"电荷/质量数分配"),
+  ("③", r"各自用 \(p_F=\hbar(3\pi^2n_i)^{1/3}\)。", r"自旋 1/2 费米球"),
+  ("④", r"算 \(E_F=p_F^2/(2m)\)，即 \(\mu_p(0)=\mu_n(0)\)。", r"自由核子色散；不计静止质量"),
+  ("⑤", r"平均动能 \(3E_F/5\)。", r"费米气体 \(U=3NE_F/5\)"),
+ ],
+}
 
 cards = {}
 
@@ -142,11 +242,18 @@ cards["8.4"] = card(
           \frac{D(\varepsilon)\,d\varepsilon}
           {e^{(\varepsilon-\mu)/(kT)}-1}.
         \]</p>
-        <p>当 \(\mu\to0^-\) 时，这个积分在 \(\varepsilon\to0\) 处像</p>
+        <p>对常数 \(D\)，这个积分可以先算出来：</p>
         \[
-          \int_0\frac{d\varepsilon}{\varepsilon}
+          N_{\rm ex}
+          =DkT\int_{\mu/kT}^{\infty}\frac{dx}{e^x-1}
+          =-DkT\ln\left(1-e^{\mu/kT}\right).
         \]
-        <p>一样对数发散，而不是收敛到有限值。</p>'''),
+        <p>当 \(\mu\to0^-\) 时，</p>
+        \[
+          -DkT\ln\left(1-e^{\mu/kT}\right)
+          \sim-DkT\ln\left(-\frac{\mu}{kT}\right)\to+\infty.
+        \]
+        <p>低能端像 \(\int d\varepsilon/\varepsilon\) 一样对数发散，而不是收敛到有限值。</p>'''),
         ("结论", r'''<p>对任意有限温度 \(T>0\)，总可以取一个负的 \(\mu\)，使 \(N_{\rm ex}=N\)。因此不需要让 \(\mu\to0\)，也就不需要宏观占据 \(\varepsilon=0\) 的基态。</p>
         <p>二维玻色气体只在 \(T=0\) 时全部粒子落在基态；在有限温度没有 BEC。</p>'''),
     ],
@@ -670,6 +777,23 @@ prefix = re.sub(
 extra_css = r"""
   .qcard { scroll-margin-top: 78px; }
   .qhead .tag { white-space: nowrap; }
+  .basisbox {
+    margin:6px 0 10px; padding:10px 13px; border-radius:9px;
+    background:#eef5ff; border:1px solid #cfe0f4; color:#2f4f6f;
+    font-size:.86rem; line-height:1.65;
+  }
+  .flow {
+    margin:10px 0 12px; border:1px solid #d8e5f2; border-radius:10px;
+    overflow:hidden; background:#fbfdff;
+  }
+  .flow-h { padding:7px 12px; background:#eaf3fc; color:#315d8a; font-weight:700; font-size:.86rem; }
+  .flow-wrap { overflow-x:auto; }
+  .flow table { width:100%; border-collapse:collapse; font-size:.78rem; line-height:1.55; }
+  .flow th { text-align:left; padding:6px 8px; background:#f2f8fe; color:#315d8a; border-bottom:1px solid #d8e5f2; white-space:nowrap; }
+  .flow td { padding:6px 8px; border-bottom:1px solid #edf3f9; vertical-align:top; }
+  .flow td.fs { white-space:nowrap; color:#315d8a; font-weight:700; width:5%; }
+  .flow td.src { color:#6b7f92; font-size:.74rem; width:34%; }
+  @media(max-width:700px){ .flow table{font-size:.72rem} .flow td.src{width:38%} }
 """
 prefix = prefix.replace("</style>", extra_css + "</style>", 1)
 out = prefix + body + suffix
