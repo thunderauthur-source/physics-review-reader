@@ -75,7 +75,7 @@
 - **完整推导**：81 张卡片全部补齐 8–40 步教材级推导，共 1383 步；每步标注依据/检查；浅色/深色主题均使用高对比度底色与文字
 - **三套独立遮罩**：结论 / 公式 / 推导分别开关，支持单块 👁、点击恢复、计数和刷新记忆
 - **知识点弹卡**：151 个不同知识点可点击，弹卡内可跳提纲卡片或教材/讲义页
-- **作业与题解板块**：10 份作业/小测/指南独立成板，左侧目录切换，原页面公式与排版保持原样；顶栏「作业」可直接进入
+- **作业与题解板块**：11 份作业/小测/指南独立成板，左侧目录切换，原页面公式与排版保持原样；顶栏「作业」可直接进入
 - **二次元主题**：溟月表情包（22 张静态 + 66 张动图）、章首大图、卡片右上角/结尾随读表情；支持悬停动效和点击放大
 - **完全离线**：不联网、不占端口、没有后端；在线版和单文件 HTML 都只是静态文件
 
@@ -118,10 +118,10 @@
 
 ## 拓展内容（2026-11）
 
-- **作业与题解 · 独立板块**：量子力学 5 份 + 热统 5 份，统一目录与切换，保留每份原页面的公式排版
+- **作业与题解 · 独立板块**：量子力学 5 份 + 热统 6 份，统一目录与切换，保留每份原页面的公式排版
   <https://thunderauthur-source.github.io/physics-review-reader/app/renderer/homework_solutions.html>
   - 量子力学：动量空间四题、不确定原理小测、有心力场作业、自旋小测、微扰作业
-  - 热力学统计物理：第三章相变、第四章多元系、第六章近独立粒子、第七章玻尔兹曼统计、统计 6–8 章学习指南
+  - 热力学统计物理：第三章相变、第四章多元系、第六章近独立粒子、第七章玻尔兹曼统计、第八章玻色/费米统计、统计 6–8 章学习指南
 - **动量空间四题题解**：坐标期望值、运动高斯波包、自由粒子动量空间方程、谐振子经典禁区概率
   <https://thunderauthur-source.github.io/physics-review-reader/app/renderer/homework_momentum.html>
 - **氢原子电子云 · 五种轨道**：1s、2s、2p<sub>z</sub>、3d<sub>z²</sub>、3d<sub>xy</sub> 的 |ψ|² 截面图、量子数与节点
@@ -133,6 +133,8 @@
   <https://thunderauthur-source.github.io/physics-review-reader/app/renderer/thermo_ch6_solutions.html>
 - **热力学第七章习题详解**：教材 pp.182–185 的 7.1、7.2、7.5、7.8、7.9、7.16、7.17、7.19、7.21、7.22、7.24，含公式来源、逐步推导、关键曲线与结果汇总
   <https://thunderauthur-source.github.io/physics-review-reader/app/renderer/thermo_ch7_solutions.html>
+- **统计物理第八章 10 题详解**：弱简并气体、二维无 BEC、谐振势 BEC、光子数、太阳温度、银电子气、声速、二维电子气、磁光陷阱与核物质
+  <https://thunderauthur-source.github.io/physics-review-reader/app/renderer/thermo_ch8_solutions.html>
 - **统计物理 6–8 章学习指南**：从数状态、配分函数到巨配分函数，按“物理图像 → 推导 → 检查点”组织，适合补统计部分
   <https://thunderauthur-source.github.io/physics-review-reader/app/renderer/thermo_statistics_guide.html>
 - **量子力学微扰作业 4 题详解**：三维方势阱 δ 微扰、简并态正交性、突然加砖的含时跃迁、谐振子弹簧常数变化
@@ -354,7 +356,7 @@ python -m http.server 8080 --bind 127.0.0.1
 │  ├─ edgeprofile/                本机进度（gitignore）
 │  └─ resources/app/
 │     ├─ renderer/                index.html / app.js / app.css / 两份 outline
-│     │  ├─ homework_solutions.html     作业与题解独立板块（10 份）
+│     │  ├─ homework_solutions.html     作业与题解独立板块（11 份）
 │     │  ├─ homework_momentum.html      动量空间四题题解
 │     │  ├─ solutions_qm_uncertainty.html  不确定原理小测解答
 │     │  ├─ solutions_qm_central.html   有心力场作业解答
@@ -363,6 +365,7 @@ python -m http.server 8080 --bind 127.0.0.1
 │     │  ├─ thermo_ch6_solutions.html   第六章近独立粒子习题详解
 │     │  ├─ qm_spin_quiz_solutions.html 自旋小测 8 题详解
 │     │  ├─ qm_perturbation_hw_solutions.html 微扰作业 4 题详解
+│     │  ├─ thermo_ch8_solutions.html   第八章玻色/费米统计习题详解
 │     │  ├─ thermo_ch7_solutions.html   第七章玻尔兹曼统计习题选讲
 │     │  ├─ thermo_statistics_guide.html  统计 6–8 章学习指南
 │     │  ├─ thermo_ppt_map.html         PPT—教材—指南逐页对照
