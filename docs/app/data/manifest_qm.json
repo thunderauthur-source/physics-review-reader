@@ -265,6 +265,50 @@
       "imgWidth": 1050
     },
     {
+      "id": "deck-5-4",
+      "kind": "deck",
+      "title": "课件 5-4 · 自旋",
+      "file": "docs/decks/deck-5-4.pdf",
+      "pages": 15,
+      "offset": 0,
+      "pageDir": "docs/pages/deck-5-4",
+      "pagePattern": "p%04d.webp",
+      "imgWidth": 1050
+    },
+    {
+      "id": "deck-6-1",
+      "kind": "deck",
+      "title": "课件 6-1 · 双粒子系统",
+      "file": "docs/decks/deck-6-1.pdf",
+      "pages": 17,
+      "offset": 0,
+      "pageDir": "docs/pages/deck-6-1",
+      "pagePattern": "p%04d.webp",
+      "imgWidth": 1050
+    },
+    {
+      "id": "deck-6-2",
+      "kind": "deck",
+      "title": "课件 6-2 · 原子",
+      "file": "docs/decks/deck-6-2.pdf",
+      "pages": 5,
+      "offset": 0,
+      "pageDir": "docs/pages/deck-6-2",
+      "pagePattern": "p%04d.webp",
+      "imgWidth": 1050
+    },
+    {
+      "id": "deck-6-3",
+      "kind": "deck",
+      "title": "课件 6-3 · 固体",
+      "file": "docs/decks/deck-6-3.pdf",
+      "pages": 7,
+      "offset": 0,
+      "pageDir": "docs/pages/deck-6-3",
+      "pagePattern": "p%04d.webp",
+      "imgWidth": 1050
+    },
+    {
       "id": "deck-7-1",
       "kind": "deck",
       "title": "课件 7-1 · 非简并微扰论",
@@ -531,11 +575,77 @@
       "label": "§4.3 角动量",
       "doc": "book",
       "start": 118,
-      "end": 128,
-      "printed": "106–116",
+      "end": 123,
+      "printed": "106–111",
       "deck": "deck-5-3",
       "deckStart": 1,
       "deckEnd": 11
+    },
+    {
+      "id": "s44a",
+      "label": "§4.4 自旋 1/2 与泡利矩阵",
+      "doc": "book",
+      "start": 124,
+      "end": 132,
+      "printed": "112–120",
+      "deck": "deck-5-4",
+      "deckStart": 1,
+      "deckEnd": 8
+    },
+    {
+      "id": "s44b",
+      "label": "§4.4 磁场、SG 与角动量合成",
+      "doc": "book",
+      "start": 130,
+      "end": 139,
+      "printed": "118–127",
+      "deck": "deck-5-4",
+      "deckStart": 9,
+      "deckEnd": 15
+    },
+    {
+      "id": "s51a",
+      "label": "§5.1 双粒子体系：质心、相对坐标与约化质量",
+      "doc": "book",
+      "start": 144,
+      "end": 147,
+      "printed": "132–135",
+      "deck": "deck-6-1",
+      "deckStart": 1,
+      "deckEnd": 6
+    },
+    {
+      "id": "s51b",
+      "label": "§5.1 全同粒子、交换力与自旋统计",
+      "doc": "book",
+      "start": 146,
+      "end": 150,
+      "printed": "134–138",
+      "deck": "deck-6-1",
+      "deckStart": 7,
+      "deckEnd": 17
+    },
+    {
+      "id": "s52",
+      "label": "§5.2 原子：多电子哈密顿量与氦原子",
+      "doc": "book",
+      "start": 151,
+      "end": 156,
+      "printed": "139–144",
+      "deck": "deck-6-2",
+      "deckStart": 1,
+      "deckEnd": 5
+    },
+    {
+      "id": "s53",
+      "label": "§5.3 固体：自由电子气体与费米面",
+      "doc": "book",
+      "start": 156,
+      "end": 161,
+      "printed": "144–149",
+      "deck": "deck-6-3",
+      "deckStart": 1,
+      "deckEnd": 7
     },
     {
       "id": "s71",
