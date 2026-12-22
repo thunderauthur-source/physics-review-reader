@@ -329,6 +329,94 @@
       "pageDir": "docs/pages/deck-7-2",
       "pagePattern": "p%04d.webp",
       "imgWidth": 1050
+    },
+    {
+      "id": "deck-7-4",
+      "kind": "deck",
+      "title": "课件 7-4 · 塞曼效应",
+      "file": "docs/decks/deck-7-4.pdf",
+      "pages": 6,
+      "offset": 0,
+      "pageDir": "docs/pages/deck-7-4",
+      "pagePattern": "p%04d.webp",
+      "imgWidth": 1050
+    },
+    {
+      "id": "deck-7-5",
+      "kind": "deck",
+      "title": "课件 7-5 · 超精细结构",
+      "file": "docs/decks/deck-7-5.pdf",
+      "pages": 4,
+      "offset": 0,
+      "pageDir": "docs/pages/deck-7-5",
+      "pagePattern": "p%04d.webp",
+      "imgWidth": 1050
+    },
+    {
+      "id": "deck-8-1",
+      "kind": "deck",
+      "title": "课件 8-1 · 两能级系统",
+      "file": "docs/decks/deck-8-1.pdf",
+      "pages": 8,
+      "offset": 0,
+      "pageDir": "docs/pages/deck-8-1",
+      "pagePattern": "p%04d.webp",
+      "imgWidth": 1050
+    },
+    {
+      "id": "deck-8-2",
+      "kind": "deck",
+      "title": "课件 8-2 · 辐射的发射和吸收",
+      "file": "docs/decks/deck-8-2.pdf",
+      "pages": 5,
+      "offset": 0,
+      "pageDir": "docs/pages/deck-8-2",
+      "pagePattern": "p%04d.webp",
+      "imgWidth": 1050
+    },
+    {
+      "id": "deck-8-3",
+      "kind": "deck",
+      "title": "课件 8-3 · 自发辐射",
+      "file": "docs/decks/deck-8-3.pdf",
+      "pages": 9,
+      "offset": 0,
+      "pageDir": "docs/pages/deck-8-3",
+      "pagePattern": "p%04d.webp",
+      "imgWidth": 1050
+    },
+    {
+      "id": "deck-9-2",
+      "kind": "deck",
+      "title": "课件 9-2 · 分波分析",
+      "file": "docs/decks/deck-9-2.pdf",
+      "pages": 6,
+      "offset": 0,
+      "pageDir": "docs/pages/deck-9-2",
+      "pagePattern": "p%04d.webp",
+      "imgWidth": 1050
+    },
+    {
+      "id": "deck-9-3",
+      "kind": "deck",
+      "title": "课件 9-3 · 相移",
+      "file": "docs/decks/deck-9-3.pdf",
+      "pages": 4,
+      "offset": 0,
+      "pageDir": "docs/pages/deck-9-3",
+      "pagePattern": "p%04d.webp",
+      "imgWidth": 1050
+    },
+    {
+      "id": "deck-9-4",
+      "kind": "deck",
+      "title": "课件 9-4 · 玻恩近似",
+      "file": "docs/decks/deck-9-4.pdf",
+      "pages": 14,
+      "offset": 0,
+      "pageDir": "docs/pages/deck-9-4",
+      "pagePattern": "p%04d.webp",
+      "imgWidth": 1050
     }
   ],
   "cards": [
@@ -668,6 +756,94 @@
       "deck": "deck-7-2",
       "deckStart": 2,
       "deckEnd": 9
+    },
+    {
+      "id": "s74",
+      "label": "§7.4 塞曼效应",
+      "doc": "book",
+      "start": 193,
+      "end": 196,
+      "printed": "181–184",
+      "deck": "deck-7-4",
+      "deckStart": 2,
+      "deckEnd": 6
+    },
+    {
+      "id": "s75",
+      "label": "§7.5 超精细结构",
+      "doc": "book",
+      "start": 197,
+      "end": 203,
+      "printed": "185–191",
+      "deck": "deck-7-5",
+      "deckStart": 2,
+      "deckEnd": 4
+    },
+    {
+      "id": "s81",
+      "label": "§8.1 含时微扰与二能级系统",
+      "doc": "book",
+      "start": 234,
+      "end": 239,
+      "printed": "222–227",
+      "deck": "deck-8-1",
+      "deckStart": 2,
+      "deckEnd": 8
+    },
+    {
+      "id": "s82",
+      "label": "§8.2 辐射的发射和吸收",
+      "doc": "book",
+      "start": 240,
+      "end": 243,
+      "printed": "228–231",
+      "deck": "deck-8-2",
+      "deckStart": 2,
+      "deckEnd": 5
+    },
+    {
+      "id": "s83",
+      "label": "§8.3 自发辐射",
+      "doc": "book",
+      "start": 244,
+      "end": 253,
+      "printed": "232–241",
+      "deck": "deck-8-3",
+      "deckStart": 2,
+      "deckEnd": 9
+    },
+    {
+      "id": "s92",
+      "label": "§9.2 分波分析",
+      "doc": "book",
+      "start": 274,
+      "end": 277,
+      "printed": "262–265",
+      "deck": "deck-9-2",
+      "deckStart": 2,
+      "deckEnd": 6
+    },
+    {
+      "id": "s93",
+      "label": "§9.3 相移",
+      "doc": "book",
+      "start": 278,
+      "end": 279,
+      "printed": "266–267",
+      "deck": "deck-9-3",
+      "deckStart": 2,
+      "deckEnd": 4
+    },
+    {
+      "id": "s94",
+      "label": "§9.4 玻恩近似",
+      "doc": "book",
+      "start": 280,
+      "end": 288,
+      "printed": "268–276",
+      "deck": "deck-9-4",
+      "deckStart": 2,
+      "deckEnd": 14
     }
   ],
   "problems": {
