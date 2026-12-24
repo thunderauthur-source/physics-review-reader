@@ -139,6 +139,8 @@
   <https://thunderauthur-source.github.io/physics-review-reader/app/renderer/thermo_statistics_guide.html>
 - **量子力学第1–3章 90分钟复习讲义**：两节课教学流程、关键结论、做题模板、课堂例题与自测，适合快速串讲
   <https://thunderauthur-source.github.io/physics-review-reader/app/renderer/qm_ch1_3_review_handout.html>
+- **量子力学第2–3章 详细推导附册**：逐节补全第2章势场与第3章形式理论的推导，供学生课后自学
+  <https://thunderauthur-source.github.io/physics-review-reader/app/renderer/qm_ch2_3_derivations.html>
 - **量子力学氢原子精细结构 3 题详解**：有效磁场估算、玻尔能量的精细结构常数形式、L·S 的六个对易式
   <https://thunderauthur-source.github.io/physics-review-reader/app/renderer/qm_hydrogen_fine_solutions.html>
 - **量子力学微扰作业 4 题详解**：三维方势阱 δ 微扰、简并态正交性、突然加砖的含时跃迁、谐振子弹簧常数变化

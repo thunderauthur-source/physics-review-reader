@@ -40,6 +40,7 @@ body = r'''
     <div class="hero-actions">
       <button class="btn btn-light" id="printBtn" type="button">打印 / 存 PDF</button>
       <a class="btn btn-ghost" href="outline_qm.html">← 返回量子力学提纲</a>
+      <a class="btn btn-ghost" href="qm_ch2_3_derivations.html">第2–3章详细推导</a>
     </div>
     <div class="hero-meta">
       <span>2 节课</span>
