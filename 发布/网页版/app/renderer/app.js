@@ -2,8 +2,8 @@ const $ = (s) => document.querySelector(s);
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 
 const COURSES = {
-  qm: { label: '量子力学', outline: 'outline_qm.html', key: 'qm.reader.v2.qm', manifest: 'qm' },
-  thermo: { label: '热力学统计物理', outline: 'outline_thermo.html', key: 'qm.reader.v2.thermo', manifest: 'thermo' }
+  qm: { label: '量子力学', outline: 'outline_qm.html?v=20261224b', key: 'qm.reader.v2.qm', manifest: 'qm' },
+  thermo: { label: '热力学统计物理', outline: 'outline_thermo.html?v=20261224b', key: 'qm.reader.v2.thermo', manifest: 'thermo' }
 };
 
 const STUDY_KEY = 'phys.study.v1';
