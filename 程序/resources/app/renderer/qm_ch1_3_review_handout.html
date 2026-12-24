@@ -425,6 +425,7 @@
     <a class="qlink" href="#formulas">公式速查</a>
     <a class="qlink" href="#templates">做题模板</a>
     <a class="qlink" href="#examples">课堂例题</a>
+    <a class="qlink" href="#practice">配套练习</a>
     <a class="qlink" href="#mistakes">易错点</a>
     <a class="qlink" href="#tests">自测</a>
     <a class="qlink" href="#board">板书/PPT</a>
@@ -830,6 +831,138 @@
           \langle Q\rangle=\frac{4q_1+q_2}{5}.
         \]</p>
         <p>测得 \(q_1\) 后，态变为 \(|1\rangle\)；测得 \(q_2\) 后变为 \(|2\rangle\)。</p>
+      </div>
+    </div>
+  </article>
+</section>
+
+
+<section class="guide-sec" id="practice">
+  <div class="sec-head"><div class="sec-num">08+</div><div><h2>配套练习：PPT / 作业里的 5 道题</h2><p>可作为课堂机动练习或课后作业；每题都标了来源。</p></div></div>
+
+  <article class="qcard" id="prac1">
+    <div class="qhead"><div class="qnum">练1</div><h2>高斯型波函数：A、势场、期望值与不确定原理</h2><span class="tag">课件 2-5 p05</span></div>
+    <div class="qbody">
+      <div class="problem"><span class="problem-label">题目</span><p>质量为 \(m\) 的粒子处于</p>
+        \[
+          \Psi(x,t)=Ae^{-a[(mx^2/\hbar)+it]},
+        \]
+        <p>其中 \(A,a\) 为正实数。求：(a) \(A\)；(b) 使 \(\Psi\) 满足薛定谔方程的势能 \(V(x)\)；(c) \(\langle x\rangle,\langle x^2\rangle,\langle p\rangle,\langle p^2\rangle\)；(d) \(\sigma_x,\sigma_p\)，并检验不确定原理。</p>
+      </div>
+      <div class="callout gold"><b>思路：</b>先归一化；再分别对 \(t\) 和 \(x\) 求导代回 TDSE 找 \(V\)；最后用高斯积分算期望和方差。</div>
+      <div class="result"><span class="result-label">逐步解</span>
+        <p><b>(a)</b> \(|\Psi|^2=A^2e^{-2amx^2/\hbar}\)，用 \(\int e^{-\alpha x^2}dx=\sqrt{\pi/\alpha}\)：</p>
+        \[
+          A=\left(\frac{2am}{\pi\hbar}\right)^{1/4}.
+        \]
+        <p><b>(b)</b> \(i\hbar\partial_t\Psi=a\hbar\Psi\)，而</p>
+        \[
+          -\frac{\hbar^2}{2m}\partial_x^2\Psi
+          =\left(a\hbar-2ma^2x^2\right)\Psi.
+        \]
+        <p>代回 TDSE 得</p>
+        \[
+          \boxed{V(x)=2ma^2x^2},
+        \]
+        <p>即谐振子势，\(\omega=2a\)，基态能量 \(E=a\hbar=\frac12\hbar\omega\)。</p>
+        <p><b>(c)</b> 高斯分布关于 \(x=0\) 对称，所以</p>
+        \[
+          \langle x\rangle=0,\qquad
+          \langle x^2\rangle=\frac{\hbar}{4am},\qquad
+          \langle p\rangle=0,\qquad
+          \langle p^2\rangle=ma\hbar.
+        \]
+        <p><b>(d)</b> \[
+          \sigma_x=\sqrt{\langle x^2\rangle},\quad
+          \sigma_p=\sqrt{\langle p^2\rangle},\quad
+          \sigma_x\sigma_p=\frac{\hbar}{2}.
+        \]
+        <p>正好取不确定原理的下限，是高斯最小不确定波包。</p>
+      </div>
+    </div>
+  </article>
+
+  <article class="qcard" id="prac2">
+    <div class="qhead"><div class="qnum">练2</div><h2>谐振子第 n 个激发态的 \(\langle V\rangle\)</h2><span class="tag">课件 3-3 p11</span></div>
+    <div class="qbody">
+      <div class="problem"><span class="problem-label">题目</span><p>计算谐振子势能第 \(n\) 个激发态上的平均值 \(\langle V\rangle\)。</p></div>
+      <div class="callout gold"><b>思路：</b>用 \(x\propto a_++a_-\)，\(x^2\) 只保留对角部分，再用 \(\langle V\rangle=\frac12m\omega^2\langle x^2\rangle\)。</div>
+      <div class="result"><span class="result-label">解</span>
+        \[
+          x=\sqrt{\frac{\hbar}{2m\omega}}(a_++a_-),
+          \quad
+          x^2=\frac{\hbar}{2m\omega}
+          \left(a_+^2+a_-^2+2N+1\right).
+        \]
+        <p>在 \(|n\rangle\) 上，只有 \(2N+1\) 有对角贡献，且 \(\langle N\rangle=n\)：</p>
+        \[
+          \langle x^2\rangle=\left(n+\frac12\right)\frac{\hbar}{m\omega}.
+        \]
+        \[
+          \langle V\rangle=\frac12m\omega^2\langle x^2\rangle
+          =\frac12\left(n+\frac12\right)\hbar\omega
+          =\boxed{\frac12E_n}.
+        \]
+        <p>同理 \(\langle T\rangle=\frac12E_n\)，这是谐振子定态的维里定理。</p>
+      </div>
+    </div>
+  </article>
+
+  <article class="qcard" id="prac3">
+    <div class="qhead"><div class="qnum">练3</div><h2>无限深势阱：\(\Psi(x,0)=Ax(a-x)\) 的演化</h2><span class="tag">课件 3-2 p10</span></div>
+    <div class="qbody">
+      <div class="problem"><span class="problem-label">题目</span><p>无限深势阱 \(0\lt x\lt a\) 中，初始波函数 \(\Psi(x,0)=Ax(a-x)\)，阱外为零。求 \(A\)、展开系数 \(c_n\) 和 \(\Psi(x,t)\)。</p></div>
+      <div class="callout gold"><b>思路：</b>先归一化；再用 \(\psi_n=\sqrt{2/a}\sin(nπx/a)\) 投影；最后加上时间因子 \(e^{-iE_nt/\hbar}\)。</div>
+      <div class="result"><span class="result-label">解</span>
+        <p>由 \(\int_0^aA^2x^2(a-x)^2dx=1\)：</p>
+        \[
+          A=\sqrt{\frac{30}{a^5}}.
+        \]
+        <p>\[
+          c_n=\sqrt{\frac{2}{a}}\int_0^a
+          \sqrt{\frac{30}{a^5}}x(a-x)\sin\frac{nπx}{a}dx.
+        \]</p>
+        <p>用 \(\int_0^\pi y(\pi-y)\sin ny\,dy=4/n^3\)（\(n\) 奇），\(n\) 偶为 0：</p>
+        \[
+          c_n=\begin{cases}
+          \dfrac{8\sqrt{15}}{\pi^3n^3},&n\text{ 奇},\\
+          0,&n\text{ 偶}.
+          \end{cases}
+        \]
+        <p>因此</p>
+        \[
+          \boxed{
+          \Psi(x,t)=\sum_{n\text{ 奇}}
+          \frac{8\sqrt{15}}{\pi^3n^3}
+          \sqrt{\frac2a}\sin\frac{nπx}{a}
+          e^{-iE_nt/\hbar}
+          }.
+        \]
+        <p>检查：\(\sum|c_n|^2=1\)；偶 \(n\) 的系数为零，因为初态关于 \(x=a/2\) 对称。</p>
+      </div>
+    </div>
+  </article>
+
+  <article class="qcard" id="prac4">
+    <div class="qhead"><div class="qnum">练4</div><h2>三道无限深势阱概念自测</h2><span class="tag">课件 3-2 p11</span></div>
+    <div class="qbody">
+      <div class="problem"><span class="problem-label">题目</span><p>关于 \(E_n=n^2π^2\hbar^2/(2ma^2)\)，下列哪项正确？<br>A. 相邻能级差为常量　B. 基态能量为零　C. \(E_n\propto n\)　D. \(E_n\propto n^2\)。</p></div>
+      <div class="result"><span class="result-label">答案</span><p>选 <b>D</b>。相邻能级差 \(E_{n+1}-E_n\propto2n+1\) 不是常量；基态 \(E_1\ne0\)；能量与 \(n^2\) 成正比。</p></div>
+    </div>
+  </article>
+
+  <article class="qcard" id="prac5">
+    <div class="qhead"><div class="qnum">练5</div><h2>证明乘积的对易式</h2><span class="tag">作业：不确定原理 Q2</span></div>
+    <div class="qbody">
+      <div class="problem"><span class="problem-label">题目</span><p>证明 \([A,BC]=A[B,C]+[A,C]B\)。</p></div>
+      <div class="callout gold"><b>思路：</b>按定义展开，插项或直接分配；把 \(BC\) 看成一个算符乘积。</div>
+      <div class="result"><span class="result-label">证明</span>
+        \[
+          [A,BC]=ABC-BCA
+          =A(BC-CB)+(AC-CA)B
+          =A[B,C]+[A,C]B.
+        \]
+        <p>也可写成 \([A,BC]=[A,B]C+B[A,C]\)；两种写法等价，取决于你想把哪一个因子提出来。</p>
       </div>
     </div>
   </article>
