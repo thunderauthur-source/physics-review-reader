@@ -137,6 +137,8 @@
   <https://thunderauthur-source.github.io/physics-review-reader/app/renderer/thermo_ch8_solutions.html>
 - **统计物理 6–8 章学习指南**：从数状态、配分函数到巨配分函数，按“物理图像 → 推导 → 检查点”组织，适合补统计部分
   <https://thunderauthur-source.github.io/physics-review-reader/app/renderer/thermo_statistics_guide.html>
+- **量子力学第1–3章 90分钟复习讲义**：两节课教学流程、关键结论、做题模板、课堂例题与自测，适合快速串讲
+  <https://thunderauthur-source.github.io/physics-review-reader/app/renderer/qm_ch1_3_review_handout.html>
 - **量子力学氢原子精细结构 3 题详解**：有效磁场估算、玻尔能量的精细结构常数形式、L·S 的六个对易式
   <https://thunderauthur-source.github.io/physics-review-reader/app/renderer/qm_hydrogen_fine_solutions.html>
 - **量子力学微扰作业 4 题详解**：三维方势阱 δ 微扰、简并态正交性、突然加砖的含时跃迁、谐振子弹簧常数变化
