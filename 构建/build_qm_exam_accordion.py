@@ -3,6 +3,7 @@
 import base64
 import re
 from pathlib import Path
+from choice_details import choice_details_2025, choice_details_2024
 
 APP = Path(r"F:\物理复习提纲合集\程序\resources\app")
 RENDER = APP / "renderer"
@@ -134,7 +135,7 @@ for num, title, orig, ans, reason in judge_2025:
 
 blocks.append('<h3>二、选择题（10×2=20）</h3>')
 for num, title, stem, opts, ans in choices_2025:
-    blocks.append(choice("2025", f"选择{num}", title, stem, opts, f'<p>{ans}</p>'))
+    blocks.append(choice("2025", f"选择{num}", title, stem, opts, f'<p>{ans}</p>'+choice_details_2025.get(num, '')))
 
 blocks.append('''<h3>三、填空题（7空×2=14）</h3>''')
 blocks.append(card("2025", "填空1", "自旋归一化与 ⟨Sz⟩", r'''
@@ -342,7 +343,7 @@ for num, title, orig, ans, reason in judge_2024:
     blocks.append(card("2024A", f"判断{num}", title, f'<p>{orig}</p>', f'<p><b>答案：{ans}</b></p><p>{reason}</p>'))
 blocks.append('<h3>二、选择题（10×2=20）</h3>')
 for num, title, stem, opts, ans in choices_2024:
-    blocks.append(choice("2024A", f"选择{num}", title, stem, opts, f'<p>{ans}</p>'))
+    blocks.append(choice("2024A", f"选择{num}", title, stem, opts, f'<p>{ans}</p>'+choice_details_2024.get(num, '')))
 
 blocks.append('''<h3>三、填空题（7空×2=14）</h3>''')
 blocks.append(card("2024A", "填空1", "自旋归一化与 ⟨Sx⟩、⟨Sy⟩", r'''
@@ -596,6 +597,11 @@ extra_css = r'''
   .qa-orig p, .qa-ans p { font-size:.9rem; line-height:1.7; }
   .options { margin-top:6px; display:grid; gap:3px; font-size:.88rem; }
   .opt { padding:3px 0; color:#2d3b3b; }
+  .opt-detail { margin-top:10px; padding-top:9px; border-top:1px dashed #dcebe5; display:grid; gap:7px; }
+  .opt-row { display:flex; gap:8px; align-items:flex-start; font-size:.84rem; line-height:1.65; color:#2d3b3b; }
+  .opt-key { flex:0 0 auto; display:inline-flex; align-items:center; justify-content:center; width:20px; height:20px; border-radius:50%; background:#f0f4f2; color:#52605d; font-size:.72rem; font-weight:800; }
+  .opt-row.picked .opt-key { background:#dcf4e8; color:#1a6a52; }
+  .opt-row.picked { color:#175c48; }
   .ans-fold > summary { cursor:pointer; color:#1f6d59; font-weight:700; font-size:.86rem; list-style:none; padding:4px 0; }
   .ans-fold > summary::-webkit-details-marker { display:none; }
   .ans-fold > summary::before { content:'▸'; margin-right:6px; }
