@@ -145,7 +145,7 @@
   <https://thunderauthur-source.github.io/physics-review-reader/app/renderer/qm_ch4_5_review_handout.html>
 - **量子力学第4–5章 详细推导附册**：逐节补全球坐标、氢原子、角动量、自旋、全同粒子、原子、固体与量子统计
   <https://thunderauthur-source.github.io/physics-review-reader/app/renderer/qm_ch4_5_derivations.html>
-- **量子力学 2024A / 2025 真题解析**：两套 A 卷逐题答案、考点分析、易错点与复习建议
+- **量子力学 2024A / 2025 真题原题对照**：两套 A 卷原题 + 可折叠答案与详解、考点分析、易错点与复习建议
   <https://thunderauthur-source.github.io/physics-review-reader/app/renderer/qm_exams_2024A_2025_solutions.html>
 - **量子力学氢原子精细结构 3 题详解**：有效磁场估算、玻尔能量的精细结构常数形式、L·S 的六个对易式
   <https://thunderauthur-source.github.io/physics-review-reader/app/renderer/qm_hydrogen_fine_solutions.html>
