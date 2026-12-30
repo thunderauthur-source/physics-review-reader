@@ -587,6 +587,7 @@ extra_css = r'''
   .exam-q { border:1px solid #dbe8e3; border-left:3px solid #2c9a7e; border-radius:10px; margin:12px 0; background:#fff; overflow:hidden; }
   .qhead { display:flex; gap:9px; align-items:baseline; padding:9px 13px; background:#f7fcfa; border-bottom:1px solid #e5f0eb; }
   .qnum { font-size:.78rem; font-weight:800; color:#236c59; background:#e4f5ed; padding:2px 7px; border-radius:5px; white-space:nowrap; }
+  .qhead .qnum { width:auto; height:auto; min-width:0; display:inline-block; border-radius:5px; font-family:inherit; line-height:1.45; flex:0 0 auto; }
   .qtitle { font-size:.9rem; font-weight:700; color:#2d3b3b; }
   .qa-grid { display:grid; grid-template-columns:minmax(0, .92fr) minmax(0, 1.08fr); }
   .qa-orig { padding:11px 13px; border-right:1px dashed #dcebe5; }
