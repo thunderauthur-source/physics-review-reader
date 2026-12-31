@@ -147,6 +147,8 @@
   <https://thunderauthur-source.github.io/physics-review-reader/app/renderer/qm_ch4_5_derivations.html>
 - **量子力学 2024A / 2025 真题原题对照**：两套 A 卷原题 + 可折叠答案与详解、考点分析、易错点与复习建议
   <https://thunderauthur-source.github.io/physics-review-reader/app/renderer/qm_exams_2024A_2025_solutions.html>
+- **量子力学 含时微扰与辐射 5 题**：二能级一阶振幅、均匀势场整体相位、氢原子 Stark 矩阵元、半衰期、自发辐射与热激发射
+  <https://thunderauthur-source.github.io/physics-review-reader/app/renderer/qm_time_dependent_quiz_solutions.html>
 - **量子力学氢原子精细结构 3 题详解**：有效磁场估算、玻尔能量的精细结构常数形式、L·S 的六个对易式
   <https://thunderauthur-source.github.io/physics-review-reader/app/renderer/qm_hydrogen_fine_solutions.html>
 - **量子力学微扰作业 4 题详解**：三维方势阱 δ 微扰、简并态正交性、突然加砖的含时跃迁、谐振子弹簧常数变化
